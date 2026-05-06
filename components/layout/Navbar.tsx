@@ -1,0 +1,153 @@
+'use client';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+
+const navLinks = [
+  { label: 'Models', href: '/models' },
+  { label: 'Heritage', href: '/heritage' },
+  { label: 'Bespoke', href: '/bespoke' },
+  { label: 'Experience', href: '/experience' },
+  { label: 'Contact', href: '/contact' },
+];
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [lastY, setLastY] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 80);
+      setHidden(y > lastY && y > 200);
+      setLastY(y);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastY]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  return (
+    <>
+      <motion.header
+        animate={{ y: hidden && !mobileOpen ? '-100%' : '0%' }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500 ${
+          scrolled
+            ? 'bg-[rgba(8,8,8,0.88)] backdrop-blur-[20px] border-b border-white/5'
+            : 'bg-transparent'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link href="/" className="flex flex-col leading-none group" aria-label="Sakura Motor Cars Home">
+            <span className="font-[Noto_Serif_JP,serif] text-2xl text-[#F0EEE9] group-hover:text-[#E8789A] transition-colors duration-300">
+              桜
+            </span>
+            <span className="font-[Cormorant_Garamond,serif] text-sm tracking-[0.35em] text-[#F0EEE9] font-light leading-none">
+              SAKURA
+            </span>
+            <span className="font-[Tenor_Sans,sans-serif] text-[0.45rem] tracking-[0.3em] text-[#8A8FA0] leading-none mt-0.5">
+              MOTOR CARS
+            </span>
+          </Link>
+
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-10" aria-label="Main navigation">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-xs tracking-[0.2em] uppercase transition-colors duration-300 relative group ${
+                  pathname === link.href
+                    ? 'text-[#E8789A]'
+                    : 'text-[#8A8FA0] hover:text-[#F0EEE9]'
+                }`}
+              >
+                {link.label}
+                {pathname === link.href && (
+                  <span className="absolute -bottom-1 left-0 right-0 h-px bg-[#E8789A]" />
+                )}
+                <span className="absolute -bottom-1 left-0 right-0 h-px bg-[#E8789A] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              </Link>
+            ))}
+          </nav>
+
+          {/* CTA */}
+          <div className="hidden lg:block">
+            <Link
+              href="/experience"
+              className="px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#E8789A] text-[#E8789A] hover:bg-[#E8789A] hover:text-[#080808] transition-all duration-300"
+            >
+              Book a Visit
+            </Link>
+          </div>
+
+          {/* Hamburger */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden text-[#F0EEE9] p-2"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </motion.header>
+
+      {/* Mobile overlay */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[999] bg-[#080808] flex flex-col pt-32 px-8 pb-12"
+          >
+            <nav className="flex flex-col gap-6 flex-1">
+              {navLinks.map((link, i) => (
+                <motion.div
+                  key={link.href}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href={link.href}
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#F0EEE9] hover:text-[#E8789A] transition-colors duration-300 italic"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
+              ))}
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: navLinks.length * 0.08, duration: 0.4 }}
+              >
+                <Link
+                  href="/experience"
+                  className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+                >
+                  Book a Visit
+                </Link>
+              </motion.div>
+            </nav>
+            <div className="border-t border-white/10 pt-6 mt-6">
+              <p className="text-[#8A8FA0] text-xs tracking-widest uppercase mb-2">8 Avenue Montaigne, 75008 Paris</p>
+              <p className="text-[#8A8FA0] text-xs tracking-widest">+33 1 44 72 88 00</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
