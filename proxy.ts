@@ -6,7 +6,7 @@ export const config = {
   matcher: ['/account/:path*', '/admin/:path*', '/login', '/register'],
 };
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('sakura_session')?.value;
 
