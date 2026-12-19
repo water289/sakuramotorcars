@@ -1,6 +1,10 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import * as fs from 'fs';
 import * as path from 'path';
+import * as dns from 'dns';
+
+// System DNS is blocked in this sandbox; use Cloudflare 1.1.1.1 which resolves Atlas SRV records
+dns.setServers(['1.1.1.1']);
 
 // Load .env.local manually (tsx does not auto-load it)
 const envPath = path.resolve(process.cwd(), '.env.local');

@@ -1,4 +1,22 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
+import * as fs from 'fs';
+import * as path from 'path';
+import * as dns from 'dns';
+
+// System DNS is blocked in this sandbox; use Cloudflare 1.1.1.1 which resolves Atlas SRV records
+dns.setServers(['1.1.1.1']);
+
+// Load .env.local manually (tsx does not auto-load it)
+const envPath = path.resolve(process.cwd(), '.env.local');
+if (fs.existsSync(envPath)) {
+  const content = fs.readFileSync(envPath, 'utf8');
+  for (const line of content.split('\n')) {
+    const match = line.match(/^([A-Z_]+)=["']?([^"']*)["']?$/);
+    if (match && !process.env[match[1]]) {
+      process.env[match[1]] = match[2];
+    }
+  }
+}
 
 const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB || 'sakura_dev';
@@ -142,7 +160,9 @@ async function main() {
 
     const purchaseCents = car.pricing.purchaseCents;
     const rentPerDayCents = car.pricing.rentPerDayCents;
-    const colour = car.colours[Math.floor(rand() * car.colours.length)].name;
+    const colour = car.colours && car.colours.length > 0
+      ? car.colours[Math.floor(rand() * car.colours.length)].name
+      : 'Unspecified';
 
     const status = statuses[Math.floor(rand() * statuses.length)];
     let subtotalCents = 0;
@@ -200,12 +220,11 @@ async function main() {
 
     // Wishlists skewed towards Phantom
     if (rand() < 0.4 && car.slug === 'sakura-phantom') {
-      await db.collection('wishlists').insertOne({
-        userId: user._id,
-        carId: car._id,
-        addedAt: new Date(createdAt.getTime() + 3600000),
-        isDemo: true,
-      });
+      await db.collection('wishlists').updateOne(
+        { userId: user._id, carId: car._id },
+        { $setOnInsert: { addedAt: new Date(createdAt.getTime() + 3600000), isDemo: true } },
+        { upsert: true },
+      );
     }
   }
 

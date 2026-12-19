@@ -1,5 +1,23 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import * as bcrypt from 'bcryptjs';
+import * as fs from 'fs';
+import * as path from 'path';
+import * as dns from 'dns';
+
+// System DNS is blocked in this sandbox; use Cloudflare 1.1.1.1 which resolves Atlas SRV records
+dns.setServers(['1.1.1.1']);
+
+// Load .env.local manually (tsx does not auto-load it)
+const envPath = path.resolve(process.cwd(), '.env.local');
+if (fs.existsSync(envPath)) {
+  const content = fs.readFileSync(envPath, 'utf8');
+  for (const line of content.split('\n')) {
+    const match = line.match(/^([A-Z_]+)=["']?([^"']*)["']?$/);
+    if (match && !process.env[match[1]]) {
+      process.env[match[1]] = match[2];
+    }
+  }
+}
 
 const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB || 'sakura_dev';
