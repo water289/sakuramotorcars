@@ -74,13 +74,13 @@ async function main() {
         {
           $jsonSchema: {
             bsonType: 'object',
-            required: ['slug', 'name', 'make', 'model', 'modelYear', 'categoryId', 'tagline', 'description', 'pricing', 'powertrain', 'specs', 'features', 'colours', 'images', 'stats', 'status', 'createdAt', 'updatedAt'],
+            required: ['slug', 'name', 'make', 'model', 'modelYear', 'categoryId', 'tagline', 'pricing', 'powertrain', 'specs', 'features', 'colours', 'images', 'stats', 'status', 'createdAt', 'updatedAt'],
             properties: {
               slug: { bsonType: 'string', pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' },
               name: { bsonType: 'string', minLength: 2, maxLength: 120 },
               make: { bsonType: 'string' },
               model: { bsonType: 'string' },
-              modelYear: { bsonType: 'int', minimum: 2000, maximum: 2100 },
+              modelYear: { bsonType: ['int', 'long', 'double'], minimum: 2000, maximum: 2100 },
               categoryId: { bsonType: 'objectId' },
               tagline: { bsonType: 'string' },
               description: { bsonType: 'string' },
@@ -88,8 +88,8 @@ async function main() {
                 bsonType: 'object',
                 required: ['purchaseCents', 'rentPerDayCents', 'currency'],
                 properties: {
-                  purchaseCents: { bsonType: ['int', 'long'], minimum: 0 },
-                  rentPerDayCents: { bsonType: ['int', 'long'], minimum: 0 },
+                  purchaseCents: { bsonType: ['int', 'long', 'double'], minimum: 0 },
+                  rentPerDayCents: { bsonType: ['int', 'long', 'double'], minimum: 0 },
                   currency: { enum: ['EUR'] },
                 },
               },
@@ -122,12 +122,12 @@ async function main() {
     validator: {
       $jsonSchema: {
         bsonType: 'object',
-        required: ['carId', 'vin', 'colour', 'odometerKm', 'status', 'location', 'createdAt'],
+        required: ['carId', 'vin', 'colour', 'odometerKm', 'status', 'location'],
         properties: {
           carId: { bsonType: 'objectId' },
           vin: { bsonType: 'string', minLength: 10, maxLength: 50 },
           colour: { bsonType: 'string' },
-          odometerKm: { bsonType: 'int', minimum: 0 },
+          odometerKm: { bsonType: ['int', 'long', 'double'], minimum: 0 },
           status: { enum: ['available', 'reserved', 'rented', 'sold', 'service'] },
           location: { bsonType: 'string' },
         },
@@ -158,9 +158,9 @@ async function main() {
                 bsonType: 'object',
                 required: ['subtotalCents', 'vatCents', 'totalCents'],
                 properties: {
-                  subtotalCents: { bsonType: ['int', 'long'], minimum: 0 },
-                  vatCents: { bsonType: ['int', 'long'], minimum: 0 },
-                  totalCents: { bsonType: ['int', 'long'], minimum: 0 },
+                  subtotalCents: { bsonType: ['int', 'long', 'double'], minimum: 0 },
+                  vatCents: { bsonType: ['int', 'long', 'double'], minimum: 0 },
+                  totalCents: { bsonType: ['int', 'long', 'double'], minimum: 0 },
                 },
               },
             },
