@@ -19,7 +19,6 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ next }: LoginFormProps) {
-  const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<LoginForm>({
@@ -29,7 +28,6 @@ export function LoginForm({ next }: LoginFormProps) {
 
   async function onSubmit(values: LoginForm) {
     setIsSubmitting(true);
-    setError(null);
     const formData = new FormData();
     formData.set('email', values.email);
     formData.set('password', values.password);
@@ -38,7 +36,6 @@ export function LoginForm({ next }: LoginFormProps) {
     const result = await loginAction(null, formData);
 
     if (result?.error) {
-      setError(result.error);
       setIsSubmitting(false);
       return;
     }

@@ -6,8 +6,13 @@ import { BespokeTeaser } from '@/components/home/BespokeTeaser';
 import { YamaBanner } from '@/components/home/YamaBanner';
 import { HeritageBanner } from '@/components/home/HeritageBanner';
 import { NewsletterSection } from '@/components/home/NewsletterSection';
+import { getPublishedCars } from '@/lib/cars';
 
-export default function HomePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const cars = await getPublishedCars();
+
   return (
     <>
       <script
@@ -37,7 +42,7 @@ export default function HomePage() {
         }}
       />
       <HeroSection />
-      <ModelShowcase />
+      <ModelShowcase cars={cars} />
       <BrandManifesto />
       <PerformanceStats />
       <BespokeTeaser />

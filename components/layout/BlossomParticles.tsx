@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 interface Petal {
   id: number;
@@ -10,18 +10,15 @@ interface Petal {
 }
 
 export function BlossomParticles() {
-  const [petals, setPetals] = useState<Petal[]>([]);
-
-  useEffect(() => {
-    const generated: Petal[] = Array.from({ length: 8 }, (_, i) => ({
+  const [petals] = useState<Petal[]>(() =>
+    Array.from({ length: 8 }, (_, i) => ({
       id: i,
       left: `${Math.random() * 100}%`,
       animationDuration: `${8 + Math.random() * 12}s`,
       animationDelay: `${Math.random() * 10}s`,
       fontSize: `${0.6 + Math.random() * 0.8}rem`,
-    }));
-    setPetals(generated);
-  }, []);
+    })),
+  );
 
   return (
     <>

@@ -34,10 +34,12 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastY]);
 
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMobileOpen(false);
     setAccountOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     let mounted = true;

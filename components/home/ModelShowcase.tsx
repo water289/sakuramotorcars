@@ -1,12 +1,15 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { sakuraModels } from '@/lib/models-data';
+import type { CarModel } from '@/lib/models-data';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 
-export function ModelShowcase() {
+interface ModelShowcaseProps {
+  cars: CarModel[];
+}
+
+export function ModelShowcase({ cars }: ModelShowcaseProps) {
   return (
     <section className="bg-[#111218] py-24 px-6 lg:px-12">
       <div className="max-w-[1440px] mx-auto">
@@ -18,7 +21,7 @@ export function ModelShowcase() {
         </AnimatedReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {sakuraModels.map((model, i) => (
+          {cars.map((model, i) => (
             <AnimatedReveal key={model.id} delay={i * 0.15}>
               <Link href={`/models/${model.id}`} className="block group relative overflow-hidden aspect-[3/4]">
                 {/* Car image */}

@@ -21,7 +21,6 @@ const registerSchema = z.object({
 type RegisterForm = z.infer<typeof registerSchema>;
 
 export function RegisterForm() {
-  const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<RegisterForm>({
@@ -31,7 +30,6 @@ export function RegisterForm() {
 
   async function onSubmit(values: RegisterForm) {
     setIsSubmitting(true);
-    setError(null);
     const formData = new FormData();
     formData.set('email', values.email);
     formData.set('password', values.password);
@@ -42,7 +40,6 @@ export function RegisterForm() {
     const result = await registerAction(null, formData);
 
     if (result?.error) {
-      setError(result.error);
       setIsSubmitting(false);
       return;
     }

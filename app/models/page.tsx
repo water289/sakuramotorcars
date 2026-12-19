@@ -1,14 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { sakuraModels } from '@/lib/models-data';
+import { getPublishedCars } from '@/lib/cars';
 import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 import { SectionLabel } from '@/components/ui/SectionLabel';
-
-export const metadata: Metadata = {
-  title: 'The Collection',
-  description: 'The Sakura Motor Cars collection — Phantom, Kaze, and Yama. Three expressions of ultra-luxury, crafted in Paris.',
-};
 
 const specKeys = [
   { key: 'engine', label: 'Engine' },
@@ -19,7 +14,16 @@ const specKeys = [
   { key: 'transmission', label: 'Gearbox' },
 ] as const;
 
-export default function ModelsPage() {
+export const metadata: Metadata = {
+  title: 'The Collection',
+  description: 'The Sakura Motor Cars collection — Phantom, Kaze, and Yama. Three expressions of ultra-luxury, crafted in Paris.',
+};
+
+export const dynamic = 'force-dynamic';
+
+export default async function ModelsPage() {
+  const models = await getPublishedCars();
+
   return (
     <div className="bg-[#080808] min-h-screen">
       {/* Hero banner */}
@@ -45,7 +49,7 @@ export default function ModelsPage() {
 
       {/* Models — full-height cards */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 space-y-24">
-        {sakuraModels.map((model, i) => (
+        {models.map((model, i) => (
           <AnimatedReveal key={model.id} delay={i * 0.1}>
             <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${i % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}>
               {/* Image */}
@@ -127,7 +131,7 @@ export default function ModelsPage() {
               <thead>
                 <tr className="border-b border-white/10">
                   <th className="text-left py-4 px-4 text-[#8A8FA0] text-xs tracking-[0.25em] uppercase font-normal">Specification</th>
-                  {sakuraModels.map((m) => (
+                  {models.map((m) => (
                     <th key={m.id} className="py-4 px-4 text-center">
                       <p className="text-[#E8789A] text-xs tracking-[0.2em] uppercase mb-1">{m.subtitle}</p>
                       <p className="font-[Cormorant_Garamond,serif] text-lg text-[#F0EEE9] italic">{m.name}</p>
@@ -149,7 +153,7 @@ export default function ModelsPage() {
                 ].map(({ label, key }, i) => (
                   <tr key={label} className={i % 2 === 0 ? 'bg-[#1C1E26]/30' : ''}>
                     <td className="py-4 px-4 text-[#8A8FA0] text-sm">{label}</td>
-                    {sakuraModels.map((m) => {
+                    {models.map((m) => {
                       const val = key === 'basePrice' ? m.basePrice : m.specs[key as keyof typeof m.specs];
                       return (
                         <td key={m.id} className="py-4 px-4 text-center text-[#F0EEE9] text-sm">
