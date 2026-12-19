@@ -1,0 +1,119 @@
+[
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c01"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b01"
+    },
+    "vin": "SMCPH250000000001",
+    "colour": "Midnight Kyoto",
+    "odometerKm": 0,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c02"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b01"
+    },
+    "vin": "SMCPH250000000002",
+    "colour": "Midnight Kyoto",
+    "odometerKm": 0,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c03"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b01"
+    },
+    "vin": "SMCPH250000000003",
+    "colour": "Midnight Kyoto",
+    "odometerKm": 1800,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c04"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b02"
+    },
+    "vin": "SMCKZ250000000001",
+    "colour": "Midnight Kyoto",
+    "odometerKm": 0,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c05"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b02"
+    },
+    "vin": "SMCKZ250000000002",
+    "colour": "Midnight Kyoto",
+    "odometerKm": 0,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c06"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b02"
+    },
+    "vin": "SMCKZ250000000003",
+    "colour": "Midnight Kyoto",
+    "odometerKm": 1800,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c07"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b03"
+    },
+    "vin": "SMCYM250000000001",
+    "colour": "Arctic Pearl",
+    "odometerKm": 0,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c08"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b03"
+    },
+    "vin": "SMCYM250000000002",
+    "colour": "Arctic Pearl",
+    "odometerKm": 0,
+    "status": "available",
+    "location": "Paris Atelier"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000c09"
+    },
+    "carId": {
+      "$oid": "64f000000000000000000b03"
+    },
+    "vin": "SMCYM250000000003",
+    "colour": "Arctic Pearl",
+    "odometerKm": 1800,
+    "status": "available",
+    "location": "Paris Atelier"
+  }
+]

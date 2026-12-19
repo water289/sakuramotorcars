@@ -1,0 +1,23 @@
+[
+  {
+    "_id": {
+      "$oid": "64f000000000000000000a01"
+    },
+    "name": "Grand Tourer Saloon",
+    "slug": "grand-tourer-saloon"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000a02"
+    },
+    "name": "Grand Sport Coupé",
+    "slug": "grand-sport-coupe"
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000a03"
+    },
+    "name": "Luxury Electric SUV",
+    "slug": "luxury-electric-suv"
+  }
+]

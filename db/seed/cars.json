@@ -1,0 +1,232 @@
+[
+  {
+    "_id": {
+      "$oid": "64f000000000000000000b01"
+    },
+    "slug": "sakura-phantom",
+    "name": "Sakura Phantom",
+    "make": "Sakura",
+    "model": "Phantom",
+    "modelYear": 2025,
+    "categoryId": {
+      "$oid": "64f000000000000000000a01"
+    },
+    "tagline": "Silence is the loudest statement.",
+    "flagship": true,
+    "pricing": {
+      "purchaseCents": 28900000,
+      "rentPerDayCents": 240000,
+      "currency": "EUR"
+    },
+    "purchasable": true,
+    "rentable": true,
+    "powertrain": {
+      "type": "ICE",
+      "displacementL": 6.0,
+      "cylinders": 12,
+      "aspiration": "Twin-turbo",
+      "fuelType": "Petrol + Mild Hybrid"
+    },
+    "specs": {
+      "hp": 650,
+      "torqueNm": 850,
+      "zeroTo100": 4.2,
+      "topSpeedKmh": 280,
+      "drivetrain": "All-Wheel Drive",
+      "transmission": "9-Speed Automatic",
+      "weightKg": 2350,
+      "bootL": 560
+    },
+    "features": [
+      "Sakura Silence Cabin — 40% quieter than class competitors",
+      "Bespoke hand-stitched Nappa leather interior",
+      "21\" forged Asahi wheels in machined aluminium",
+      "Night Vision with Pedestrian Detection",
+      "Sakura Connect — AI concierge system",
+      "Massage + heating + ventilated front & rear seats",
+      "Panoramic starlight glass roof",
+      "Rear executive lounge configuration",
+      "Burmeister® 3D Surround Sound (18 speakers)"
+    ],
+    "colours": [
+      {
+        "name": "Midnight Kyoto",
+        "extraCents": 0
+      }
+    ],
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1920&q=80",
+        "alt": "Sakura Phantom",
+        "role": "hero"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1200&q=80",
+        "alt": "Sakura Phantom gallery image 1",
+        "role": "gallery"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200&q=80",
+        "alt": "Sakura Phantom gallery image 2",
+        "role": "gallery"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80",
+        "alt": "Sakura Phantom gallery image 3",
+        "role": "gallery"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1200&q=80",
+        "alt": "Sakura Phantom gallery image 4",
+        "role": "gallery"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=80",
+        "alt": "Sakura Phantom gallery image 5",
+        "role": "gallery"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=1200&q=80",
+        "alt": "Sakura Phantom gallery image 6",
+        "role": "gallery"
+      }
+    ],
+    "stats": {
+      "views": 0,
+      "wishlists": 0,
+      "orders": 0
+    },
+    "status": "published",
+    "createdAt": {
+      "$date": "2025-01-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000b02"
+    },
+    "slug": "sakura-kaze",
+    "name": "Sakura Kaze",
+    "make": "Sakura",
+    "model": "Kaze",
+    "modelYear": 2025,
+    "categoryId": {
+      "$oid": "64f000000000000000000a02"
+    },
+    "tagline": "Beauty that moves at the speed of desire.",
+    "flagship": false,
+    "pricing": {
+      "purchaseCents": 19800000,
+      "rentPerDayCents": 190000,
+      "currency": "EUR"
+    },
+    "purchasable": true,
+    "rentable": true,
+    "powertrain": {
+      "type": "ICE",
+      "displacementL": 4.0,
+      "cylinders": 8,
+      "aspiration": "Biturbo",
+      "fuelType": "Petrol"
+    },
+    "specs": {
+      "hp": 510,
+      "torqueNm": 680,
+      "zeroTo100": 3.6,
+      "topSpeedKmh": 310,
+      "drivetrain": "Rear-Wheel Drive",
+      "transmission": "8-Speed Dual-Clutch PDK",
+      "weightKg": 1860,
+      "bootL": 320
+    },
+    "features": [],
+    "colours": [],
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?w=1920&q=80",
+        "alt": "Sakura Kaze",
+        "role": "hero"
+      }
+    ],
+    "stats": {
+      "views": 0,
+      "wishlists": 0,
+      "orders": 0
+    },
+    "status": "published",
+    "createdAt": {
+      "$date": "2025-01-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "64f000000000000000000b03"
+    },
+    "slug": "sakura-yama",
+    "name": "Sakura Yama",
+    "make": "Sakura",
+    "model": "Yama",
+    "modelYear": 2025,
+    "categoryId": {
+      "$oid": "64f000000000000000000a03"
+    },
+    "tagline": "The future, refined to perfection.",
+    "flagship": false,
+    "pricing": {
+      "purchaseCents": 16500000,
+      "rentPerDayCents": 150000,
+      "currency": "EUR"
+    },
+    "purchasable": true,
+    "rentable": true,
+    "powertrain": {
+      "type": "EV",
+      "motorConfig": "Dual Motor All-Electric",
+      "rangeKmWltp": 620,
+      "charge10to80Min": 22
+    },
+    "specs": {
+      "hp": 680,
+      "torqueNm": 900,
+      "zeroTo100": 3.2,
+      "topSpeedKmh": 250,
+      "drivetrain": "All-Wheel Drive (Dual Motor)",
+      "transmission": "Single-Speed Direct Drive",
+      "weightKg": 2680,
+      "bootL": 680,
+      "frunkL": 85
+    },
+    "features": [],
+    "colours": [
+      {
+        "name": "Arctic Pearl",
+        "extraCents": 0
+      }
+    ],
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=1920&q=80",
+        "alt": "Sakura Yama in Arctic Pearl",
+        "role": "hero"
+      }
+    ],
+    "stats": {
+      "views": 0,
+      "wishlists": 0,
+      "orders": 0
+    },
+    "status": "published",
+    "createdAt": {
+      "$date": "2025-01-01T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2025-01-01T00:00:00Z"
+    }
+  }
+]

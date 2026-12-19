@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Update info folder — do not import into app or deploy
+update info/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
