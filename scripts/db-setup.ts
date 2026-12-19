@@ -46,7 +46,7 @@ async function main() {
         bsonType: 'object',
         required: ['email', 'passwordHash', 'role', 'status', 'createdAt'],
         properties: {
-          email: { bsonType: 'string', pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$' },
+          email: { bsonType: 'string', pattern: '^[^@\\s]+@[^@\\s]+(\\.[^@\\s]+)?$' },
           passwordHash: { bsonType: 'string', minLength: 50 },
           role: { enum: ['customer', 'staff', 'admin'] },
           status: { enum: ['active', 'blocked'] },
