@@ -7,36 +7,23 @@ if (!uri) {
   throw new Error('MONGODB_URI environment variable is required');
 }
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
+let clientPromise: Promise<MongoClient> | null = null;
 
-if (process.env.NODE_ENV === 'development') {
-  const globalWithMongo = globalThis as unknown as { _mongoClientPromise?: Promise<MongoClient> };
-  if (!globalWithMongo._mongoClientPromise) {
-    client = new MongoClient(uri, {
+function getClient(): Promise<MongoClient> {
+  if (!clientPromise) {
+    const client = new MongoClient(uri!, {
       serverApi: ServerApiVersion.v1,
       maxPoolSize: 10,
       serverSelectionTimeoutMS: 5000,
     });
-    globalWithMongo._mongoClientPromise = client.connect();
+    clientPromise = client.connect();
   }
-  clientPromise = globalWithMongo._mongoClientPromise;
-} else {
-  client = new MongoClient(uri, {
-    serverApi: ServerApiVersion.v1,
-    maxPoolSize: 10,
-    serverSelectionTimeoutMS: 5000,
-  });
-  clientPromise = client.connect();
+  return clientPromise;
 }
 
 export async function getDb(): Promise<Db> {
-  const c = await clientPromise;
-  return c.db(dbName);
-}
-
-export async function getClient(): Promise<MongoClient> {
-  return clientPromise;
+  const client = await getClient();
+  return client.db(dbName);
 }
 
 export async function cars() {

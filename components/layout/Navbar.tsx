@@ -1,9 +1,9 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, User } from 'lucide-react';
 
 const navLinks = [
   { label: 'Models', href: '/models' },
@@ -18,7 +18,10 @@ export function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [lastY, setLastY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [session, setSession] = useState<{ authenticated: boolean; userId?: string; role?: string } | null>(null);
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,12 +36,31 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setAccountOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch('/api/auth/session')
+      .then((r) => r.json())
+      .then((data) => { if (mounted) setSession(data); })
+      .catch(() => { if (mounted) setSession({ authenticated: false }); });
+    return () => { mounted = false; };
+  }, []);
+
+  const isAuthenticated = session?.authenticated === true;
+  const isAdmin = session?.role === 'admin';
+
+  const handleLogout = async () => {
+    setAccountOpen(false);
+    await fetch('/api/auth/logout', { method: 'POST' });
+    router.push('/');
+  };
 
   return (
     <>
       <motion.header
-        animate={{ y: hidden && !mobileOpen ? '-100%' : '0%' }}
+        animate={{ y: hidden && !mobileOpen && !accountOpen ? '-100%' : '0%' }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500 ${
           scrolled
@@ -79,6 +101,60 @@ export function Navbar() {
                 <span className="absolute -bottom-1 left-0 right-0 h-px bg-[#E8789A] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               </Link>
             ))}
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="text-xs tracking-[0.2em] uppercase transition-colors duration-300 relative group text-[#C9A96E] hover:text-[#F0EEE9]"
+              >
+                Admin
+                <span className="absolute -bottom-1 left-0 right-0 h-px bg-[#C9A96E] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              </Link>
+            )}
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setAccountOpen(!accountOpen)}
+                  className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#F0EEE9] hover:text-[#E8789A] transition-colors duration-300"
+                  aria-label="Account menu"
+                >
+                  <User size={16} />
+                  <span>Account</span>
+                </button>
+                {accountOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-[#111218] border border-white/5 p-3 rounded-[1px] shadow-2xl z-[1001]">
+                    <Link
+                      href="/account"
+                      onClick={() => setAccountOpen(false)}
+                      className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200"
+                    >
+                      My Account
+                    </Link>
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setAccountOpen(false)}
+                        className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200"
+                      >
+                        Admin Panel
+                      </Link>
+                    )}
+                    <button
+                      onClick={handleLogout}
+                      className="block w-full text-left px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#E8789A] hover:bg-[#E8789A]/10 transition-colors duration-200"
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#E8789A] text-[#E8789A] hover:bg-[#E8789A] hover:text-[#080808] transition-all duration-300"
+              >
+                Sign in
+              </Link>
+            )}
           </nav>
 
           {/* CTA */}
@@ -128,18 +204,53 @@ export function Navbar() {
                   </Link>
                 </motion.div>
               ))}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: navLinks.length * 0.08, duration: 0.4 }}
-              >
-                <Link
-                  href="/experience"
-                  className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: navLinks.length * 0.08, duration: 0.4 }}
                 >
-                  Book a Visit
-                </Link>
-              </motion.div>
+                  <Link
+                    href="/admin"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#C9A96E] italic"
+                  >
+                    Admin Panel
+                  </Link>
+                </motion.div>
+              )}
+              {isAuthenticated ? (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 1 : 0)) * 0.08, duration: 0.4 }}
+                >
+                  <button
+                    onClick={handleLogout}
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic text-left"
+                  >
+                    Sign out
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 1 : 0)) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/login"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+                  >
+                    Sign in
+                  </Link>
+                </motion.div>
+              )}
+              <Link
+                href="/experience"
+                className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+              >
+                Book a Visit
+              </Link>
             </nav>
             <div className="border-t border-white/10 pt-6 mt-6">
               <p className="text-[#8A8FA0] text-xs tracking-widest uppercase mb-2">8 Avenue Montaigne, 75008 Paris</p>
