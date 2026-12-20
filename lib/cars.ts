@@ -13,6 +13,11 @@ type DBSpecs = {
   fuelType?: string;
   weightKg?: number | string;
   bootL?: number | string;
+  co2Gkm?: number | string;
+  lengthMm?: number | string;
+  widthMm?: number | string;
+  heightMm?: number | string;
+  wheelbaseMm?: number | string;
 };
 
 type DBPowertrain = {
@@ -102,11 +107,11 @@ function mapSpecs(dbSpecs: DBSpecs | undefined): MappedSpecs {
     fuelType: s.fuelType || '—',
     weight: s.weightKg ? `${s.weightKg} kg` : '—',
     bootSpace: s.bootL ? `${s.bootL} L` : '—',
-    co2: s.fuelType ? '—' : '—',
-    length: '—',
-    width: '—',
-    height: '—',
-    wheelbase: '—',
+    co2: s.co2Gkm ? `${s.co2Gkm} g/km` : '—',
+    length: s.lengthMm ? `${s.lengthMm} mm` : '—',
+    width: s.widthMm ? `${s.widthMm} mm` : '—',
+    height: s.heightMm ? `${s.heightMm} mm` : '—',
+    wheelbase: s.wheelbaseMm ? `${s.wheelbaseMm} mm` : '—',
   };
 }
 

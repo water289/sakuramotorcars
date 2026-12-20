@@ -47,10 +47,28 @@ const contacts = [
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
-  const onSubmit = () => setSubmitted(true);
+  const onSubmit = async (data: FormData) => {
+    setError(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: 'Failed to send message' }));
+        setError(err.error || 'Failed to send message. Please try again.');
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError('Failed to send message. Please try again.');
+    }
+  };
 
   return (
     <div className="bg-[#080808] min-h-screen pt-28">
@@ -108,6 +126,11 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                {error && (
+                  <div className="bg-[#1C1E26] border border-[#E8789A]/30 p-4 rounded-[1px]">
+                    <p className="text-[#E8789A] text-sm">{error}</p>
+                  </div>
+                )}
                 <div>
                   <label className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase block mb-2">Your Name</label>
                   <input {...register('name')} className="sakura-input w-full px-4 py-3 text-sm" />

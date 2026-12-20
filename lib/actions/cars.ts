@@ -20,6 +20,23 @@ const carSchema = z.object({
   rentPerDayCents: z.coerce.number().min(0),
   currency: z.string().default('EUR'),
   powertrainType: z.enum(['ICE', 'EV']),
+  engine: z.string().optional(),
+  hp: z.coerce.number().optional(),
+  torqueNm: z.coerce.number().optional(),
+  zeroTo100: z.coerce.number().optional(),
+  topSpeedKmh: z.coerce.number().optional(),
+  transmission: z.string().optional(),
+  drivetrain: z.string().optional(),
+  fuelType: z.string().optional(),
+  weightKg: z.coerce.number().optional(),
+  bootL: z.coerce.number().optional(),
+  co2Gkm: z.coerce.number().optional(),
+  lengthMm: z.coerce.number().optional(),
+  widthMm: z.coerce.number().optional(),
+  heightMm: z.coerce.number().optional(),
+  wheelbaseMm: z.coerce.number().optional(),
+  coloursJson: z.string().optional(),
+  imagesJson: z.string().optional(),
   flagship: z.boolean().default(false),
   status: z.enum(['draft', 'published', 'archived']),
 });
@@ -42,6 +59,41 @@ export async function createCarAction(formData: FormData) {
     return { error: 'A car with this slug already exists.' };
   }
 
+  let colours: Array<{ name: string; hex: string }> = [];
+  let images: Array<{ url: string; alt?: string; role?: 'hero' | 'gallery' }> = [];
+
+  if (data.coloursJson) {
+    try {
+      colours = JSON.parse(data.coloursJson);
+    } catch {
+      colours = [];
+    }
+  }
+  if (data.imagesJson) {
+    try {
+      images = JSON.parse(data.imagesJson);
+    } catch {
+      images = [];
+    }
+  }
+
+  const specs: Record<string, unknown> = {};
+  if (data.engine) specs.engine = data.engine;
+  if (data.hp) specs.hp = data.hp;
+  if (data.torqueNm) specs.torqueNm = data.torqueNm;
+  if (data.zeroTo100) specs.zeroTo100 = data.zeroTo100;
+  if (data.topSpeedKmh) specs.topSpeedKmh = data.topSpeedKmh;
+  if (data.transmission) specs.transmission = data.transmission;
+  if (data.drivetrain) specs.drivetrain = data.drivetrain;
+  if (data.fuelType) specs.fuelType = data.fuelType;
+  if (data.weightKg) specs.weightKg = data.weightKg;
+  if (data.bootL) specs.bootL = data.bootL;
+  if (data.co2Gkm) specs.co2Gkm = data.co2Gkm;
+  if (data.lengthMm) specs.lengthMm = data.lengthMm;
+  if (data.widthMm) specs.widthMm = data.widthMm;
+  if (data.heightMm) specs.heightMm = data.heightMm;
+  if (data.wheelbaseMm) specs.wheelbaseMm = data.wheelbaseMm;
+
   const now = new Date();
   await collection.insertOne({
     slug: data.slug,
@@ -58,10 +110,10 @@ export async function createCarAction(formData: FormData) {
       currency: data.currency,
     },
     powertrain: { type: data.powertrainType },
-    specs: {},
+    specs,
     features: [],
-    colours: [],
-    images: [],
+    colours,
+    images,
     flagship: data.flagship === true,
     status: data.status,
     stats: { views: 0, orders: 0, wishlists: 0 },
@@ -87,6 +139,46 @@ export async function updateCarAction(formData: FormData) {
   if (!carId) return { error: 'Car ID is required.' };
   const collection = await getCarsCollection();
 
+  const existing = await collection.findOne({ slug: data.slug, _id: { $ne: new ObjectId(carId) } });
+  if (existing) {
+    return { error: 'A car with this slug already exists.' };
+  }
+
+  let colours: Array<{ name: string; hex: string }> = [];
+  let images: Array<{ url: string; alt?: string; role?: 'hero' | 'gallery' }> = [];
+
+  if (data.coloursJson) {
+    try {
+      colours = JSON.parse(data.coloursJson);
+    } catch {
+      colours = [];
+    }
+  }
+  if (data.imagesJson) {
+    try {
+      images = JSON.parse(data.imagesJson);
+    } catch {
+      images = [];
+    }
+  }
+
+  const specs: Record<string, unknown> = {};
+  if (data.engine) specs.engine = data.engine;
+  if (data.hp !== undefined) specs.hp = data.hp;
+  if (data.torqueNm !== undefined) specs.torqueNm = data.torqueNm;
+  if (data.zeroTo100 !== undefined) specs.zeroTo100 = data.zeroTo100;
+  if (data.topSpeedKmh !== undefined) specs.topSpeedKmh = data.topSpeedKmh;
+  if (data.transmission) specs.transmission = data.transmission;
+  if (data.drivetrain) specs.drivetrain = data.drivetrain;
+  if (data.fuelType) specs.fuelType = data.fuelType;
+  if (data.weightKg !== undefined) specs.weightKg = data.weightKg;
+  if (data.bootL !== undefined) specs.bootL = data.bootL;
+  if (data.co2Gkm !== undefined) specs.co2Gkm = data.co2Gkm;
+  if (data.lengthMm !== undefined) specs.lengthMm = data.lengthMm;
+  if (data.widthMm !== undefined) specs.widthMm = data.widthMm;
+  if (data.heightMm !== undefined) specs.heightMm = data.heightMm;
+  if (data.wheelbaseMm !== undefined) specs.wheelbaseMm = data.wheelbaseMm;
+
   const now = new Date();
   await collection.updateOne(
     { _id: new ObjectId(carId) },
@@ -106,6 +198,9 @@ export async function updateCarAction(formData: FormData) {
           currency: data.currency,
         },
         powertrain: { type: data.powertrainType },
+        specs,
+        colours,
+        images,
         flagship: data.flagship === true,
         status: data.status,
         updatedAt: now,

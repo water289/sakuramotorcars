@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { users as getUsersCollection } from '@/lib/db';
-import { updateProfileAction } from '@/lib/actions/users';
 import { ObjectId } from 'mongodb';
+import { ProfileForm } from '@/components/layout/ProfileForm';
 
 export const metadata: Metadata = { title: 'My Profile' };
 
@@ -48,65 +48,13 @@ export default async function AccountProfilePage() {
           <div className="lg:col-span-7">
             <div className="bg-[#111218] border border-white/5 p-8 rounded-[1px]">
               <h2 className="font-[Cormorant_Garamond,serif] text-3xl text-[#F0EEE9] italic mb-6">Edit Profile</h2>
-              <form action={async (formData) => {
-                await updateProfileAction(formData);
-              }} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">First Name</label>
-                  <input
-                    name="firstName"
-                    defaultValue={doc.name?.first}
-                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
-                    required
-                  />
-                </div>
-                <div className="space-y-3">
-                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Last Name</label>
-                  <input
-                    name="lastName"
-                    defaultValue={doc.name?.last}
-                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
-                    required
-                  />
-                </div>
-                <div className="space-y-3 md:col-span-2">
-                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Email</label>
-                  <input
-                    name="email"
-                    type="email"
-                    defaultValue={doc.email}
-                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
-                    required
-                    disabled
-                  />
-                  <p className="text-[#8A8FA0] text-xs mt-1">Email cannot be changed.</p>
-                </div>
-                <div className="space-y-3">
-                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Phone</label>
-                  <input
-                    name="phone"
-                    defaultValue={doc.phone}
-                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
-                  />
-                </div>
-                <div className="space-y-3">
-                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Country</label>
-                  <input
-                    name="country"
-                    defaultValue={doc.country}
-                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
-                    required
-                  />
-                </div>
-                <div className="md:col-span-2 flex justify-end pt-4">
-                  <button
-                    type="submit"
-                    className="px-8 py-3 text-xs tracking-[0.2em] uppercase bg-[#E8789A] text-[#080808] hover:bg-[#F2A5BF] transition-colors duration-300"
-                  >
-                    Save Changes
-                  </button>
-                </div>
-              </form>
+              <ProfileForm
+                firstName={doc.name?.first ?? ''}
+                lastName={doc.name?.last ?? ''}
+                email={doc.email ?? ''}
+                phone={doc.phone ?? ''}
+                country={doc.country ?? ''}
+              />
             </div>
           </div>
 

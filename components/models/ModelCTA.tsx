@@ -19,11 +19,29 @@ interface ModelCTAProps {
 
 export function ModelCTA({ modelName }: ModelCTAProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = () => setSubmitted(true);
+  const onSubmit = async (data: FormData) => {
+    setError(null);
+    try {
+      const res = await fetch('/api/test-drive', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, model: modelName }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: 'Failed to submit' }));
+        setError(err.error || 'Failed to submit. Please try again.');
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError('Failed to submit. Please try again.');
+    }
+  };
 
   return (
     <section className="bg-[#111218] py-24 px-6 lg:px-12">
@@ -45,6 +63,11 @@ export function ModelCTA({ modelName }: ModelCTAProps) {
           </div>
 
           <div className="bg-[#1C1E26] p-8 border border-white/5">
+            {error && (
+              <div className="bg-[#1C1E26] border border-[#E8789A]/30 p-4 rounded-[1px] mb-4">
+                <p className="text-[#E8789A] text-sm">{error}</p>
+              </div>
+            )}
             {submitted ? (
               <div className="text-center py-8">
                 <div className="text-[#E8789A] text-4xl mb-4">桜</div>

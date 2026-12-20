@@ -54,12 +54,30 @@ const gallery = [
 
 export function BespokePageClient() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { register, handleSubmit, watch, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
 
   const visionLength = watch('vision', '').length;
-  const onSubmit = () => setSubmitted(true);
+  const onSubmit = async (data: FormData) => {
+    setError(null);
+    try {
+      const res = await fetch('/api/bespoke', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: 'Failed to submit' }));
+        setError(err.error || 'Failed to submit. Please try again.');
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError('Failed to submit. Please try again.');
+    }
+  };
 
   return (
     <div className="bg-[#080808] min-h-screen">
@@ -171,6 +189,11 @@ export function BespokePageClient() {
             </AnimatedReveal>
           ) : (
             <AnimatedReveal delay={0.1}>
+              {error && (
+                <div className="bg-[#1C1E26] border border-[#E8789A]/30 p-4 rounded-[1px] mb-6">
+                  <p className="text-[#E8789A] text-sm">{error}</p>
+                </div>
+              )}
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
