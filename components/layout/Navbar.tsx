@@ -34,13 +34,6 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastY]);
 
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  if (prevPathname !== pathname) {
-    setPrevPathname(pathname);
-    setMobileOpen(false);
-    setAccountOpen(false);
-  }
-
   useEffect(() => {
     let mounted = true;
     fetch('/api/auth/session')

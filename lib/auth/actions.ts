@@ -134,3 +134,42 @@ export async function logoutAction() {
 
   return { success: true };
 }
+
+export async function resetPasswordAction(formData: FormData) {
+  const token = formData.get('token') as string;
+  const password = formData.get('password') as string;
+  const confirmPassword = formData.get('confirmPassword') as string;
+
+  if (!token || !password || !confirmPassword) {
+    return { error: 'Missing required fields.' };
+  }
+
+  if (password !== confirmPassword) {
+    return { error: 'Passwords do not match.' };
+  }
+
+  if (password.length < 10) {
+    return { error: 'Password must be at least 10 characters.' };
+  }
+
+  const userCollection = await users();
+  const user = await userCollection.findOne({
+    resetPasswordToken: token,
+    resetPasswordExpires: { $gt: new Date() },
+  });
+
+  if (!user) {
+    return { error: 'Invalid or expired reset token.' };
+  }
+
+  const passwordHash = await hashPassword(password);
+  await userCollection.updateOne(
+    { _id: user._id },
+    {
+      $set: { password: passwordHash },
+      $unset: { resetPasswordToken: '', resetPasswordExpires: '' },
+    },
+  );
+
+  return { success: true };
+}

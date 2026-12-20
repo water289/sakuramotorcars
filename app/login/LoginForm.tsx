@@ -82,6 +82,12 @@ export function LoginForm({ next }: LoginFormProps) {
         </div>
       </div>
 
+      <div className="flex items-center justify-between">
+        <label className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase cursor-pointer">
+          <a href="/forgot-password" className="text-[#E8789A] hover:text-[#F2A5BF] transition-colors">Forgot password?</a>
+        </label>
+      </div>
+
       <button
         type="submit"
         disabled={isSubmitting}

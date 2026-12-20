@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CarModel } from '@/lib/models-data';
 import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 import { SectionLabel } from '@/components/ui/SectionLabel';
@@ -23,6 +23,14 @@ const featureStories = [
 
 export function ModelDetailPage({ model }: ModelDetailPageProps) {
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxImg(null);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, []);
 
   return (
     <div className="bg-[#080808] min-h-screen">
