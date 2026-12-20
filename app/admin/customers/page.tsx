@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection } from '@/lib/db';
 import type { ObjectId } from 'mongodb';
+import { toggleCustomerBlockAction, deleteCustomerAction } from '@/lib/actions/users';
+import { Edit2, Delete } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Manage Customers' };
 
@@ -30,7 +32,6 @@ export default async function AdminCustomersPage() {
 
   const userDocs = (await userCollection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as UserDoc[];
 
-  // Aggregate order counts per user
   const orderCounts = await orderCollection
     .aggregate([
       { $group: { _id: '$userId', count: { $sum: 1 } } },
@@ -55,7 +56,7 @@ export default async function AdminCustomersPage() {
 
         <div className="bg-[#111218] border border-white/5 rounded-[1px] overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px]">
+            <table className="w-full min-w-[1100px]">
               <thead>
                 <tr className="border-b border-white/10">
                   <th className="text-left py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Customer</th>
@@ -65,22 +66,64 @@ export default async function AdminCustomersPage() {
                   <th className="text-left py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Tier</th>
                   <th className="text-right py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Orders</th>
                   <th className="text-left py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Joined</th>
+                  <th className="text-right py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {userDocs.map((u) => (
                   <tr key={u._id.toString()} className="border-b border-white/5 last:border-0 hover:bg-[#1C1E26]/40 transition-colors duration-200">
                     <td className="py-4 px-6">
-                      <p className="text-[#F0EEE9] text-sm">{u.name?.first} {u.name?.last}</p>
+                      <Link href={`/admin/customers/${u._id.toString()}`} className="text-[#F0EEE9] text-sm hover:text-[#E8789A] transition-colors duration-200">
+                        {u.name?.first} {u.name?.last}
+                      </Link>
                       <p className="text-[#8A8FA0] text-xs">{u.email}</p>
                     </td>
                     <td className="py-4 px-6 text-[#8A8FA0] text-xs uppercase tracking-[0.15em]">{u.role}</td>
-                    <td className="py-4 px-6 text-[#F0EEE9] text-sm">{u.status}</td>
+                    <td className="py-4 px-6">
+                      <form action={async (formData) => {
+                        await toggleCustomerBlockAction(formData);
+                      }} className="inline">
+                        <input name="customerId" type="hidden" value={u._id.toString()} />
+                        <select
+                          name="blocked"
+                          defaultValue={u.status === 'blocked' ? 'true' : 'false'}
+                          className="text-[0.6rem] tracking-[0.2em] uppercase px-2 py-1 rounded-[1px] bg-[#1C1E26]/50 text-[#F0EEE9] border border-white/10"
+                        >
+                          <option value="false">Active</option>
+                          <option value="true">Blocked</option>
+                        </select>
+                        <button type="submit" className="ml-2 p-1 text-[#E8789A] hover:text-[#F0EEE9] transition-colors duration-200">
+                          Save
+                        </button>
+                      </form>
+                    </td>
                     <td className="py-4 px-6 text-[#F0EEE9] text-sm">{u.country ?? '—'}</td>
                     <td className="py-4 px-6 text-[#C9A96E] text-sm">{u.loyaltyTier ?? 'none'}</td>
                     <td className="py-4 px-6 text-right text-[#8A8FA0] text-sm">{countMap.get(u._id.toString()) ?? 0}</td>
                     <td className="py-4 px-6 text-[#8A8FA0] text-sm">
                       {u.createdAt ? new Date(u.createdAt).toLocaleDateString('en-GB') : '—'}
+                    </td>
+                    <td className="py-4 px-6 text-right">
+                      <Link
+                        href={`/admin/customers/${u._id.toString()}`}
+                        className="p-2 text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200"
+                        title="Edit"
+                      >
+                        <Edit2 size={16} />
+                      </Link>
+                      <form action={async (formData) => {
+                        await deleteCustomerAction(formData);
+                      }}>
+                        <input name="customerId" type="hidden" value={u._id.toString()} />
+                        <button
+                          type="submit"
+                          className="ml-2 p-2 text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200"
+                          title="Delete"
+                          onClick={() => window.confirm(`Delete customer ${u.name?.first} ${u.name?.last}? This cannot be undone.`)}
+                        >
+                          <Delete size={16} />
+                        </button>
+                      </form>
                     </td>
                   </tr>
                 ))}

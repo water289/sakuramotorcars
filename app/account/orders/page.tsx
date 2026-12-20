@@ -75,7 +75,11 @@ export default async function AccountOrdersPage() {
                 <tbody>
                   {orders.map((order) => (
                     <tr key={order._id.toString()} className="border-b border-white/5 last:border-0">
-                      <td className="py-4 px-6 text-[#F0EEE9] text-sm font-mono">{order.orderRef}</td>
+                      <td className="py-4 px-6 text-[#F0EEE9] text-sm font-mono">
+                        <Link href={`/account/orders/${order._id.toString()}`} className="hover:text-[#E8789A] transition-colors duration-200">
+                          {order.orderRef}
+                        </Link>
+                      </td>
                       <td className="py-4 px-6 text-[#F0EEE9] text-sm">{order.snapshot?.carName ?? '—'}</td>
                       <td className="py-4 px-6 text-[#8A8FA0] text-xs uppercase tracking-[0.15em]">{order.type}</td>
                       <td className="py-4 px-6 text-[#F0EEE9] text-sm">{order.status}</td>

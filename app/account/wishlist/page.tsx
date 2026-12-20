@@ -4,7 +4,9 @@ import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import { getCurrentUser } from '@/lib/auth';
 import { wishlists as getWishlistsCollection, cars as getCarsCollection, users as getUsersCollection } from '@/lib/db';
+import { toggleWishlistAction } from '@/lib/actions/wishlists';
 import { ObjectId } from 'mongodb';
+import { Trash2 } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'My Wishlist' };
 
@@ -60,7 +62,7 @@ export default async function AccountWishlistPage() {
               const car = carMap.get(item.carId.toString());
               if (!car) return null;
               return (
-                <Link key={item._id.toString()} href={`/models/${car.slug ?? ''}`} className="group block bg-[#111218] border border-white/5 rounded-[1px] overflow-hidden hover:border-[#E8789A]/50 transition-all duration-300">
+                <div key={item._id.toString()} className="group relative bg-[#111218] border border-white/5 rounded-[1px] overflow-hidden hover:border-[#E8789A]/50 transition-all duration-300">
                   <div className="relative aspect-[16/10]">
                     {car.heroImage ? (
                       <Image src={car.heroImage} alt={car.name ?? ''} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-700" />
@@ -68,15 +70,27 @@ export default async function AccountWishlistPage() {
                       <div className="w-full h-full bg-[#1C1E26]" />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/60 to-transparent" />
+                    <form action={async (formData) => {
+                      await toggleWishlistAction(formData);
+                    }}>
+                      <input name="carId" type="hidden" value={car._id.toString()} />
+                      <button
+                        type="submit"
+                        className="absolute top-4 right-4 p-2 bg-[#080808]/80 backdrop-blur text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200 rounded-[1px] border border-white/10"
+                        title="Remove from wishlist"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </form>
                   </div>
-                  <div className="p-6 -mt-10 relative">
+                  <Link href={`/models/${car.slug ?? ''}`} className="block p-6 -mt-10 relative">
                     <p className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">{car.make}</p>
                     <p className="font-[Cormorant_Garamond,serif] text-2xl text-[#F0EEE9] italic">{car.name}</p>
                     <p className="text-[#C9A96E] text-sm mt-2">
                       {car.pricing?.purchaseCents ? `€${(car.pricing.purchaseCents / 100).toLocaleString('en-GB')}` : '—'}
                     </p>
-                  </div>
-                </Link>
+                  </Link>
+                </div>
               );
             })}
           </div>

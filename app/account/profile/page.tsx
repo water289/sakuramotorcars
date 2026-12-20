@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { users as getUsersCollection } from '@/lib/db';
+import { updateProfileAction } from '@/lib/actions/users';
 import { ObjectId } from 'mongodb';
 
 export const metadata: Metadata = { title: 'My Profile' };
@@ -28,8 +29,6 @@ export default async function AccountProfilePage() {
   const doc = (await userCollection.findOne({ _id: new ObjectId(user.id) }) as UserDoc | null);
   if (!doc) redirect('/login?next=/account/profile');
 
-  const fullName = `${doc.name?.first ?? ''} ${doc.name?.last ?? ''}`.trim() || 'Sakura Client';
-
   return (
     <div className="bg-[#080808] min-h-screen">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24">
@@ -44,40 +43,77 @@ export default async function AccountProfilePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 bg-[#111218] border border-white/5 p-8 rounded-[1px]">
-            <h2 className="font-[Cormorant_Garamond,serif] text-3xl text-[#F0EEE9] italic mb-6">Personal Details</h2>
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-              <div>
-                <dt className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">Full name</dt>
-                <dd className="text-[#F0EEE9] text-sm">{fullName}</dd>
-              </div>
-              <div>
-                <dt className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">Email</dt>
-                <dd className="text-[#F0EEE9] text-sm">{doc.email ?? '—'}</dd>
-              </div>
-              <div>
-                <dt className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">Phone</dt>
-                <dd className="text-[#F0EEE9] text-sm">{doc.phone ?? '—'}</dd>
-              </div>
-              <div>
-                <dt className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">Country</dt>
-                <dd className="text-[#F0EEE9] text-sm">{doc.country ?? '—'}</dd>
-              </div>
-              <div>
-                <dt className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">Member since</dt>
-                <dd className="text-[#F0EEE9] text-sm">{doc.createdAt ? new Date(doc.createdAt).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '—'}</dd>
-              </div>
-              <div>
-                <dt className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">Loyalty tier</dt>
-                <dd className="text-[#C9A96E] text-sm">{doc.loyaltyTier ?? 'none'}</dd>
-              </div>
-            </dl>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Edit form */}
+          <div className="lg:col-span-7">
+            <div className="bg-[#111218] border border-white/5 p-8 rounded-[1px]">
+              <h2 className="font-[Cormorant_Garamond,serif] text-3xl text-[#F0EEE9] italic mb-6">Edit Profile</h2>
+              <form action={async (formData) => {
+                await updateProfileAction(formData);
+              }} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">First Name</label>
+                  <input
+                    name="firstName"
+                    defaultValue={doc.name?.first}
+                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
+                    required
+                  />
+                </div>
+                <div className="space-y-3">
+                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Last Name</label>
+                  <input
+                    name="lastName"
+                    defaultValue={doc.name?.last}
+                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
+                    required
+                  />
+                </div>
+                <div className="space-y-3 md:col-span-2">
+                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Email</label>
+                  <input
+                    name="email"
+                    type="email"
+                    defaultValue={doc.email}
+                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
+                    required
+                    disabled
+                  />
+                  <p className="text-[#8A8FA0] text-xs mt-1">Email cannot be changed.</p>
+                </div>
+                <div className="space-y-3">
+                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Phone</label>
+                  <input
+                    name="phone"
+                    defaultValue={doc.phone}
+                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase mb-2">Country</label>
+                  <input
+                    name="country"
+                    defaultValue={doc.country}
+                    className="sakura-input w-full pl-4 pr-4 py-3 text-sm"
+                    required
+                  />
+                </div>
+                <div className="md:col-span-2 flex justify-end pt-4">
+                  <button
+                    type="submit"
+                    className="px-8 py-3 text-xs tracking-[0.2em] uppercase bg-[#E8789A] text-[#080808] hover:bg-[#F2A5BF] transition-colors duration-300"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
 
-          <div className="space-y-8">
+          {/* Read-only details */}
+          <div className="lg:col-span-5 space-y-8">
             <div className="bg-[#111218] border border-white/5 p-8 rounded-[1px]">
-              <h2 className="font-[Cormorant_Garamond,serif] text-2xl text-[#F0EEE9] italic mb-4">Account</h2>
+              <h2 className="font-[Cormorant_Garamond,serif] text-2xl text-[#F0EEE9] italic mb-6">Account</h2>
               <p className="text-[#8A8FA0] text-xs uppercase tracking-[0.2em] mb-1">Role</p>
               <p className="text-[#F0EEE9] text-sm mb-4">{doc.role ?? 'customer'}</p>
               <p className="text-[#8A8FA0] text-xs uppercase tracking-[0.2em] mb-1">Status</p>
@@ -85,7 +121,7 @@ export default async function AccountProfilePage() {
             </div>
 
             <div className="bg-[#111218] border border-white/5 p-8 rounded-[1px]">
-              <h2 className="font-[Cormorant_Garamond,serif] text-2xl text-[#F0EEE9] italic mb-4">Addresses</h2>
+              <h2 className="font-[Cormorant_Garamond,serif] text-2xl text-[#F0EEE9] italic mb-6">Addresses</h2>
               {doc.addresses && doc.addresses.length > 0 ? (
                 <ul className="space-y-4">
                   {doc.addresses.map((a, i) => (
