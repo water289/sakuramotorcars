@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { registerAction } from '@/lib/auth/actions';
+import { useRouter } from 'next/navigation';
 import { Mail, Lock, User, ArrowRight } from 'lucide-react';
 
 const registerSchema = z.object({
@@ -22,6 +23,7 @@ type RegisterForm = z.infer<typeof registerSchema>;
 
 export function RegisterForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter();
 
   const form = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
@@ -42,6 +44,11 @@ export function RegisterForm() {
     if (result?.error) {
       setIsSubmitting(false);
       return;
+    }
+
+    if (result?.success) {
+      router.push(result.next);
+      router.refresh();
     }
   }
 

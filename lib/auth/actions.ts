@@ -1,7 +1,6 @@
 'use server';
 
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { hashPassword, comparePassword, signToken, findUserByEmail } from '@/lib/auth';
 import { users } from '@/lib/db';
 import { z } from 'zod';
@@ -57,7 +56,7 @@ export async function loginAction(prevState: unknown, formData: FormData) {
   });
 
   const next = formData.get('next') as string || '/account';
-  redirect(next);
+  return { success: true, next };
 }
 
 export async function registerAction(prevState: unknown, formData: FormData) {
@@ -118,7 +117,7 @@ export async function registerAction(prevState: unknown, formData: FormData) {
     maxAge: 7 * 24 * 60 * 60,
   });
 
-  redirect('/account');
+  return { success: true, next: '/account' };
 }
 
 export async function logoutAction() {
@@ -132,5 +131,6 @@ export async function logoutAction() {
     path: '/',
     maxAge: 0,
   });
-  redirect('/');
+
+  return { success: true };
 }

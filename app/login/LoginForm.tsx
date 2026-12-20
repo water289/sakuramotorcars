@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { loginAction } from '@/lib/auth/actions';
+import { useRouter } from 'next/navigation';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
 
 const loginSchema = z.object({
@@ -20,6 +21,7 @@ interface LoginFormProps {
 
 export function LoginForm({ next }: LoginFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter();
 
   const form = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -38,6 +40,11 @@ export function LoginForm({ next }: LoginFormProps) {
     if (result?.error) {
       setIsSubmitting(false);
       return;
+    }
+
+    if (result?.success) {
+      router.push(result.next);
+      router.refresh();
     }
   }
 

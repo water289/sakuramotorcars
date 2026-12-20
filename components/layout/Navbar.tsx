@@ -123,26 +123,72 @@ export function Navbar() {
                   <span>Account</span>
                 </button>
                 {accountOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-[#111218] border border-white/5 p-3 rounded-[1px] shadow-2xl z-[1001]">
+                  <div className="absolute right-0 mt-2 w-56 bg-[#111218] border border-white/5 p-3 rounded-[1px] shadow-2xl z-[1001]">
                     <Link
                       href="/account"
                       onClick={() => setAccountOpen(false)}
-                      className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200"
+                      className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
                     >
                       My Account
                     </Link>
+                    <div className="text-[Tenor_Sans,sans-serif] text-[0.55rem] tracking-[0.2em] text-[#8A8FA0] uppercase mb-3 px-1">Account</div>
+                    <Link
+                      href="/account/orders"
+                      onClick={() => setAccountOpen(false)}
+                      className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                    >
+                      Orders
+                    </Link>
+                    <Link
+                      href="/account/wishlist"
+                      onClick={() => setAccountOpen(false)}
+                      className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                    >
+                      Wishlist
+                    </Link>
+                    <Link
+                      href="/account/profile"
+                      onClick={() => setAccountOpen(false)}
+                      className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200"
+                    >
+                      Profile
+                    </Link>
                     {isAdmin && (
-                      <Link
-                        href="/admin"
-                        onClick={() => setAccountOpen(false)}
-                        className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200"
-                      >
-                        Admin Panel
-                      </Link>
+                      <>
+                        <div className="text-[Tenor_Sans,sans-serif] text-[0.55rem] tracking-[0.2em] text-[#8A8FA0] uppercase mb-3 px-1 mt-2">Admin</div>
+                        <Link
+                          href="/admin"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Dashboard
+                        </Link>
+                        <Link
+                          href="/admin/cars"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Cars
+                        </Link>
+                        <Link
+                          href="/admin/orders"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Orders
+                        </Link>
+                        <Link
+                          href="/admin/customers"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200"
+                        >
+                          Customers
+                        </Link>
+                      </>
                     )}
                     <button
                       onClick={handleLogout}
-                      className="block w-full text-left px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#E8789A] hover:bg-[#E8789A]/10 transition-colors duration-200"
+                      className="block w-full text-left px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#E8789A] hover:bg-[#E8789A]/10 transition-colors duration-200 mt-3 pt-3 border-t border-white/5"
                     >
                       Sign out
                     </button>
@@ -216,7 +262,105 @@ export function Navbar() {
                     href="/admin"
                     className="font-[Cormorant_Garamond,serif] text-4xl text-[#C9A96E] italic"
                   >
-                    Admin Panel
+                    Admin Dashboard
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 1) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/cars"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#C9A96E] italic"
+                  >
+                    Admin Cars
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 2) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/orders"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#C9A96E] italic"
+                  >
+                    Admin Orders
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 3) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/customers"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#C9A96E] italic"
+                  >
+                    Admin Customers
+                  </Link>
+                </motion.div>
+              )}
+              {isAuthenticated && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 4 : 0)) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/account"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+                  >
+                    My Account
+                  </Link>
+                </motion.div>
+              )}
+              {isAuthenticated && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 4 : 0) + 1) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/account/orders"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+                  >
+                    My Orders
+                  </Link>
+                </motion.div>
+              )}
+              {isAuthenticated && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 4 : 0) + 2) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/account/wishlist"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+                  >
+                    My Wishlist
+                  </Link>
+                </motion.div>
+              )}
+              {isAuthenticated && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 4 : 0) + 3) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/account/profile"
+                    className="font-[Cormorant_Garamond,serif] text-4xl text-[#E8789A] italic"
+                  >
+                    My Profile
                   </Link>
                 </motion.div>
               )}
@@ -224,7 +368,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + (isAdmin ? 1 : 0)) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 4 : 0) + 4) * 0.08, duration: 0.4 }}
                 >
                   <button
                     onClick={handleLogout}
@@ -237,7 +381,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + (isAdmin ? 1 : 0)) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + (isAdmin ? 4 : 0) + 4) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/login"
