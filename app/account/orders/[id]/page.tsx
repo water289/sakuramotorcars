@@ -20,7 +20,8 @@ type OrderDoc = {
   updatedAt: Date;
 };
 
-export default async function AccountOrderDetailPage({ params }: { params: { id: string } }) {
+export default async function AccountOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const user = await getCurrentUser();
   if (!user) redirect('/login?next=/account/orders');
 
@@ -30,7 +31,7 @@ export default async function AccountOrderDetailPage({ params }: { params: { id:
   const userDoc = (await userCollection.findOne({ _id: new ObjectId(user.id) })) as { _id: ObjectId } | null;
   if (!userDoc) redirect('/login?next=/account/orders');
 
-  const order = (await orderCollection.findOne({ _id: new ObjectId(params.id), userId: userDoc._id })) as OrderDoc | null;
+  const order = (await orderCollection.findOne({ _id: new ObjectId(id), userId: userDoc._id })) as OrderDoc | null;
   if (!order) redirect('/account/orders');
 
   return (

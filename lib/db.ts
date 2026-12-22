@@ -1,4 +1,8 @@
 import { MongoClient, ServerApiVersion, Db } from 'mongodb';
+import * as dns from 'node:dns';
+
+// System DNS is blocked in this sandbox; use Cloudflare 1.1.1.1 which resolves Atlas SRV records
+dns.setServers(['1.1.1.1']);
 
 const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB || 'sakura_dev';

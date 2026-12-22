@@ -16,8 +16,8 @@ const carSchema = z.object({
   categoryId: z.string().min(1, 'Category is required.'),
   tagline: z.string().min(1, 'Tagline is required.'),
   description: z.string().optional(),
-  purchaseCents: z.coerce.number().min(0),
-  rentPerDayCents: z.coerce.number().min(0),
+  purchaseDollars: z.coerce.number().min(0),
+  rentPerDayDollars: z.coerce.number().min(0),
   currency: z.string().default('EUR'),
   powertrainType: z.enum(['ICE', 'EV']),
   engine: z.string().optional(),
@@ -105,8 +105,10 @@ export async function createCarAction(formData: FormData) {
     tagline: data.tagline,
     description: data.description || '',
     pricing: {
-      purchaseCents: data.purchaseCents,
-      rentPerDayCents: data.rentPerDayCents,
+      purchaseDollars: data.purchaseDollars,
+      purchaseCents: Math.round(data.purchaseDollars * 100),
+      rentPerDayDollars: data.rentPerDayDollars,
+      rentPerDayCents: Math.round(data.rentPerDayDollars * 100),
       currency: data.currency,
     },
     powertrain: { type: data.powertrainType },
@@ -193,8 +195,10 @@ export async function updateCarAction(formData: FormData) {
         tagline: data.tagline,
         description: data.description || '',
         pricing: {
-          purchaseCents: data.purchaseCents,
-          rentPerDayCents: data.rentPerDayCents,
+          purchaseDollars: data.purchaseDollars,
+          purchaseCents: Math.round(data.purchaseDollars * 100),
+          rentPerDayDollars: data.rentPerDayDollars,
+          rentPerDayCents: Math.round(data.rentPerDayDollars * 100),
           currency: data.currency,
         },
         powertrain: { type: data.powertrainType },
@@ -213,10 +217,10 @@ export async function updateCarAction(formData: FormData) {
 
 export async function deleteCarAction(formData: FormData) {
   const user = await requireRole(['admin']);
-  if (!user) return { error: 'Unauthorized' };
+  if (!user) return;
 
   const carId = formData.get('carId') as string;
-  if (!carId) return { error: 'Car ID is required.' };
+  if (!carId) return;
 
   const collection = await getCarsCollection();
   await collection.deleteOne({ _id: new ObjectId(carId) });

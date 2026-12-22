@@ -4,7 +4,6 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection } from '@/lib/db';
 import { ObjectId } from 'mongodb';
-import { updateOrderStatusAction, deleteOrderAction } from '@/lib/actions/orders';
 import { ArrowRight, Delete } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Manage Orders' };
@@ -95,25 +94,23 @@ export default async function AdminOrdersPage() {
                       <td className="py-4 px-6 text-[#F0EEE9] text-sm">{order.snapshot?.carName ?? '—'}</td>
                       <td className="py-4 px-6 text-[#8A8FA0] text-xs uppercase tracking-[0.15em]">{order.type}</td>
                       <td className="py-4 px-6">
-                        <form action={async (formData) => {
-                          await updateOrderStatusAction(formData);
-                        }} className="flex items-center gap-2">
-                          <input name="orderId" type="hidden" value={order._id.toString()} />
-                          <select
-                            name="status"
-                            defaultValue={order.status}
-                            className={`text-[0.6rem] tracking-[0.2em] uppercase px-2 py-1 rounded-[1px] ${statusStyles[order.status] ?? 'bg-[#8A8FA0]/10 text-[#8A8FA0]'}`}
-                          >
-                            {statusOptions.map((s) => (
-                              <option key={s} value={s} selected={order.status === s}>
-                                {s}
-                              </option>
-                            ))}
-                          </select>
-                          <button type="submit" className="p-1 text-[#E8789A] hover:text-[#F0EEE9] transition-colors duration-200">
-                            Save
-                          </button>
-                        </form>
+                      <form action={`/admin/orders/${order._id.toString()}/status`} method="POST" className="flex items-center gap-2">
+                        <input name="orderId" type="hidden" value={order._id.toString()} />
+                        <select
+                          name="status"
+                          defaultValue={order.status}
+                          className={`text-[0.6rem] tracking-[0.2em] uppercase px-2 py-1 rounded-[1px] ${statusStyles[order.status] ?? 'bg-[#8A8FA0]/10 text-[#8A8FA0]'}`}
+                        >
+                          {statusOptions.map((s) => (
+                            <option key={s} value={s} selected={order.status === s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                        <button type="submit" className="p-1 text-[#E8789A] hover:text-[#F0EEE9] transition-colors duration-200">
+                          Save
+                        </button>
+                      </form>
                       </td>
                       <td className="py-4 px-6 text-right text-[#F0EEE9] text-sm">
                         {order.totals?.totalCents ? `€${(order.totals.totalCents / 100).toLocaleString('en-GB')}` : '—'}
@@ -122,10 +119,7 @@ export default async function AdminOrdersPage() {
                         {new Date(order.createdAt).toLocaleDateString('en-GB')}
                       </td>
                       <td className="py-4 px-6 text-right">
-                        <form action={async (formData) => {
-                          await deleteOrderAction(formData);
-                        }}>
-                          <input name="orderId" type="hidden" value={order._id.toString()} />
+                        <form action={`/admin/orders/${order._id.toString()}/delete`} method="POST">
                           <button
                             type="submit"
                             className="p-2 text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200"

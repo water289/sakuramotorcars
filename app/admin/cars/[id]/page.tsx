@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { cars as getCarsCollection, categories as getCategoriesCollection } from '@/lib/db';
-import { updateCarAction } from '@/lib/actions/cars';
 import { ObjectId } from 'mongodb';
 
 export const metadata: Metadata = { title: 'Edit Car' };
@@ -27,12 +26,13 @@ type CarDoc = {
   status?: string;
 };
 
-export default async function EditCarPage({ params }: { params: { id: string } }) {
+export default async function EditCarPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const user = await requireRole(['admin']);
   if (!user) redirect('/login?next=/admin/cars');
 
   const collection = await getCarsCollection();
-  const car = (await collection.findOne({ _id: new ObjectId(params.id) })) as CarDoc | null;
+  const car = (await collection.findOne({ _id: new ObjectId(id) })) as CarDoc | null;
 
   if (!car) redirect('/admin/cars');
 
@@ -52,9 +52,7 @@ export default async function EditCarPage({ params }: { params: { id: string } }
           </Link>
         </div>
 
-        <form action={async (formData) => {
-          await updateCarAction(formData);
-        }} className="bg-[#111218] border border-white/5 p-8 rounded-[1px] space-y-8">
+        <form action={`/admin/cars/${car._id.toString()}/update`} method="POST" className="bg-[#111218] border border-white/5 p-8 rounded-[1px] space-y-8">
           <input name="carId" type="hidden" value={car._id.toString()} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">

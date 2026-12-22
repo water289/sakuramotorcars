@@ -6,8 +6,9 @@ import { ModelDetailPage } from '@/components/models/ModelDetailPage';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const car = await getCarBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const car = await getCarBySlug(slug);
   if (!car) {
     notFound();
   }
@@ -17,8 +18,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function ModelDetailPageRoute({ params }: { params: { slug: string } }) {
-  const car = await getCarBySlug(params.slug);
+export default async function ModelDetailPageRoute({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const car = await getCarBySlug(slug);
   if (!car) {
     notFound();
   }

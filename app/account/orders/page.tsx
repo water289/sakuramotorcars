@@ -14,7 +14,7 @@ type OrderDoc = {
   status: string;
   carId: ObjectId;
   snapshot?: { carName?: string };
-  totals?: { totalCents?: number };
+  totals?: { totalCents?: number; totalDollars?: number };
   createdAt: Date;
 };
 
@@ -84,7 +84,7 @@ export default async function AccountOrdersPage() {
                       <td className="py-4 px-6 text-[#8A8FA0] text-xs uppercase tracking-[0.15em]">{order.type}</td>
                       <td className="py-4 px-6 text-[#F0EEE9] text-sm">{order.status}</td>
                       <td className="py-4 px-6 text-right text-[#F0EEE9] text-sm">
-                        {order.totals?.totalCents ? `€${(order.totals.totalCents / 100).toLocaleString('en-GB')}` : '—'}
+                        {order.totals?.totalDollars ?? order.totals?.totalCents ? `€${(order.totals?.totalDollars ?? (order.totals.totalCents! / 100)).toLocaleString('en-GB')}` : '—'}
                       </td>
                       <td className="py-4 px-6 text-[#8A8FA0] text-sm">{new Date(order.createdAt).toLocaleDateString('en-GB')}</td>
                     </tr>

@@ -31,14 +31,15 @@ type OrderDoc = {
   createdAt: Date;
 };
 
-export default async function AdminCustomerDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminCustomerDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const user = await requireRole(['admin']);
   if (!user) redirect('/login?next=/admin/customers');
 
   const userCollection = await getUsersCollection();
   const orderCollection = await getOrdersCollection();
 
-  const doc = (await userCollection.findOne({ _id: new ObjectId(params.id) })) as UserDoc | null;
+  const doc = (await userCollection.findOne({ _id: new ObjectId(id) })) as UserDoc | null;
   if (!doc) redirect('/admin/customers');
 
   const orders = (await orderCollection

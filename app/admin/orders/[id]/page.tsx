@@ -41,7 +41,8 @@ type OrderDoc = {
 type UserDoc = { _id: ObjectId; name?: { first?: string; last?: string }; email?: string; phone?: string; country?: string };
 type CarDoc = { _id: ObjectId; name?: string; make?: string; model?: string; slug?: string };
 
-export default async function AdminOrderDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const user = await requireRole(['admin']);
   if (!user) redirect('/login?next=/admin/orders');
 
@@ -49,7 +50,7 @@ export default async function AdminOrderDetailPage({ params }: { params: { id: s
   const userCollection = await getUsersCollection();
   const carCollection = await getCarsCollection();
 
-  const order = (await orderCollection.findOne({ _id: new ObjectId(params.id) })) as OrderDoc | null;
+  const order = (await orderCollection.findOne({ _id: new ObjectId(id) })) as OrderDoc | null;
   if (!order) redirect('/admin/orders');
 
   const customer = (await userCollection.findOne({ _id: order.userId })) as UserDoc | null;

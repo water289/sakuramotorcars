@@ -76,26 +76,26 @@ export async function updateCustomerAction(formData: FormData) {
 
 export async function toggleCustomerBlockAction(formData: FormData) {
   const user = await requireRole(['admin']);
-  if (!user) return { error: 'Unauthorized' };
+  if (!user) return;
 
   const customerId = formData.get('customerId') as string;
   const blocked = formData.get('blocked') === 'true';
-  if (!customerId) return { error: 'Customer ID is required.' };
+  if (!customerId) return;
 
   const collection = await getUsersCollection();
   await collection.updateOne(
     { _id: new ObjectId(customerId) },
     { $set: { status: blocked ? 'blocked' : 'active', updatedAt: new Date() } },
   );
-  return { success: true };
+  return;
 }
 
 export async function deleteCustomerAction(formData: FormData) {
   const user = await requireRole(['admin']);
-  if (!user) return { error: 'Unauthorized' };
+  if (!user) return;
 
   const customerId = formData.get('customerId') as string;
-  if (!customerId) return { error: 'Customer ID is required.' };
+  if (!customerId) return;
 
   const collection = await getUsersCollection();
   await collection.deleteOne({ _id: new ObjectId(customerId) });

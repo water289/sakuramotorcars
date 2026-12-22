@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { cars as getCarsCollection } from '@/lib/db';
-import { deleteCarAction } from '@/lib/actions/cars';
 import type { ObjectId } from 'mongodb';
 import { Delete, Edit2, Eye } from 'lucide-react';
 
@@ -95,10 +94,7 @@ export default async function AdminCarsPage() {
                       >
                         <Eye size={16} />
                       </Link>
-                      <form action={async (formData) => {
-                        await deleteCarAction(formData);
-                      }}>
-                        <input name="carId" type="hidden" value={car._id.toString()} />
+                      <form action={`/admin/cars/${car._id.toString()}/delete`} method="POST">
                         <button
                           type="submit"
                           className="ml-2 p-2 text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200"

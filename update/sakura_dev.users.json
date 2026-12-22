@@ -1,0 +1,1492 @@
+[{
+  "_id": {
+    "$oid": "6b26771332d36cd67dc4ec1e"
+  },
+  "email": "customer1@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Amira",
+    "last": "Khan"
+  },
+  "phone": "+33 1 44 72 8800",
+  "country": "FR",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "10 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "gold",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-22T20:47:33.066Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771332d36cd67dc4ec1f"
+  },
+  "email": "customer2@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Julien",
+    "last": "Moreau"
+  },
+  "phone": "+33 1 44 72 8801",
+  "country": "DE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "11 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "gold",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-18T17:43:38.102Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771332d36cd67dc4ec20"
+  },
+  "email": "customer3@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Sophie",
+    "last": "Dubois"
+  },
+  "phone": "+33 1 44 72 8802",
+  "country": "GB",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "12 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "gold",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-09-18T03:47:32.382Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771332d36cd67dc4ec21"
+  },
+  "email": "customer4@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Kenji",
+    "last": "Sato"
+  },
+  "phone": "+33 1 44 72 8803",
+  "country": "CH",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "13 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "gold",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-24T15:32:35.162Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771432d36cd67dc4ec22"
+  },
+  "email": "customer5@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Elena",
+    "last": "Rossi"
+  },
+  "phone": "+33 1 44 72 8804",
+  "country": "BE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "14 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "gold",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-11-06T14:46:29.139Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771432d36cd67dc4ec23"
+  },
+  "email": "customer6@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Marcus",
+    "last": "Weber"
+  },
+  "phone": "+33 1 44 72 8805",
+  "country": "LU",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "15 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-18T13:16:24.135Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771432d36cd67dc4ec24"
+  },
+  "email": "customer7@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Clara",
+    "last": "Muller"
+  },
+  "phone": "+33 1 44 72 8806",
+  "country": "NL",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "16 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-26T03:25:38.056Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771432d36cd67dc4ec25"
+  },
+  "email": "customer8@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Thomas",
+    "last": "Chen"
+  },
+  "phone": "+33 1 44 72 8807",
+  "country": "IT",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "17 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-05T23:27:20.147Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771532d36cd67dc4ec26"
+  },
+  "email": "customer9@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Lina",
+    "last": "Bernard"
+  },
+  "phone": "+33 1 44 72 8808",
+  "country": "ES",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "18 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-12-07T16:06:04.463Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771532d36cd67dc4ec27"
+  },
+  "email": "customer10@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Omar",
+    "last": "Petrov"
+  },
+  "phone": "+33 1 44 72 8809",
+  "country": "AE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "19 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-06-25T11:24:01.923Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771532d36cd67dc4ec28"
+  },
+  "email": "customer11@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Amira",
+    "last": "Khan"
+  },
+  "phone": "+33 1 44 72 8810",
+  "country": "US",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "20 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-17T14:40:12.163Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771532d36cd67dc4ec29"
+  },
+  "email": "customer12@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Julien",
+    "last": "Moreau"
+  },
+  "phone": "+33 1 44 72 8811",
+  "country": "HK",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "21 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-11-06T05:20:13.622Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771632d36cd67dc4ec2a"
+  },
+  "email": "customer13@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Sophie",
+    "last": "Dubois"
+  },
+  "phone": "+33 1 44 72 8812",
+  "country": "SG",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "22 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-08T10:48:00.091Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771632d36cd67dc4ec2b"
+  },
+  "email": "customer14@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Kenji",
+    "last": "Sato"
+  },
+  "phone": "+33 1 44 72 8813",
+  "country": "JP",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "23 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-03T01:54:01.408Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771632d36cd67dc4ec2c"
+  },
+  "email": "customer15@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Elena",
+    "last": "Rossi"
+  },
+  "phone": "+33 1 44 72 8814",
+  "country": "CA",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "24 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "silver",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-20T17:46:06.475Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771632d36cd67dc4ec2d"
+  },
+  "email": "customer16@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Marcus",
+    "last": "Weber"
+  },
+  "phone": "+33 1 44 72 8815",
+  "country": "FR",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "25 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-12-07T00:28:49.053Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771632d36cd67dc4ec2e"
+  },
+  "email": "customer17@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Clara",
+    "last": "Muller"
+  },
+  "phone": "+33 1 44 72 8816",
+  "country": "DE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "26 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-05T06:08:23.529Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771732d36cd67dc4ec2f"
+  },
+  "email": "customer18@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Thomas",
+    "last": "Chen"
+  },
+  "phone": "+33 1 44 72 8817",
+  "country": "GB",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "27 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-11T14:40:03.125Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771732d36cd67dc4ec30"
+  },
+  "email": "customer19@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Lina",
+    "last": "Bernard"
+  },
+  "phone": "+33 1 44 72 8818",
+  "country": "CH",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "28 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-12-15T11:08:45.285Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771732d36cd67dc4ec31"
+  },
+  "email": "customer20@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Omar",
+    "last": "Petrov"
+  },
+  "phone": "+33 1 44 72 8819",
+  "country": "BE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "29 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-29T07:12:42.384Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771732d36cd67dc4ec32"
+  },
+  "email": "customer21@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Amira",
+    "last": "Khan"
+  },
+  "phone": "+33 1 44 72 8820",
+  "country": "LU",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "30 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-12-04T06:08:47.582Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771832d36cd67dc4ec33"
+  },
+  "email": "customer22@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Julien",
+    "last": "Moreau"
+  },
+  "phone": "+33 1 44 72 8821",
+  "country": "NL",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "31 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-23T06:56:15.642Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771832d36cd67dc4ec34"
+  },
+  "email": "customer23@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Sophie",
+    "last": "Dubois"
+  },
+  "phone": "+33 1 44 72 8822",
+  "country": "IT",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "32 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-28T07:26:56.606Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771832d36cd67dc4ec35"
+  },
+  "email": "customer24@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Kenji",
+    "last": "Sato"
+  },
+  "phone": "+33 1 44 72 8823",
+  "country": "ES",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "33 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-11-06T10:11:11.246Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771832d36cd67dc4ec36"
+  },
+  "email": "customer25@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Elena",
+    "last": "Rossi"
+  },
+  "phone": "+33 1 44 72 8824",
+  "country": "AE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "34 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-09-14T09:39:28.102Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771932d36cd67dc4ec37"
+  },
+  "email": "customer26@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Marcus",
+    "last": "Weber"
+  },
+  "phone": "+33 1 44 72 8825",
+  "country": "US",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "35 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-23T04:37:41.835Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771932d36cd67dc4ec38"
+  },
+  "email": "customer27@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Clara",
+    "last": "Muller"
+  },
+  "phone": "+33 1 44 72 8826",
+  "country": "HK",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "36 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-14T01:30:01.307Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771932d36cd67dc4ec39"
+  },
+  "email": "customer28@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Thomas",
+    "last": "Chen"
+  },
+  "phone": "+33 1 44 72 8827",
+  "country": "SG",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "37 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-12T14:28:30.179Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771932d36cd67dc4ec3a"
+  },
+  "email": "customer29@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Lina",
+    "last": "Bernard"
+  },
+  "phone": "+33 1 44 72 8828",
+  "country": "JP",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "38 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-08T16:03:14.871Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771932d36cd67dc4ec3b"
+  },
+  "email": "customer30@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Omar",
+    "last": "Petrov"
+  },
+  "phone": "+33 1 44 72 8829",
+  "country": "CA",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "39 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-09-20T11:39:04.359Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771a32d36cd67dc4ec3c"
+  },
+  "email": "customer31@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Amira",
+    "last": "Khan"
+  },
+  "phone": "+33 1 44 72 8830",
+  "country": "FR",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "40 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-21T03:46:41.659Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771a32d36cd67dc4ec3d"
+  },
+  "email": "customer32@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Julien",
+    "last": "Moreau"
+  },
+  "phone": "+33 1 44 72 8831",
+  "country": "DE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "41 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-04T18:43:43.952Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771a32d36cd67dc4ec3e"
+  },
+  "email": "customer33@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Sophie",
+    "last": "Dubois"
+  },
+  "phone": "+33 1 44 72 8832",
+  "country": "GB",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "42 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-09-05T14:05:09.884Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771a32d36cd67dc4ec3f"
+  },
+  "email": "customer34@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Kenji",
+    "last": "Sato"
+  },
+  "phone": "+33 1 44 72 8833",
+  "country": "CH",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "43 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-10-01T06:36:33.522Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771b32d36cd67dc4ec40"
+  },
+  "email": "customer35@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Elena",
+    "last": "Rossi"
+  },
+  "phone": "+33 1 44 72 8834",
+  "country": "BE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "44 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-19T08:34:32.989Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771b32d36cd67dc4ec41"
+  },
+  "email": "customer36@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Marcus",
+    "last": "Weber"
+  },
+  "phone": "+33 1 44 72 8835",
+  "country": "LU",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "45 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-07T11:52:16.650Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771b32d36cd67dc4ec42"
+  },
+  "email": "customer37@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Clara",
+    "last": "Muller"
+  },
+  "phone": "+33 1 44 72 8836",
+  "country": "NL",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "46 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-07-19T06:41:09.215Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771b32d36cd67dc4ec43"
+  },
+  "email": "customer38@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Thomas",
+    "last": "Chen"
+  },
+  "phone": "+33 1 44 72 8837",
+  "country": "IT",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "47 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-12-01T23:41:33.473Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771c32d36cd67dc4ec44"
+  },
+  "email": "customer39@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Lina",
+    "last": "Bernard"
+  },
+  "phone": "+33 1 44 72 8838",
+  "country": "ES",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "48 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-08-18T15:55:09.215Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b26771c32d36cd67dc4ec45"
+  },
+  "email": "customer40@example.com",
+  "passwordHash": "$2b$12$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "name": {
+    "first": "Omar",
+    "last": "Petrov"
+  },
+  "phone": "+33 1 44 72 8839",
+  "country": "AE",
+  "role": "customer",
+  "status": "active",
+  "addresses": [
+    {
+      "label": "Home",
+      "line1": "49 Rue Example",
+      "city": "Paris",
+      "postalCode": "75008",
+      "country": "FR",
+      "isDefault": true
+    }
+  ],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "isDemo": true,
+  "createdAt": {
+    "$date": "2026-12-18T00:19:26.130Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-19T12:22:42.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b2764276605cb3ecc87b604"
+  },
+  "email": "admin@sakuramotorcars.com",
+  "passwordHash": "$2b$12$cT/038xrbQdLfH23WwJ6UucU5Dzr9jnq0LPvOIRF3TQrchL1wovZy",
+  "name": {
+    "first": "Admin",
+    "last": "User"
+  },
+  "phone": "",
+  "country": "FR",
+  "role": "admin",
+  "status": "active",
+  "addresses": [],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "createdAt": {
+    "$date": "2026-12-20T05:14:14.899Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T05:14:14.899Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b27c329d4e855a194851b04"
+  },
+  "email": "admin@sakura-motorcars.com",
+  "passwordHash": "$2b$12$p/i1rQKNnrc/ECnsbyJDXO.DidvJpDFdgKGUC06PXQjyfi/.DpvCi",
+  "name": {
+    "first": "Admin",
+    "last": "User"
+  },
+  "phone": "",
+  "country": "FR",
+  "role": "admin",
+  "status": "active",
+  "addresses": [],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "createdAt": {
+    "$date": "2026-12-20T11:59:36.688Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T11:59:36.688Z"
+  }
+}]

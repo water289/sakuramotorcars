@@ -1,7 +1,8 @@
 import { LoginForm } from './LoginForm';
 
-export default function LoginPage({ searchParams }: { searchParams: { next?: string } }) {
-  const next = searchParams.next || '/account';
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const { next: nextParam } = await searchParams;
+  const next = nextParam || '/account';
 
   return (
     <div className="bg-[#080808] min-h-screen flex items-center justify-center px-6">

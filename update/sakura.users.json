@@ -1,0 +1,26 @@
+[{
+  "_id": {
+    "$oid": "6b27c179d68cb83d2c41bc9d"
+  },
+  "email": "admin@sakura-motorcars.com",
+  "passwordHash": "$2b$12$D5rR0Kv1BZZm/V2xDus1g.hW3823PMHyATD6A4J6sCyx9gTidjhKG",
+  "name": {
+    "first": "Admin",
+    "last": "User"
+  },
+  "phone": "",
+  "country": "FR",
+  "role": "admin",
+  "status": "active",
+  "addresses": [],
+  "loyaltyTier": "none",
+  "lastLoginAt": null,
+  "failedLogins": 0,
+  "lockedUntil": null,
+  "createdAt": {
+    "$date": "2026-12-20T11:52:25.331Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T11:52:25.331Z"
+  }
+}]

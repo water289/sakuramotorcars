@@ -7,11 +7,11 @@ import { ObjectId } from 'mongodb';
 
 export async function updateOrderStatusAction(formData: FormData) {
   const user = await requireRole(['admin']);
-  if (!user) return { error: 'Unauthorized' };
+  if (!user) return;
 
   const orderId = formData.get('orderId') as string;
   const status = formData.get('status') as string;
-  if (!orderId || !status) return { error: 'Missing parameters.' };
+  if (!orderId || !status) return;
 
   const collection = await getOrdersCollection();
   await collection.updateOne(
@@ -23,10 +23,10 @@ export async function updateOrderStatusAction(formData: FormData) {
 
 export async function deleteOrderAction(formData: FormData) {
   const user = await requireRole(['admin']);
-  if (!user) return { error: 'Unauthorized' };
+  if (!user) return;
 
   const orderId = formData.get('orderId') as string;
-  if (!orderId) return { error: 'Order ID is required.' };
+  if (!orderId) return;
 
   const collection = await getOrdersCollection();
   await collection.deleteOne({ _id: new ObjectId(orderId) });

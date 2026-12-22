@@ -5,10 +5,11 @@ import { ResetPasswordForm } from '@/components/layout/ResetPasswordForm';
 
 export const metadata: Metadata = { title: 'Reset Password' };
 
-export default async function ResetPasswordPage({ params }: { params: { token: string } }) {
+export default async function ResetPasswordPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
   const collection = await getUsersCollection();
   const user = await collection.findOne({
-    resetPasswordToken: params.token,
+    resetPasswordToken: token,
     resetPasswordExpires: { $gt: new Date() },
   });
 
@@ -23,7 +24,7 @@ export default async function ResetPasswordPage({ params }: { params: { token: s
       <h1 className="font-[Cormorant_Garamond,serif] text-4xl md:text-5xl text-[#F0EEE9] font-light italic mb-6 max-w-lg leading-tight">
         Enter New Password
       </h1>
-      <ResetPasswordForm token={params.token} />
+      <ResetPasswordForm token={token} />
     </div>
   );
 }

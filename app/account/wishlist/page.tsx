@@ -4,14 +4,13 @@ import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import { getCurrentUser } from '@/lib/auth';
 import { wishlists as getWishlistsCollection, cars as getCarsCollection, users as getUsersCollection } from '@/lib/db';
-import { toggleWishlistAction } from '@/lib/actions/wishlists';
 import { ObjectId } from 'mongodb';
 import { Trash2 } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'My Wishlist' };
 
 type WishlistDoc = { _id: ObjectId; carId: ObjectId; addedAt: Date };
-type CarDoc = { _id: ObjectId; slug?: string; name?: string; make?: string; heroImage?: string; pricing?: { purchaseCents?: number } };
+type CarDoc = { _id: ObjectId; slug?: string; name?: string; make?: string; heroImage?: string; pricing?: { purchaseDollars?: number; purchaseCents?: number } };
 
 export default async function AccountWishlistPage() {
   const user = await getCurrentUser();
@@ -70,9 +69,7 @@ export default async function AccountWishlistPage() {
                       <div className="w-full h-full bg-[#1C1E26]" />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/60 to-transparent" />
-                    <form action={async (formData) => {
-                      await toggleWishlistAction(formData);
-                    }}>
+                    <form action={`/api/wishlist/toggle`} method="POST">
                       <input name="carId" type="hidden" value={car._id.toString()} />
                       <button
                         type="submit"
@@ -87,7 +84,7 @@ export default async function AccountWishlistPage() {
                     <p className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">{car.make}</p>
                     <p className="font-[Cormorant_Garamond,serif] text-2xl text-[#F0EEE9] italic">{car.name}</p>
                     <p className="text-[#C9A96E] text-sm mt-2">
-                      {car.pricing?.purchaseCents ? `€${(car.pricing.purchaseCents / 100).toLocaleString('en-GB')}` : '—'}
+                      {car.pricing?.purchaseDollars ?? car.pricing?.purchaseCents ? `€${(car.pricing?.purchaseDollars ?? (car.pricing.purchaseCents! / 100)).toLocaleString('en-GB')}` : '—'}
                     </p>
                   </Link>
                 </div>

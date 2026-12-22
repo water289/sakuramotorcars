@@ -4,7 +4,6 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection } from '@/lib/db';
 import type { ObjectId } from 'mongodb';
-import { toggleCustomerBlockAction, deleteCustomerAction } from '@/lib/actions/users';
 import { Edit2, Delete } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Manage Customers' };
@@ -80,9 +79,7 @@ export default async function AdminCustomersPage() {
                     </td>
                     <td className="py-4 px-6 text-[#8A8FA0] text-xs uppercase tracking-[0.15em]">{u.role}</td>
                     <td className="py-4 px-6">
-                      <form action={async (formData) => {
-                        await toggleCustomerBlockAction(formData);
-                      }} className="inline">
+                      <form action={`/admin/customers/${u._id.toString()}/toggle`} method="POST" className="inline">
                         <input name="customerId" type="hidden" value={u._id.toString()} />
                         <select
                           name="blocked"
@@ -111,10 +108,7 @@ export default async function AdminCustomersPage() {
                       >
                         <Edit2 size={16} />
                       </Link>
-                      <form action={async (formData) => {
-                        await deleteCustomerAction(formData);
-                      }}>
-                        <input name="customerId" type="hidden" value={u._id.toString()} />
+                      <form action={`/admin/customers/${u._id.toString()}/delete`} method="POST">
                         <button
                           type="submit"
                           className="ml-2 p-2 text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200"

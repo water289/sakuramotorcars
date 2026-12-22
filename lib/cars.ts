@@ -44,7 +44,9 @@ type DBCarDoc = {
   make?: string;
   modelYear?: number;
   pricing?: {
+    purchaseDollars?: number;
     purchaseCents?: number;
+    rentPerDayDollars?: number;
     rentPerDayCents?: number;
     currency?: string;
   };
@@ -81,15 +83,14 @@ type MappedHighlight = {
   sub: string;
 };
 
-function formatPrice(cents: number): string {
-  const euros = (cents / 100).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-  return `€${euros}`;
+function formatPrice(dollars: number): string {
+  return `€${dollars.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 }
 
-function formatPriceRange(purchaseCents: number, rentPerDayCents?: number): string {
-  const base = formatPrice(purchaseCents);
-  if (rentPerDayCents && rentPerDayCents > 0) {
-    return `From ${base} / €${formatPrice(rentPerDayCents)} per day`;
+function formatPriceRange(purchaseDollars: number, rentPerDayDollars?: number): string {
+  const base = formatPrice(purchaseDollars);
+  if (rentPerDayDollars && rentPerDayDollars > 0) {
+    return `From ${base} / €${formatPrice(rentPerDayDollars)} per day`;
   }
   return `From ${base}`;
 }
@@ -152,15 +153,18 @@ function mapCarDocToModel(doc: DBCarDoc): CarModel {
   const specs = mapSpecs(doc.specs);
   const powertrainType = doc.powertrain?.type === 'EV' ? 'Electric' : 'ICE';
 
-  return {
-    id: doc.slug || '',
-    name: doc.name || '',
-    subtitle: doc.tagline || '',
-    tagline: doc.tagline || '',
-    category: doc.categoryId ? String(doc.categoryId) : doc.make || 'Grand Tourer',
-    year: doc.modelYear || 2025,
-    basePrice: formatPrice(doc.pricing?.purchaseCents || 0),
-    priceRange: formatPriceRange(doc.pricing?.purchaseCents || 0, doc.pricing?.rentPerDayCents),
+    const purchaseDollars = doc.pricing?.purchaseDollars ?? (doc.pricing?.purchaseCents ?? 0) / 100;
+    const rentPerDayDollars = doc.pricing?.rentPerDayDollars ?? (doc.pricing?.rentPerDayCents ?? 0) / 100;
+
+    return {
+      id: doc.slug || '',
+      name: doc.name || '',
+      subtitle: doc.tagline || '',
+      tagline: doc.tagline || '',
+      category: doc.categoryId ? String(doc.categoryId) : doc.make || 'Grand Tourer',
+      year: doc.modelYear || 2025,
+      basePrice: formatPrice(purchaseDollars),
+      priceRange: formatPriceRange(purchaseDollars, rentPerDayDollars),
     availableFrom: 'Now Available',
     heroImage,
     galleryImages,

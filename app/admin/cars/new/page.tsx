@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { categories as getCategoriesCollection } from '@/lib/db';
-import { createCarAction } from '@/lib/actions/cars';
 import type { ObjectId } from 'mongodb';
 
 export const metadata: Metadata = { title: 'Add Car' };
@@ -28,9 +27,7 @@ export default async function NewCarPage() {
           </Link>
         </div>
 
-        <form action={async (formData) => {
-          await createCarAction(formData);
-        }} className="bg-[#111218] border border-white/5 p-8 rounded-[1px] space-y-8">
+        <form action="/admin/cars/create" method="POST" className="bg-[#111218] border border-white/5 p-8 rounded-[1px] space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
               <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase">Slug</label>
