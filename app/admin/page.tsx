@@ -1,19 +1,18 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
-import { cars as getCarsCollection, orders as getOrdersCollection, users as getUsersCollection, contactMessages as getContactMessagesCollection, units as getUnitsCollection, reviews as getReviewsCollection, testDrives as getTestDrivesCollection, commissions as getCommissionsCollection, subscribers as getSubscribersCollection, auditLogs as getAuditLogsCollection } from '@/lib/db';
-import { Shield, Truck, CreditCard, Users, Mail, Car, Star, Calendar, Palette, Newspaper, FileText } from 'lucide-react';
+import { cars as getCarsCollection, orders as getOrdersCollection, users as getUsersCollection, contactMessages as getContactMessagesCollection, reviews as getReviewsCollection, testDrives as getTestDrivesCollection, commissions as getCommissionsCollection, subscribers as getSubscribersCollection, auditLogs as getAuditLogsCollection } from '@/lib/db';
+import { Shield, Truck, CreditCard, Users, Mail, Star, Calendar, Palette, Newspaper, FileText } from 'lucide-react';
 
 export default async function AdminPage() {
   const user = await requireRole(['admin']);
   if (!user) redirect('/login?next=/admin');
 
-  const [carsCollection, ordersCollection, usersCollection, contactCollection, unitsCollection, reviewsCollection, testDrivesCollection, commissionsCollection, subscribersCollection, auditLogsCollection] = await Promise.all([
+  const [carsCollection, ordersCollection, usersCollection, contactCollection, reviewsCollection, testDrivesCollection, commissionsCollection, subscribersCollection, auditLogsCollection] = await Promise.all([
     getCarsCollection(),
     getOrdersCollection(),
     getUsersCollection(),
     getContactMessagesCollection(),
-    getUnitsCollection(),
     getReviewsCollection(),
     getTestDrivesCollection(),
     getCommissionsCollection(),
@@ -29,13 +28,12 @@ export default async function AdminPage() {
     }
   };
 
-  const [carCount, orderCount, customerCount, pendingOrderCount, newMessageCount, unitCount, reviewCount, testDriveCount, commissionCount, subscriberCount, auditLogCount] = await Promise.all([
+  const [carCount, orderCount, customerCount, pendingOrderCount, newMessageCount, reviewCount, testDriveCount, commissionCount, subscriberCount, auditLogCount] = await Promise.all([
     safeCount(carsCollection),
     safeCount(ordersCollection),
     safeCount(usersCollection, { role: 'customer' }),
     safeCount(ordersCollection, { status: 'pending' }),
     safeCount(contactCollection, { status: 'new' }),
-    safeCount(unitsCollection),
     safeCount(reviewsCollection),
     safeCount(testDrivesCollection),
     safeCount(commissionsCollection),
@@ -49,7 +47,7 @@ export default async function AdminPage() {
     { title: 'Customers', value: customerCount, icon: Users, color: '#E8789A', href: '/admin/customers', label: 'Manage customers' },
     { title: 'Pending Orders', value: pendingOrderCount, icon: Truck, color: '#F2A5BF', href: '/admin/orders', label: 'Needs attention' },
     { title: 'New Messages', value: newMessageCount, icon: Mail, color: '#8A8FA0', href: '/admin/messages', label: 'Unread inquiries' },
-    { title: 'Fleet Units', value: unitCount, icon: Car, color: '#C9A96E', href: '/admin/units', label: 'Manage fleet' },
+    { title: 'New Messages', value: newMessageCount, icon: Mail, color: '#8A8FA0', href: '/admin/messages', label: 'Unread inquiries' },
     { title: 'Reviews', value: reviewCount, icon: Star, color: '#6eb8c9', href: '/admin/reviews', label: 'Moderate reviews' },
     { title: 'Test Drives', value: testDriveCount, icon: Calendar, color: '#E8789A', href: '/admin/test-drives', label: 'View requests' },
     { title: 'Commissions', value: commissionCount, icon: Palette, color: '#F2A5BF', href: '/admin/commissions', label: 'View commissions' },

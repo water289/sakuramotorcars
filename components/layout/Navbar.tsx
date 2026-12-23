@@ -142,7 +142,7 @@ export function Navbar() {
                   <span>Account</span>
                 </button>
                 {accountOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-[#111218] border border-white/5 p-3 rounded-[1px] shadow-2xl z-[1001]">
+                  <div className="absolute right-0 mt-2 w-56 bg-[#111218] border border-white/5 p-3 rounded-[1px] shadow-2xl z-[1001] max-h-[80vh] overflow-y-auto">
                     <Link
                       href="/account"
                       onClick={() => setAccountOpen(false)}
@@ -202,13 +202,6 @@ export function Navbar() {
                           className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
                         >
                           Orders
-                        </Link>
-                        <Link
-                          href="/admin/units"
-                          onClick={() => setAccountOpen(false)}
-                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
-                        >
-                          Fleet Units
                         </Link>
                         <Link
                           href="/admin/reviews"
@@ -387,20 +380,6 @@ export function Navbar() {
                   transition={{ delay: (navLinks.length + 4) * 0.08, duration: 0.4 }}
                 >
                   <Link
-                    href="/admin/units"
-                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
-                  >
-                    Fleet Units
-                  </Link>
-                </motion.div>
-              )}
-              {isAdmin && (
-                <motion.div
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 5) * 0.08, duration: 0.4 }}
-                >
-                  <Link
                     href="/admin/reviews"
                     className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
                   >
@@ -412,7 +391,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 6) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + 5) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/admin/test-drives"
@@ -426,7 +405,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 7) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + 6) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/admin/commissions"
@@ -440,7 +419,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 8) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + 7) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/admin/messages"
@@ -454,7 +433,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 9) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + 8) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/admin/wishlists"
@@ -468,7 +447,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 10) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + 9) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/admin/analytics"
@@ -482,7 +461,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 11) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + 10) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/admin/query"
@@ -496,7 +475,7 @@ export function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 13) * 0.08, duration: 0.4 }}
+                  transition={{ delay: (navLinks.length + 11) * 0.08, duration: 0.4 }}
                 >
                   <Link
                     href="/admin/audit-log"

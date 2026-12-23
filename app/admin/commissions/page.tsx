@@ -33,7 +33,12 @@ export default async function AdminCommissionsPage() {
   if (!user) redirect('/login?next=/admin/commissions');
 
   const collection = await getCommissionsCollection();
-  const docs = (await collection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as unknown as CommissionDoc[];
+  let docs: CommissionDoc[] = [];
+  try {
+    docs = (await collection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as unknown as CommissionDoc[];
+  } catch {
+    docs = [];
+  }
 
   return (
     <div className="bg-[#080808] min-h-screen">

@@ -30,13 +30,28 @@ export default async function AdminReviewsPage() {
   const carCollection = await getCarsCollection();
   const userCollection = await getUsersCollection();
 
-  const reviewDocs = (await reviewCollection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as ReviewDoc[];
+  let reviewDocs: ReviewDoc[] = [];
+  try {
+    reviewDocs = (await reviewCollection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as ReviewDoc[];
+  } catch {
+    reviewDocs = [];
+  }
   const userIds = [...new Set(reviewDocs.map((r) => r.userId.toString()))];
   const carIds = [...new Set(reviewDocs.map((r) => r.carId.toString()))];
-  const users = await userCollection.find({ _id: { $in: userIds.map((id) => new ObjectId(id)) } }).toArray() as unknown as UserDoc[];
-  const cars = await carCollection.find({ _id: { $in: carIds.map((id) => new ObjectId(id)) } }).toArray() as unknown as CarDoc[];
-  const userMap = new Map(users.map((u) => [u._id.toString(), u]));
-  const carMap = new Map(cars.map((c) => [c._id.toString(), c]));
+  let users: UserDoc[] = [];
+  let cars: CarDoc[] = [];
+  try {
+    users = await userCollection.find({ _id: { $in: userIds.map((id) => new ObjectId(id)) } }).toArray() as unknown as UserDoc[];
+  } catch {
+    users = [];
+  }
+  try {
+    cars = await carCollection.find({ _id: { $in: carIds.map((id) => new ObjectId(id)) } }).toArray() as unknown as CarDoc[];
+  } catch {
+    cars = [];
+  }
+  const userMap = new Map(users.map((u: UserDoc) => [u._id.toString(), u]));
+  const carMap = new Map(cars.map((c: CarDoc) => [c._id.toString(), c]));
 
   const statusStyles: Record<string, string> = {
     pending: 'bg-amber-500/10 text-amber-400',

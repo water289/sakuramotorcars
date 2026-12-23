@@ -29,7 +29,12 @@ export default async function AdminContactMessagesPage() {
   if (!user) redirect('/login?next=/admin/messages');
 
   const collection = await getContactMessagesCollection();
-  const docs = (await collection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as unknown as ContactDoc[];
+  let docs: ContactDoc[] = [];
+  try {
+    docs = (await collection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as unknown as ContactDoc[];
+  } catch {
+    docs = [];
+  }
 
   return (
     <div className="bg-[#080808] min-h-screen">

@@ -33,7 +33,12 @@ export default async function AdminTestDrivesPage() {
   if (!user) redirect('/login?next=/admin/test-drives');
 
   const collection = await getTestDrivesCollection();
-  const docs = (await collection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as unknown as TestDriveDoc[];
+  let docs: TestDriveDoc[] = [];
+  try {
+    docs = (await collection.find({}).sort({ createdAt: -1 }).limit(200).toArray()) as unknown as TestDriveDoc[];
+  } catch {
+    docs = [];
+  }
 
   return (
     <div className="bg-[#080808] min-h-screen">

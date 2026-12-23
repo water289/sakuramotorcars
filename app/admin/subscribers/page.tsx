@@ -19,7 +19,12 @@ export default async function AdminSubscribersPage() {
   if (!user) redirect('/login?next=/admin/subscribers');
 
   const collection = await getSubscribersCollection();
-  const docs = (await collection.find({}).sort({ createdAt: -1 }).limit(500).toArray()) as unknown as SubscriberDoc[];
+  let docs: SubscriberDoc[] = [];
+  try {
+    docs = (await collection.find({}).sort({ createdAt: -1 }).limit(500).toArray()) as unknown as SubscriberDoc[];
+  } catch {
+    docs = [];
+  }
 
   return (
     <div className="bg-[#080808] min-h-screen">
