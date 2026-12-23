@@ -1,6 +1,6 @@
 'use server';
 
-import { testDrives as getTestDrivesCollection, commissions as getCommissionsCollection, contactMessages as getContactMessagesCollection, reviews as getReviewsCollection, settings as getSettingsCollection, users as getUsersCollection, subscribers as getSubscribersCollection } from '@/lib/db';
+import { testDrives as getTestDrivesCollection, commissions as getCommissionsCollection, contactMessages as getContactMessagesCollection, reviews as getReviewsCollection, users as getUsersCollection, subscribers as getSubscribersCollection } from '@/lib/db';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { ObjectId } from 'mongodb';
@@ -60,33 +60,6 @@ export async function updateReviewStatusAction(formData: FormData) {
   await collection.updateOne({ _id: new ObjectId(id) }, { $set: { status, updatedAt: new Date() } });
   await logAudit('UPDATE_REVIEW', 'reviews', { entityId: id, status }, user.id);
   redirect('/admin/reviews');
-}
-
-export async function updateSettingsAction(formData: FormData) {
-  const user = await requireRole(['admin']);
-  if (!user) return;
-
-  const vatRate = Number(formData.get('vatRate') || 0.2);
-  const depositCents = Number(formData.get('depositCents') || 0);
-  const maxDays = Number(formData.get('maxDays') || 30);
-
-  const collection = await getSettingsCollection();
-  const existing = await collection.findOne({});
-  const update: Record<string, unknown> = {
-    $set: {
-      vatRate,
-      depositAmountCents: depositCents,
-      maxRentalDays: maxDays,
-      updatedAt: new Date(),
-    },
-  };
-  if (existing) {
-    await collection.updateOne({ _id: existing._id }, update);
-  } else {
-    await collection.insertOne({ vatRate, depositAmountCents: depositCents, maxRentalDays: maxDays, updatedAt: new Date() });
-  }
-  await logAudit('UPDATE_SETTINGS', 'settings', { vatRate, depositCents, maxDays }, user.id);
-  redirect('/admin/settings');
 }
 
 export async function updateCustomerTierAction(formData: FormData) {

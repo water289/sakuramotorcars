@@ -5,7 +5,7 @@ import * as dns from 'node:dns';
 dns.setServers(['1.1.1.1']);
 
 const uri = process.env.MONGODB_URI;
-const dbName = process.env.MONGODB_DB || 'sakura_dev';
+const dbName = process.env.MONGODB_DB || 'sakura';
 
 if (!uri) {
   throw new Error('MONGODB_URI environment variable is required');
@@ -70,16 +70,6 @@ export async function commissions() {
   return db.collection('commissions');
 }
 
-export async function carViews() {
-  const db = await getDb();
-  return db.collection('carViews');
-}
-
-export async function carDailyStats() {
-  const db = await getDb();
-  return db.collection('carDailyStats');
-}
-
 export async function auditLogs() {
   const db = await getDb();
   return db.collection('auditLogs');
@@ -93,11 +83,6 @@ export async function subscribers() {
 export async function contactMessages() {
   const db = await getDb();
   return db.collection('contactMessages');
-}
-
-export async function settings() {
-  const db = await getDb();
-  return db.collection('settings');
 }
 
 export async function users() {

@@ -3,8 +3,6 @@
 import { orders as getOrdersCollection, users as getUsersCollection, cars as getCarsCollection } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
 import { ObjectId } from 'mongodb';
-import { redirect } from 'next/navigation';
-import { settings as getSettingsCollection } from '@/lib/db';
 
 export interface CartItem {
   carId: string;
@@ -14,12 +12,14 @@ export interface CartItem {
   image: string;
 }
 
+const VAT_RATE = 0.2;
+
 export async function createOrderAction(formData: FormData) {
   const user = await getCurrentUser();
   if (!user) return { error: 'Unauthorized' };
 
   const carId = formData.get('carId') as string;
-  const type = formData.get('type') as string; // 'PURCHASE' or 'RENTAL'
+  const type = formData.get('type') as string;
   const color = formData.get('color') as string;
   const startDate = formData.get('startDate') as string;
   const endDate = formData.get('endDate') as string;
@@ -37,10 +37,6 @@ export async function createOrderAction(formData: FormData) {
   const purchaseDollars = pricing.purchaseDollars ?? (pricing.purchaseCents ?? 0) / 100;
   const rentPerDayDollars = pricing.rentPerDayDollars ?? (pricing.rentPerDayCents ?? 0) / 100;
 
-  const settingsCollection = await getSettingsCollection();
-  const settingsDoc = await settingsCollection.findOne({}) || {};
-  const vatRate = (settingsDoc as { vatRate?: number }).vatRate ?? 0.2;
-
   let subtotal = 0;
   let rentalInfo: { startDate?: Date; endDate?: Date; days?: number } | null = null;
 
@@ -54,7 +50,7 @@ export async function createOrderAction(formData: FormData) {
     subtotal = purchaseDollars;
   }
 
-  const vatCents = Math.round(subtotal * vatRate * 100);
+  const vatCents = Math.round(subtotal * VAT_RATE * 100);
   const subtotalCents = Math.round(subtotal * 100);
   const totalCents = subtotalCents + vatCents;
 
@@ -79,7 +75,7 @@ export async function createOrderAction(formData: FormData) {
     updatedAt: new Date(),
   });
 
-  redirect(`/account/orders/${result.insertedId.toString()}`);
+  return { success: true, orderId: result.insertedId.toString(), orderRef };
 }
 
 export async function getCartTotal(items: CartItem[]) {

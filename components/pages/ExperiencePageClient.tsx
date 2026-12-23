@@ -50,10 +50,16 @@ export function ExperiencePageClient() {
   const onSubmit = async (data: FormData) => {
     setError(null);
     try {
-      const res = await fetch('/api/experience', {
+      const res = await fetch('/api/test-drive', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          model: data.model,
+          message: `Experience: ${data.experience}\nDate: ${data.date}\nRequirements: ${data.requirements || 'None'}`,
+        }),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({ error: 'Failed to submit' }));

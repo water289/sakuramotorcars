@@ -260,13 +260,6 @@ export function Navbar() {
                           Query Panel
                         </Link>
                         <Link
-                          href="/admin/settings"
-                          onClick={() => setAccountOpen(false)}
-                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
-                        >
-                          Settings
-                        </Link>
-                        <Link
                           href="/admin/audit-log"
                           onClick={() => setAccountOpen(false)}
                           className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200"
@@ -496,20 +489,6 @@ export function Navbar() {
                     className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
                   >
                     Query Panel
-                  </Link>
-                </motion.div>
-              )}
-              {isAdmin && (
-                <motion.div
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (navLinks.length + 12) * 0.08, duration: 0.4 }}
-                >
-                  <Link
-                    href="/admin/settings"
-                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
-                  >
-                    Settings
                   </Link>
                 </motion.div>
               )}

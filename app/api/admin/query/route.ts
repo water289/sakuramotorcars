@@ -39,15 +39,6 @@ const EXAMPLE_QUERIES: Record<string, () => Promise<unknown[]>> = {
     const db = await getDb();
     return db.collection('subscribers').aggregate([{ $group: { _id: null, count: { $sum: 1 } } }]).toArray();
   },
-  'Car views (last 7 days)': async () => {
-    const db = await getDb();
-    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    return db.collection('carViews').find({ viewedAt: { $gte: since } }).limit(50).toArray();
-  },
-  'Daily stats summary': async () => {
-    const db = await getDb();
-    return db.collection('carDailyStats').find({}).limit(50).toArray();
-  },
   'Wishlists by car': async () => {
     const db = await getDb();
     return db.collection('wishlists').aggregate([{ $group: { _id: '$carId', count: { $sum: 1 } } }, { $sort: { count: -1 } }]).toArray();

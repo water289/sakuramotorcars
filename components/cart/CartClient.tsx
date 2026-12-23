@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { createOrderAction } from '@/lib/actions/cart';
 import { useToast } from '@/components/ui/Toast';
 
 interface CartItem {
@@ -18,6 +17,7 @@ export function CartClient() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [subtotal, setSubtotal] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const [purchasing, setPurchasing] = useState(false);
   const { showToast } = useToast();
 
   useEffect(() => {
@@ -25,7 +25,6 @@ export function CartClient() {
       const stored = localStorage.getItem('sakura_cart');
       if (stored) {
         const parsed = JSON.parse(stored) as CartItem[];
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setItems(parsed);
         setSubtotal(parsed.reduce((sum, item) => sum + item.priceDollars * item.quantity, 0));
       }
@@ -45,6 +44,36 @@ export function CartClient() {
     setSubtotal(next.reduce((sum, item) => sum + item.priceDollars * item.quantity, 0));
     window.dispatchEvent(new CustomEvent('sakura-cart-updated'));
     showToast('Item removed from cart', 'info');
+  };
+
+  const handlePurchase = async () => {
+    if (items.length === 0) return;
+    setPurchasing(true);
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          carId: items[0].carId,
+          type: 'PURCHASE',
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Failed to create order.', 'error');
+        setPurchasing(false);
+        return;
+      }
+      localStorage.removeItem('sakura_cart');
+      setItems([]);
+      setSubtotal(0);
+      window.dispatchEvent(new CustomEvent('sakura-cart-updated'));
+      showToast(`Order ${data.orderRef} placed successfully`, 'success');
+    } catch {
+      showToast('Failed to create order. Please try again.', 'error');
+    } finally {
+      setPurchasing(false);
+    }
   };
 
   if (!loaded) {
@@ -157,24 +186,14 @@ export function CartClient() {
                 </div>
               </div>
 
-              {items.map((item) => (
-                <form
-                  key={item.carId}
-                  action={async (formData: FormData) => {
-                    await createOrderAction(formData);
-                  }}
-                  className="space-y-3"
-                >
-                  <input name="carId" type="hidden" value={item.carId} />
-                  <input name="type" type="hidden" value="PURCHASE" />
-                  <button
-                    type="submit"
-                    className="w-full px-8 py-3 text-xs tracking-[0.25em] uppercase bg-[#E8789A] text-[#080808] hover:bg-[#F2A5BF] transition-colors duration-300"
-                  >
-                    Purchase {item.name}
-                  </button>
-                </form>
-              ))}
+              <button
+                onClick={handlePurchase}
+                disabled={purchasing}
+                className="w-full px-8 py-3 text-xs tracking-[0.25em] uppercase bg-[#E8789A] text-[#080808] hover:bg-[#F2A5BF] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {purchasing ? 'Processing…' : `Buy Now — €${totalDollars.toLocaleString('en-GB')}`}
+              </button>
+
               <p className="text-[#8A8FA0] text-[0.6rem] tracking-[0.15em] uppercase mt-6">
                 Secure payment &bull; Free delivery &bull; 14-day return
               </p>
