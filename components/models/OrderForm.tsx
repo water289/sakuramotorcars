@@ -1,9 +1,9 @@
 'use client';
 
-import { createOrderAction } from '@/lib/actions/cart';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useToast } from '@/components/ui/Toast';
 
 const orderSchema = z.object({
   carId: z.string().min(1, 'Car ID required'),
@@ -23,6 +23,7 @@ interface OrderFormProps {
 }
 
 export function OrderForm({ carId, name, purchaseDollars, rentPerDayDollars }: OrderFormProps) {
+  const { showToast } = useToast();
   const form = useForm<OrderFormData>({
     resolver: zodResolver(orderSchema),
     defaultValues: { carId, type: 'PURCHASE', color: '' },
@@ -35,7 +36,29 @@ export function OrderForm({ carId, name, purchaseDollars, rentPerDayDollars }: O
     if (data.color) formData.append('color', data.color);
     if (data.startDate) formData.append('startDate', data.startDate);
     if (data.endDate) formData.append('endDate', data.endDate);
-    await createOrderAction(formData);
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          carId: data.carId,
+          type: data.type,
+          color: data.color || '',
+          startDate: data.startDate || '',
+          endDate: data.endDate || '',
+        }),
+      });
+      const result = await res.json();
+      if (!res.ok) {
+        showToast(result.error || 'Failed to create order.', 'error');
+        return;
+      }
+      showToast(`Order ${result.orderRef} placed successfully`, 'success');
+      form.reset();
+    } catch {
+      showToast('Failed to create order. Please try again.', 'error');
+    }
   };
 
   return (

@@ -19,8 +19,15 @@ export async function POST(request: Request) {
     if (!userDoc) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
     const carCollection = await getCarsCollection();
-    const car = await carCollection.findOne({ _id: new ObjectId(carId) });
+    let car = null;
+    try {
+      car = await carCollection.findOne({ _id: new ObjectId(carId) });
+    } catch {}
+    if (!car) {
+      car = await carCollection.findOne({ slug: carId });
+    }
     if (!car) return NextResponse.json({ error: 'Car not found' }, { status: 404 });
+    const resolvedCarId = car._id;
 
     const pricing = car.pricing || {};
     const purchaseDollars = pricing.purchaseDollars ?? (pricing.purchaseCents ?? 0) / 100;
@@ -50,7 +57,7 @@ export async function POST(request: Request) {
       orderRef,
       type,
       userId: userDoc._id,
-      carId: new ObjectId(carId),
+      carId: resolvedCarId,
       color: color || '',
       status: 'pending',
       totals: {

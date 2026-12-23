@@ -17,7 +17,18 @@ export async function POST(request: Request) {
   const wishlistCollection = await getWishlistsCollection();
   const carCollection = await getCarsCollection();
 
-  const existing = await wishlistCollection.findOne({ userId: userDoc._id, carId: new ObjectId(carId) });
+  // Resolve carId: could be slug or ObjectId
+  let car = null;
+  try {
+    car = await carCollection.findOne({ _id: new ObjectId(carId) });
+  } catch {}
+  if (!car) {
+    car = await carCollection.findOne({ slug: carId });
+  }
+  if (!car) return NextResponse.json({ error: 'Car not found' }, { status: 404 });
+  const resolvedCarId = car._id;
+
+  const existing = await wishlistCollection.findOne({ userId: userDoc._id, carId: resolvedCarId });
 
   if (existing) {
     await wishlistCollection.deleteOne({ _id: existing._id });
@@ -25,12 +36,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, action: 'removed' });
   }
 
-  const car = await carCollection.findOne({ _id: new ObjectId(carId) });
-  if (!car) return NextResponse.json({ error: 'Car not found' }, { status: 404 });
-
   await wishlistCollection.insertOne({
     userId: userDoc._id,
-    carId: new ObjectId(carId),
+    carId: resolvedCarId,
     addedAt: new Date(),
   });
   await logAudit('WISHLIST_ADD', 'wishlists', { entityId: carId }, user.id);
