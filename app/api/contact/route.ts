@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { contactMessages as getContactMessagesCollection } from '@/lib/db';
 import { z } from 'zod';
 import { sanitizeInput } from '@/lib/security';
+import { logAudit } from '@/lib/actions/audit';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name required'),
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
       createdAt: new Date(),
     });
 
+    await logAudit('PUBLIC_SUBMIT', 'public_forms', { type: 'public_form' });
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: 'Failed to send message. Please try again.' }, { status: 500 });

@@ -3,6 +3,7 @@
 import { orders as getOrdersCollection } from '@/lib/db';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
+import { logAudit } from '@/lib/actions/audit';
 import { ObjectId } from 'mongodb';
 
 export async function updateOrderStatusAction(formData: FormData) {
@@ -18,6 +19,7 @@ export async function updateOrderStatusAction(formData: FormData) {
     { _id: new ObjectId(orderId) },
     { $set: { status, updatedAt: new Date() } },
   );
+  await logAudit('UPDATE_ORDER_STATUS', 'orders', { entityId: orderId, status }, user.id);
   redirect('/admin/orders');
 }
 
@@ -49,5 +51,6 @@ export async function deleteOrderAction(formData: FormData) {
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   await collection.updateOne({ _id: new ObjectId(orderId) }, update as any);
+  await logAudit('CANCEL_ORDER', 'orders', { entityId: orderId, note: 'Cancelled by admin' }, user.id);
   redirect('/admin/orders');
 }

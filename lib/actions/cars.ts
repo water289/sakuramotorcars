@@ -3,6 +3,7 @@
 import { cars as getCarsCollection } from '@/lib/db';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
+import { logAudit } from '@/lib/actions/audit';
 import { ObjectId } from 'mongodb';
 import { z } from 'zod';
 
@@ -123,6 +124,8 @@ export async function createCarAction(formData: FormData) {
     updatedAt: now,
   });
 
+  await logAudit('CREATE_CAR', 'cars', { entityId: data.slug, slug: data.slug, name: data.name }, user.id);
+
   redirect('/admin/cars');
 }
 
@@ -212,6 +215,8 @@ export async function updateCarAction(formData: FormData) {
     },
   );
 
+  await logAudit('UPDATE_CAR', 'cars', { entityId: carId, slug: data.slug, name: data.name, status: data.status }, user.id);
+
   redirect('/admin/cars');
 }
 
@@ -238,6 +243,7 @@ export async function deleteCarAction(formData: FormData) {
     { _id: new ObjectId(carId) },
     { $set: { status: 'archived', updatedAt: new Date() } },
   );
+  await logAudit('ARCHIVE_CAR', 'cars', { entityId: carId, name: car.name }, user.id);
   redirect('/admin/cars');
 }
 

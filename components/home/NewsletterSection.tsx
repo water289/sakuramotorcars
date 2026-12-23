@@ -5,10 +5,28 @@ import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 export function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) setSubmitted(true);
+    setError('');
+    if (!email) return;
+    try {
+      const res = await fetch('/api/subscribers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || 'Subscription failed. Please try again.');
+        return;
+      }
+      setSubmitted(true);
+      setEmail('');
+    } catch {
+      setError('Subscription failed. Please try again.');
+    }
   };
 
   return (
@@ -46,6 +64,9 @@ export function NewsletterSection() {
                 Request Access
               </button>
             </form>
+          )}
+          {error && (
+            <p className="text-[#E8789A] text-xs mt-4" role="alert">{error}</p>
           )}
         </AnimatedReveal>
       </div>

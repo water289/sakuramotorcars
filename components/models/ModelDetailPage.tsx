@@ -8,6 +8,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { SpecTable } from '@/components/models/SpecTable';
 import { ColorSelector } from '@/components/models/ColorSelector';
 import { ModelCTA } from '@/components/models/ModelCTA';
+import { ReviewForm } from '@/components/ui/ReviewForm';
 
 interface ModelDetailPageProps {
   model: CarModel;
@@ -210,6 +211,23 @@ export function ModelDetailPage({ model }: ModelDetailPageProps) {
           </button>
         </div>
       )}
+
+      {/* Reviews */}
+      <section className="py-24 px-6 lg:px-12 bg-[#0d0d0d]">
+        <div className="max-w-[1440px] mx-auto">
+          <AnimatedReveal className="mb-12">
+            <SectionLabel>Community</SectionLabel>
+            <h2 className="font-[Cormorant_Garamond,serif] text-4xl text-[#F0EEE9] font-light italic">
+              Share Your Experience
+            </h2>
+          </AnimatedReveal>
+          <AnimatedReveal delay={0.1}>
+            <div className="bg-[#111218] border border-white/5 p-8 rounded-[1px] max-w-2xl">
+              <ReviewForm carId={model.id} />
+            </div>
+          </AnimatedReveal>
+        </div>
+      </section>
 
       {/* CTA form */}
       <ModelCTA modelName={model.name} />

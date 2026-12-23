@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { wishlists as getWishlistsCollection, users as getUsersCollection, cars as getCarsCollection } from '@/lib/db';
+import { logAudit } from '@/lib/actions/audit';
 import { ObjectId } from 'mongodb';
 
 export async function POST(request: Request) {
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
 
   if (existing) {
     await wishlistCollection.deleteOne({ _id: existing._id });
+    await logAudit('WISHLIST_REMOVE', 'wishlists', { entityId: carId }, user.id);
     return NextResponse.json({ success: true, action: 'removed' });
   }
 
@@ -31,5 +33,6 @@ export async function POST(request: Request) {
     carId: new ObjectId(carId),
     addedAt: new Date(),
   });
+  await logAudit('WISHLIST_ADD', 'wishlists', { entityId: carId }, user.id);
   return NextResponse.json({ success: true, action: 'added' });
 }

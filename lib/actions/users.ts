@@ -3,6 +3,7 @@
 import { users as getUsersCollection } from '@/lib/db';
 import { redirect } from 'next/navigation';
 import { requireRole, getCurrentUser } from '@/lib/auth';
+import { logAudit } from '@/lib/actions/audit';
 import { ObjectId } from 'mongodb';
 import { z } from 'zod';
 
@@ -71,6 +72,7 @@ export async function updateCustomerAction(formData: FormData) {
     },
   );
 
+  await logAudit('UPDATE_CUSTOMER', 'users', { entityId: customerId, name: `${data.firstName} ${data.lastName}` }, user.id);
   redirect('/admin/customers');
 }
 
@@ -87,6 +89,7 @@ export async function toggleCustomerBlockAction(formData: FormData) {
     { _id: new ObjectId(customerId) },
     { $set: { status: blocked ? 'blocked' : 'active', updatedAt: new Date() } },
   );
+  await logAudit('TOGGLE_CUSTOMER_BLOCK', 'users', { entityId: customerId, status: blocked ? 'blocked' : 'active' }, user.id);
   return;
 }
 
@@ -106,5 +109,6 @@ export async function deleteCustomerAction(formData: FormData) {
     { _id: new ObjectId(customerId) },
     { $set: { status: 'blocked', updatedAt: new Date() } },
   );
+  await logAudit('BLOCK_CUSTOMER', 'users', { entityId: customerId, note: 'Blocked instead of hard delete' }, user.id);
   redirect('/admin/customers');
 }

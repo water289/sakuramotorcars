@@ -6,6 +6,7 @@ import { categories as getCategories } from '@/lib/db';
 import type { CarSpecs, CarHighlight, CarColor } from '@/lib/models-data';
 import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { WishlistButton } from '@/components/ui/WishlistButton';
 
 export const metadata: Metadata = {
   title: 'Browse Collection — Sakura Motor Cars',
@@ -200,9 +201,7 @@ function CarCard({ car }: { car: CarWithPrice }) {
           </div>
         )}
         <div className="absolute bottom-4 left-4 z-10 flex gap-2">
-          <button className="p-2 bg-[#080808]/80 backdrop-blur text-[#F0EEE9] hover:text-[#E8789A] transition-colors duration-200 rounded-[1px] border border-white/10" title="Add to Wishlist">
-            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-          </button>
+          <WishlistButton carId={car.id} />
           <button className="p-2 bg-[#080808]/80 backdrop-blur text-[#F0EEE9] hover:text-[#E8789A] transition-colors duration-200 rounded-[1px] border border-white/10" title="Add to Cart">
             <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 10h5.5l2 6H2.5z"/><path d="M15.5 10h5.5l2 6h-9.5z"/></svg>
           </button>
