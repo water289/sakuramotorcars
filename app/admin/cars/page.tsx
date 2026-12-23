@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { cars as getCarsCollection } from '@/lib/db';
 import type { ObjectId } from 'mongodb';
-import { Delete, Edit2, Eye } from 'lucide-react';
+import { Edit2, Eye } from 'lucide-react';
+import { DeleteCarButton } from './components/DeleteCarButton';
 
 export const metadata: Metadata = { title: 'Manage Cars' };
 
@@ -94,16 +95,7 @@ export default async function AdminCarsPage() {
                       >
                         <Eye size={16} />
                       </Link>
-                      <form action={`/admin/cars/${car._id.toString()}/delete`} method="POST">
-                        <button
-                          type="submit"
-                          className="ml-2 p-2 text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200"
-                          title="Delete"
-                          onClick={() => window.confirm(`Delete "${car.name}"? This cannot be undone.`)}
-                        >
-                          <Delete size={16} />
-                        </button>
-                      </form>
+                      <DeleteCarButton carId={car._id.toString()} carName={car.name ?? ''} />
                     </td>
                   </tr>
                 ))}

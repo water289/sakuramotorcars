@@ -21,18 +21,26 @@ export default async function AdminPage() {
     getAuditLogsCollection(),
   ]);
 
+  const safeCount = async (collection: any, filter?: any) => {
+    try {
+      return await collection.countDocuments(filter);
+    } catch {
+      return 0;
+    }
+  };
+
   const [carCount, orderCount, customerCount, pendingOrderCount, newMessageCount, unitCount, reviewCount, testDriveCount, commissionCount, subscriberCount, auditLogCount] = await Promise.all([
-    carsCollection.countDocuments({}),
-    ordersCollection.countDocuments({}),
-    usersCollection.countDocuments({ role: 'customer' }),
-    ordersCollection.countDocuments({ status: 'pending' }),
-    contactCollection.countDocuments({ status: 'new' }),
-    unitsCollection.countDocuments({}),
-    reviewsCollection.countDocuments({}),
-    testDrivesCollection.countDocuments({}),
-    commissionsCollection.countDocuments({}),
-    subscribersCollection.countDocuments({}),
-    auditLogsCollection.countDocuments({}),
+    safeCount(carsCollection),
+    safeCount(ordersCollection),
+    safeCount(usersCollection, { role: 'customer' }),
+    safeCount(ordersCollection, { status: 'pending' }),
+    safeCount(contactCollection, { status: 'new' }),
+    safeCount(unitsCollection),
+    safeCount(reviewsCollection),
+    safeCount(testDrivesCollection),
+    safeCount(commissionsCollection),
+    safeCount(subscribersCollection),
+    safeCount(auditLogsCollection),
   ]);
 
   const statCards = [

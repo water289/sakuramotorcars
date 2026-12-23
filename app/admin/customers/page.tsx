@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection } from '@/lib/db';
 import type { ObjectId } from 'mongodb';
-import { Edit2, Delete } from 'lucide-react';
+import { Edit2 } from 'lucide-react';
+import { DeleteCustomerButton } from './components/DeleteCustomerButton';
 
 export const metadata: Metadata = { title: 'Manage Customers' };
 
@@ -108,16 +109,7 @@ export default async function AdminCustomersPage() {
                       >
                         <Edit2 size={16} />
                       </Link>
-                      <form action={`/admin/customers/${u._id.toString()}/delete`} method="POST">
-                        <button
-                          type="submit"
-                          className="ml-2 p-2 text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200"
-                          title="Delete"
-                          onClick={() => window.confirm(`Delete customer ${u.name?.first} ${u.name?.last}? This cannot be undone.`)}
-                        >
-                          <Delete size={16} />
-                        </button>
-                      </form>
+                      <DeleteCustomerButton customerId={u._id.toString()} name={`${u.name?.first ?? ''} ${u.name?.last ?? ''}`.trim()} />
                     </td>
                   </tr>
                 ))}

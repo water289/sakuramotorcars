@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection } from '@/lib/db';
 import { ObjectId } from 'mongodb';
-import { ArrowRight, Delete } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { DeleteOrderButton } from './components/DeleteOrderButton';
 
 export const metadata: Metadata = { title: 'Manage Orders' };
 
@@ -119,24 +120,15 @@ export default async function AdminOrdersPage() {
                         {new Date(order.createdAt).toLocaleDateString('en-GB')}
                       </td>
                       <td className="py-4 px-6 text-right">
-                        <form action={`/admin/orders/${order._id.toString()}/delete`} method="POST">
-                          <button
-                            type="submit"
-                            className="p-2 text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200"
-                            title="Delete"
-                            onClick={() => window.confirm(`Delete order ${order.orderRef}? This cannot be undone.`)}
+                          <DeleteOrderButton orderRef={order.orderRef} orderId={order._id.toString()} />
+                          <Link
+                            href={`/admin/orders/${order._id.toString()}`}
+                            className="ml-2 p-2 text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200"
+                            title="View details"
                           >
-                            <Delete size={16} />
-                          </button>
-                        </form>
-                        <Link
-                          href={`/admin/orders/${order._id.toString()}`}
-                          className="ml-2 p-2 text-[#8A8FA0] hover:text-[#F0EEE9] transition-colors duration-200"
-                          title="View details"
-                        >
-                          <ArrowRight size={16} />
-                        </Link>
-                      </td>
+                            <ArrowRight size={16} />
+                          </Link>
+                        </td>
                     </tr>
                   );
                 })}

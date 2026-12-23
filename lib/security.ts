@@ -94,9 +94,13 @@ export async function verifyUserActiveAndRole(
   userId: string,
   requiredRoles: string[] = ['customer', 'staff', 'admin'],
 ): Promise<{ id: string; role: string } | null> {
-  const user = await getUserById(userId);
-  if (!user) return null;
-  if (user.status !== 'active') return null;
-  if (!requiredRoles.includes(user.role as string)) return null;
-  return { id: user._id.toString(), role: user.role as string };
+  try {
+    const user = await getUserById(userId);
+    if (!user) return null;
+    if (user.status !== 'active') return null;
+    if (!requiredRoles.includes(user.role as string)) return null;
+    return { id: user._id.toString(), role: user.role as string };
+  } catch {
+    return null;
+  }
 }
