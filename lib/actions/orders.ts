@@ -2,9 +2,34 @@
 
 import { orders as getOrdersCollection } from '@/lib/db';
 import { redirect } from 'next/navigation';
-import { requireRole } from '@/lib/auth';
+import { requireRole, getCurrentUser } from '@/lib/auth';
 import { logAudit } from '@/lib/actions/audit';
 import { ObjectId } from 'mongodb';
+
+export async function cancelOrderAction(formData: FormData) {
+  const user = await getCurrentUser();
+  if (!user) return { error: 'Unauthorized' };
+
+  const orderId = formData.get('orderId') as string;
+  if (!orderId) return { error: 'Missing orderId.' };
+
+  const collection = await getOrdersCollection();
+  const order = await collection.findOne({ _id: new ObjectId(orderId), userId: new ObjectId(user.id) });
+  if (!order) return { error: 'Order not found.' };
+  if (order.status !== 'pending') return { error: 'Only pending orders can be cancelled.' };
+
+  await collection.updateOne(
+    { _id: new ObjectId(orderId) },
+    {
+      $set: { status: 'cancelled', updatedAt: new Date() },
+      $push: {
+        statusHistory: { status: 'cancelled', by: user.id, at: new Date(), note: 'Cancelled by customer' },
+      },
+    } as never,
+  );
+  await logAudit('CANCEL_ORDER_CUSTOMER', 'orders', { entityId: orderId }, user.id);
+  return { success: true };
+}
 
 export async function updateOrderStatusAction(formData: FormData) {
   const user = await requireRole(['admin']);

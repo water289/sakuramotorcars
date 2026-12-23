@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { reviews as getReviewsCollection, cars as getCarsCollection, users as getUsersCollection } from '@/lib/db';
+import { updateReviewStatusAction } from '@/lib/actions/requests';
 import { ObjectId } from 'mongodb';
 
 export const metadata: Metadata = { title: 'Reviews Moderation' };
@@ -84,9 +85,15 @@ export default async function AdminReviewsPage() {
                       <td className="py-4 px-6 text-center text-[#C9A96E] text-sm">{'★'.repeat(review.rating)}</td>
                       <td className="py-4 px-6 text-[#8A8FA0] text-sm max-w-xs truncate">{review.comment ?? '—'}</td>
                       <td className="py-4 px-6">
-                        <span className={`text-[0.6rem] tracking-[0.2em] uppercase px-2 py-1 rounded-[1px] ${statusStyles[review.status] ?? 'bg-[#8A8FA0]/10 text-[#8A8FA0]'}`}>
-                          {review.status}
-                        </span>
+                        <form action={async (formData) => { await updateReviewStatusAction(formData); }} className="flex items-center gap-2">
+                          <input name="id" type="hidden" value={review._id.toString()} />
+                          <select name="status" defaultValue={review.status} className="text-xs bg-[#1C1E26] border border-white/10 text-[#F0EEE9] rounded-[1px] px-2 py-1">
+                            {['pending', 'approved', 'hidden'].map((s) => (
+                              <option key={s} value={s}>{s}</option>
+                            ))}
+                          </select>
+                          <button type="submit" className="text-[#E8789A] hover:text-[#F2A5BF] transition-colors text-xs">Save</button>
+                        </form>
                       </td>
                       <td className="py-4 px-6 text-[#8A8FA0] text-sm">{new Date(review.createdAt).toLocaleDateString('en-GB')}</td>
                     </tr>

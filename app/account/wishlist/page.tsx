@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { getCurrentUser } from '@/lib/auth';
 import { wishlists as getWishlistsCollection, cars as getCarsCollection, users as getUsersCollection } from '@/lib/db';
 import { ObjectId } from 'mongodb';
-import { Trash2 } from 'lucide-react';
+import { WishlistButton } from '@/components/ui/WishlistButton';
 
 export const metadata: Metadata = { title: 'My Wishlist' };
 
@@ -69,16 +69,7 @@ export default async function AccountWishlistPage() {
                       <div className="w-full h-full bg-[#1C1E26]" />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/60 to-transparent" />
-                    <form action={`/api/wishlist/toggle`} method="POST">
-                      <input name="carId" type="hidden" value={car._id.toString()} />
-                      <button
-                        type="submit"
-                        className="absolute top-4 right-4 p-2 bg-[#080808]/80 backdrop-blur text-[#E8789A] hover:text-[#F2A5BF] transition-colors duration-200 rounded-[1px] border border-white/10"
-                        title="Remove from wishlist"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </form>
+                    <WishlistButton carId={car._id.toString()} />
                   </div>
                   <Link href={`/models/${car.slug ?? ''}`} className="block p-6 -mt-10 relative">
                     <p className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">{car.make}</p>

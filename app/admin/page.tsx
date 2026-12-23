@@ -97,6 +97,15 @@ export default async function AdminPage() {
                 <Link href="/admin/query" className="block px-6 py-4 bg-[#1C1E26] border border-white/5 rounded-[1px] hover:border-[#E8789A]/50 transition-colors duration-200">
                   <span className="text-[#F0EEE9] text-xs tracking-[0.2em] uppercase font-medium">Query Panel</span>
                 </Link>
+                <Link href="/admin/wishlists" className="block px-6 py-4 bg-[#1C1E26] border border-white/5 rounded-[1px] hover:border-[#E8789A]/50 transition-colors duration-200">
+                  <span className="text-[#F0EEE9] text-xs tracking-[0.2em] uppercase font-medium">View Wishlists</span>
+                </Link>
+                <Link href="/admin/analytics" className="block px-6 py-4 bg-[#1C1E26] border border-white/5 rounded-[1px] hover:border-[#E8789A]/50 transition-colors duration-200">
+                  <span className="text-[#F0EEE9] text-xs tracking-[0.2em] uppercase font-medium">Analytics</span>
+                </Link>
+                <Link href="/admin/settings" className="block px-6 py-4 bg-[#1C1E26] border border-white/5 rounded-[1px] hover:border-[#E8789A]/50 transition-colors duration-200">
+                  <span className="text-[#F0EEE9] text-xs tracking-[0.2em] uppercase font-medium">Edit Settings</span>
+                </Link>
               </div>
             </div>
           </div>

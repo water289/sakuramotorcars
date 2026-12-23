@@ -7,6 +7,7 @@ import { Menu, X, User, ShoppingCart } from 'lucide-react';
 
 const navLinks = [
   { label: 'Models', href: '/models' },
+  { label: 'Browse', href: '/browse' },
   { label: 'Heritage', href: '/heritage' },
   { label: 'Bespoke', href: '/bespoke' },
   { label: 'Experience', href: '/experience' },
@@ -184,6 +185,13 @@ export function Navbar() {
                           Cars
                         </Link>
                         <Link
+                          href="/admin/customers"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Customers
+                        </Link>
+                        <Link
                           href="/admin/orders"
                           onClick={() => setAccountOpen(false)}
                           className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
@@ -191,11 +199,74 @@ export function Navbar() {
                           Orders
                         </Link>
                         <Link
-                          href="/admin/customers"
+                          href="/admin/units"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Fleet Units
+                        </Link>
+                        <Link
+                          href="/admin/reviews"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Reviews
+                        </Link>
+                        <Link
+                          href="/admin/test-drives"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Test Drives
+                        </Link>
+                        <Link
+                          href="/admin/commissions"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Commissions
+                        </Link>
+                        <Link
+                          href="/admin/messages"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Messages
+                        </Link>
+                        <Link
+                          href="/admin/wishlists"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Wishlists
+                        </Link>
+                        <Link
+                          href="/admin/analytics"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Analytics
+                        </Link>
+                        <Link
+                          href="/admin/query"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Query Panel
+                        </Link>
+                        <Link
+                          href="/admin/settings"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200 border-b border-white/5 pb-3 mb-3"
+                        >
+                          Settings
+                        </Link>
+                        <Link
+                          href="/admin/audit-log"
                           onClick={() => setAccountOpen(false)}
                           className="block px-3 py-2 text-xs tracking-[0.2em] uppercase text-[#C9A96E] hover:text-[#F0EEE9] transition-colors duration-200"
                         >
-                          Customers
+                          Audit Log
                         </Link>
                       </>
                     )}
@@ -329,6 +400,146 @@ export function Navbar() {
                     className="font-[Cormorant_Garamond,serif] text-4xl text-[#C9A96E] italic"
                   >
                     Admin Customers
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 4) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/units"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Fleet Units
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 5) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/reviews"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Reviews
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 6) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/test-drives"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Test Drives
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 7) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/commissions"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Commissions
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 8) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/messages"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Messages
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 9) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/wishlists"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Wishlists
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 10) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/analytics"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Analytics
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 11) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/query"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Query Panel
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 12) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/settings"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Settings
+                  </Link>
+                </motion.div>
+              )}
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: (navLinks.length + 13) * 0.08, duration: 0.4 }}
+                >
+                  <Link
+                    href="/admin/audit-log"
+                    className="font-[Cormorant_Garamond,serif] text-3xl text-[#C9A96E] italic"
+                  >
+                    Audit Log
                   </Link>
                 </motion.div>
               )}

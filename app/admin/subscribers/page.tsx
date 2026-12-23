@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { subscribers as getSubscribersCollection } from '@/lib/db';
+import { unsubscribeSubscriberAction } from '@/lib/actions/requests';
 
 export const metadata: Metadata = { title: 'Subscribers' };
 
@@ -38,16 +39,25 @@ export default async function AdminSubscribersPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px]">
               <thead>
-                <tr className="border-b border-white/10">
-                  <th className="text-left py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Email</th>
-                  <th className="text-left py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Subscribed</th>
-                </tr>
+                  <tr className="border-b border-white/10">
+                    <th className="text-left py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Email</th>
+                    <th className="text-left py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Subscribed</th>
+                    <th className="text-right py-4 px-6 text-[#8A8FA0] text-xs tracking-[0.2em] uppercase font-normal">Action</th>
+                  </tr>
               </thead>
               <tbody>
                 {docs.map((doc) => (
                   <tr key={doc._id.toString()} className="border-b border-white/5 last:border-0 hover:bg-[#1C1E26]/40 transition-colors duration-200">
                     <td className="py-4 px-6 text-[#F0EEE9] text-sm">{doc.email}</td>
                     <td className="py-4 px-6 text-[#8A8FA0] text-sm">{new Date(doc.createdAt ?? doc.subscribedAt ?? new Date()).toLocaleDateString('en-GB')}</td>
+                    <td className="py-4 px-6 text-right">
+                      <form action={async (formData) => { await unsubscribeSubscriberAction(formData); }} className="inline">
+                        <input name="id" type="hidden" value={doc._id.toString()} />
+                        <button type="submit" className="text-xs text-[#E8789A] hover:text-[#F2A5BF] transition-colors">
+                          Remove
+                        </button>
+                      </form>
+                    </td>
                   </tr>
                 ))}
               </tbody>

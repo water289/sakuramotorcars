@@ -5,6 +5,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection } from '@/lib/db';
 import { ObjectId } from 'mongodb';
 import { isValidObjectId } from '@/lib/security';
+import { cancelOrderAction } from '@/lib/actions/orders';
 
 export const metadata: Metadata = { title: 'Order Details' };
 
@@ -93,6 +94,24 @@ export default async function AccountOrderDetailPage({ params }: { params: Promi
             </div>
           </dl>
         </div>
+
+        {order.status === 'pending' && (
+          <div className="bg-[#111218] border border-[#E8789A]/20 p-8 rounded-[1px] mt-8">
+            <h2 className="font-[Cormorant_Garamond,serif] text-2xl text-[#F0EEE9] italic mb-4">Cancel Order</h2>
+            <p className="text-[#8A8FA0] text-sm mb-6">
+              This order is still pending. You may cancel it before it is confirmed.
+            </p>
+            <form action={async (formData) => { await cancelOrderAction(formData); }}>
+              <input name="orderId" type="hidden" value={order._id.toString()} />
+              <button
+                type="submit"
+                className="px-8 py-3 text-xs tracking-[0.2em] uppercase border border-[#E8789A] text-[#E8789A] hover:bg-[#E8789A] hover:text-[#080808] transition-all duration-300"
+              >
+                Cancel Order
+              </button>
+            </form>
+          </div>
+        )}
       </div>
     </div>
   );
