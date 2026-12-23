@@ -101,7 +101,7 @@ export default async function AccountOrderDetailPage({ params }: { params: Promi
             <p className="text-[#8A8FA0] text-sm mb-6">
               This order is still pending. You may cancel it before it is confirmed.
             </p>
-            <form action={async (formData) => { await cancelOrderAction(formData); }}>
+            <form action={cancelOrderAction}>
               <input name="orderId" type="hidden" value={order._id.toString()} />
               <button
                 type="submit"

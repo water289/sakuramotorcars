@@ -46,17 +46,15 @@ export async function updateProfileAction(formData: FormData) {
 
 export async function updateCustomerAction(formData: FormData) {
   const user = await requireRole(['admin']);
-  if (!user) return { error: 'Unauthorized' };
+  if (!user) return;
 
   const raw = Object.fromEntries(formData.entries());
   const parsed = profileSchema.safeParse(raw);
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0].message };
-  }
+  if (!parsed.success) return;
 
   const data = parsed.data;
   const customerId = data.userId;
-  if (!customerId) return { error: 'Customer ID is required.' };
+  if (!customerId) return;
   const collection = await getUsersCollection();
 
   await collection.updateOne(

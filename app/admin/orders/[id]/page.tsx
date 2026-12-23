@@ -91,9 +91,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 <div>
                   <dt className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase mb-1">Status</dt>
                   <dd className="text-[#F0EEE9] text-sm">
-                    <form action={async (formData) => {
-                      await updateOrderStatusAction(formData);
-                    }} className="flex items-center gap-2">
+                    <form action={updateOrderStatusAction} className="flex items-center gap-2">
                       <input name="orderId" type="hidden" value={order._id.toString()} />
                       <select
                         name="status"

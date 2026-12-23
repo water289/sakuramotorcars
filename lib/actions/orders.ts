@@ -8,15 +8,15 @@ import { ObjectId } from 'mongodb';
 
 export async function cancelOrderAction(formData: FormData) {
   const user = await getCurrentUser();
-  if (!user) return { error: 'Unauthorized' };
+  if (!user) return;
 
   const orderId = formData.get('orderId') as string;
-  if (!orderId) return { error: 'Missing orderId.' };
+  if (!orderId) return;
 
   const collection = await getOrdersCollection();
   const order = await collection.findOne({ _id: new ObjectId(orderId), userId: new ObjectId(user.id) });
-  if (!order) return { error: 'Order not found.' };
-  if (order.status !== 'pending') return { error: 'Only pending orders can be cancelled.' };
+  if (!order) return;
+  if (order.status !== 'pending') return;
 
   await collection.updateOne(
     { _id: new ObjectId(orderId) },
@@ -28,7 +28,7 @@ export async function cancelOrderAction(formData: FormData) {
     } as never,
   );
   await logAudit('CANCEL_ORDER_CUSTOMER', 'orders', { entityId: orderId }, user.id);
-  return { success: true };
+  redirect(`/account/orders/${orderId}`);
 }
 
 export async function updateOrderStatusAction(formData: FormData) {

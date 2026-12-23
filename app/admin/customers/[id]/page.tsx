@@ -69,9 +69,7 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
           <div className="lg:col-span-7">
             <div className="bg-[#111218] border border-white/5 p-8 rounded-[1px] mb-8">
               <h2 className="font-[Cormorant_Garamond,serif] text-3xl text-[#F0EEE9] italic mb-6">Profile</h2>
-              <form action={async (formData) => {
-                await updateCustomerAction(formData);
-              }} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form action={updateCustomerAction} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <input name="userId" type="hidden" value={doc._id.toString()} />
                 <div className="space-y-3">
                   <label className="block text-[Tenor_Sans,sans-serif] text-xs tracking-[0.3em] text-[#8A8FA0] uppercase">First Name</label>
