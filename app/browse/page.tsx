@@ -7,6 +7,7 @@ import type { CarSpecs, CarHighlight, CarColor } from '@/lib/models-data';
 import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { WishlistButton } from '@/components/ui/WishlistButton';
+import { AddToCartButton } from '@/components/ui/AddToCartButton';
 
 export const metadata: Metadata = {
   title: 'Browse Collection — Sakura Motor Cars',
@@ -53,8 +54,8 @@ export default async function BrowsePage() {
 
   const carsWithPrice: CarWithPrice[] = models.map((m) => ({
     ...m,
-    purchaseDollars: 0,
-    rentPerDayDollars: 0,
+    purchaseDollars: m.purchaseDollars ?? 0,
+    rentPerDayDollars: m.rentPerDayDollars ?? 0,
   }));
 
   return (
@@ -238,27 +239,12 @@ function CarCard({ car }: { car: CarWithPrice }) {
           >
             Explore
           </Link>
-          <button
-            className="flex-1 px-6 py-3 text-xs tracking-[0.25em] uppercase border border-[#8A8FA0]/40 text-[#8A8FA0] hover:border-[#E8789A] hover:text-[#E8789A] transition-all duration-300 text-center"
-            onClick={() => {
-              const item = { carId: car.id, name: car.name, priceDollars: car.purchaseDollars, image: car.heroImage, quantity: 1 };
-              let cart: CartItem[] = [];
-              try {
-                cart = JSON.parse(localStorage.getItem('sakura_cart') || '[]') as CartItem[];
-              } catch {}
-              const existing = cart.find((i: CartItem) => i.carId === car.id);
-              if (existing) {
-                existing.quantity = (existing.quantity || 1) + 1;
-              } else {
-                cart.push(item);
-              }
-              localStorage.setItem('sakura_cart', JSON.stringify(cart));
-              window.dispatchEvent(new CustomEvent('sakura-cart-updated'));
-              window.dispatchEvent(new CustomEvent('sakura-add-to-cart', { detail: item }));
-            }}
-          >
-            Add to Cart
-          </button>
+          <AddToCartButton
+            carId={car.id}
+            name={car.name}
+            priceDollars={car.purchaseDollars}
+            image={car.heroImage}
+          />
         </div>
 
         <div className="flex gap-3 mt-4">

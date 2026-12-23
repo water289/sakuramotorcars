@@ -176,5 +176,7 @@ function mapCarDocToModel(doc: DBCarDoc): CarModel {
     isElectric,
     isFlagship: doc.flagship === true,
     badge: isElectric ? 'ELECTRIC' : undefined,
+    purchaseDollars,
+    rentPerDayDollars,
   };
 }

@@ -8,6 +8,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { SpecTable } from '@/components/models/SpecTable';
 import { ColorSelector } from '@/components/models/ColorSelector';
 import { ModelCTA } from '@/components/models/ModelCTA';
+import { OrderForm } from '@/components/models/OrderForm';
 import { ReviewForm } from '@/components/ui/ReviewForm';
 
 interface ModelDetailPageProps {
@@ -59,6 +60,33 @@ export function ModelDetailPage({ model }: ModelDetailPageProps) {
             </p>
             <p className="text-[#C9A96E] text-lg tracking-wider mb-8">{model.basePrice}</p>
             <div className="flex flex-col sm:flex-row gap-4">
+              <button
+                onClick={() => {
+                  const item = {
+                    carId: model.id,
+                    name: model.name,
+                    priceDollars: model.purchaseDollars,
+                    image: model.heroImage,
+                    quantity: 1,
+                  };
+                  let cart: typeof item[] = [];
+                  try {
+                    cart = JSON.parse(localStorage.getItem('sakura_cart') || '[]') as typeof item[];
+                  } catch {}
+                  const existing = cart.find((i) => i.carId === model.id);
+                  if (existing) {
+                    existing.quantity = (existing.quantity || 1) + 1;
+                  } else {
+                    cart.push(item);
+                  }
+                  localStorage.setItem('sakura_cart', JSON.stringify(cart));
+                  window.dispatchEvent(new CustomEvent('sakura-cart-updated'));
+                  window.dispatchEvent(new CustomEvent('sakura-add-to-cart', { detail: item }));
+                }}
+                className="flex-1 px-10 py-3.5 text-xs tracking-[0.25em] uppercase border border-[#8A8FA0]/40 text-[#8A8FA0] hover:border-[#E8789A] hover:text-[#E8789A] transition-all duration-300"
+              >
+                Add to Cart
+              </button>
               <Link href="/bespoke" className="px-10 py-3.5 text-xs tracking-[0.25em] uppercase bg-[#E8789A] text-[#080808] hover:bg-[#F2A5BF] transition-all duration-300">
                 Configure Yours
               </Link>
@@ -211,6 +239,26 @@ export function ModelDetailPage({ model }: ModelDetailPageProps) {
           </button>
         </div>
       )}
+
+      {/* Order */}
+      <section className="py-24 px-6 lg:px-12 bg-[#080808]">
+        <div className="max-w-[1440px] mx-auto">
+          <AnimatedReveal className="mb-12">
+            <SectionLabel>Purchase</SectionLabel>
+            <h2 className="font-[Cormorant_Garamond,serif] text-4xl text-[#F0EEE9] font-light italic">
+              Order Your {model.name}
+            </h2>
+          </AnimatedReveal>
+          <AnimatedReveal delay={0.1}>
+            <OrderForm
+              carId={model.id}
+              name={model.name}
+              purchaseDollars={model.purchaseDollars}
+              rentPerDayDollars={model.rentPerDayDollars}
+            />
+          </AnimatedReveal>
+        </div>
+      </section>
 
       {/* Reviews */}
       <section className="py-24 px-6 lg:px-12 bg-[#0d0d0d]">

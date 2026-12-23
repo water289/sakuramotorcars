@@ -52,6 +52,8 @@ export interface CarModel {
   isElectric: boolean;
   isFlagship: boolean;
   badge?: string;
+  purchaseDollars: number;
+  rentPerDayDollars: number;
 }
 
 export const sakuraModels: CarModel[] = [
@@ -119,6 +121,8 @@ export const sakuraModels: CarModel[] = [
     accentColor: "#E8789A",
     isElectric: false,
     isFlagship: true,
+    purchaseDollars: 289000,
+    rentPerDayDollars: 2890,
   },
   {
     id: "sakura-kaze",
@@ -183,6 +187,8 @@ export const sakuraModels: CarModel[] = [
     accentColor: "#C9A96E",
     isElectric: false,
     isFlagship: false,
+    purchaseDollars: 198000,
+    rentPerDayDollars: 1980,
   },
   {
     id: "sakura-yama",
@@ -251,5 +257,7 @@ export const sakuraModels: CarModel[] = [
     isElectric: true,
     isFlagship: false,
     badge: "ELECTRIC",
+    purchaseDollars: 165000,
+    rentPerDayDollars: 1650,
   },
 ];

@@ -42,20 +42,21 @@ export function Footer() {
           <div>
             <h3 className="text-xs tracking-[0.3em] uppercase text-[#E8789A] mb-6">Models</h3>
             <ul className="space-y-3">
-              {[
-                { label: 'Sakura Phantom', href: '/models/sakura-phantom' },
-                { label: 'Sakura Kaze', href: '/models/sakura-kaze' },
-                { label: 'Sakura Yama', href: '/models/sakura-yama' },
-                { label: 'Compare Models', href: '/models' },
-                { label: 'Bespoke Programme', href: '/bespoke' },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}
-                    className="text-[#8A8FA0] text-sm hover:text-[#F0EEE9] transition-colors duration-300">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href="/models" className="text-[#8A8FA0] text-sm hover:text-[#F0EEE9] transition-colors duration-300">
+                  Full Catalogue
+                </Link>
+              </li>
+              <li>
+                <Link href="/browse" className="text-[#8A8FA0] text-sm hover:text-[#F0EEE9] transition-colors duration-300">
+                  Browse Collection
+                </Link>
+              </li>
+              <li>
+                <Link href="/bespoke" className="text-[#8A8FA0] text-sm hover:text-[#F0EEE9] transition-colors duration-300">
+                  Bespoke Programme
+                </Link>
+              </li>
             </ul>
           </div>
 
