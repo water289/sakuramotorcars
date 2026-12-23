@@ -1,56 +1,17 @@
 const BASE = 'https://sakuramotorcars.vercel.app';
 
 const results = [];
+const cookies = {};
 
 async function test(name, fn) {
   try {
     const result = await fn();
     results.push({ name, status: 'PASS', detail: result });
-    console.log(`PASS: ${name}`, result);
+    console.log(`PASS: ${name}`, typeof result === 'string' ? result : JSON.stringify(result).slice(0, 200));
   } catch (e) {
     results.push({ name, status: 'FAIL', detail: e.message });
     console.error(`FAIL: ${name}`, e.message);
   }
-}
-
-// Extract server action ID from Next.js RSC payload
-async function getActionId(pageUrl) {
-  const res = await fetch(`${BASE}${pageUrl}`);
-  const html = await res.text();
-  // Look for server action IDs in the RSC payload
-  // Next.js embeds action references like: S<hex-id>
-  const matches = html.match(/S([0-9a-f]+)/g);
-  if (matches && matches.length > 0) {
-    return matches[0];
-  }
-  return null;
-}
-
-// Call a Next.js server action
-async function callServerAction(pageUrl, actionId, formData) {
-  const boundary = '----WebKitFormBoundary' + Math.random().toString(36).substr(2, 16);
-  const bodyParts = [];
-  for (const [key, value] of Object.entries(formData)) {
-    bodyParts.push(`--${boundary}`);
-    bodyParts.push(`Content-Disposition: form-data; name="${key}"`);
-    bodyParts.push('');
-    bodyParts.push(value);
-  }
-  bodyParts.push(`--${boundary}--`);
-  bodyParts.push('');
-
-  const res = await fetch(`${BASE}${pageUrl}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': `multipart/form-data; boundary=${boundary}`,
-      'Next-Action': actionId,
-      'Accept': 'text/x-component',
-    },
-    body: bodyParts.join('\r\n'),
-  });
-
-  const text = await res.text();
-  return { status: res.status, body: text };
 }
 
 async function main() {
@@ -138,100 +99,96 @@ async function main() {
     return data;
   });
 
-  // 2. Try to register 2 users via server actions
-  console.log('\n--- Attempting user registration via server actions ---');
+  // 2. Register 2 users via API
+  console.log('\n--- Registering 2 users ---');
 
-  const registerActionId = await getActionId('/register');
-  console.log('Register action ID:', registerActionId);
-
-  if (registerActionId) {
-    await test('Register user 1 (server action)', async () => {
-      const result = await callServerAction('/register', registerActionId, {
+  await test('Register user 1 via /api/auth/register', async () => {
+    const res = await fetch(`${BASE}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
         email: 'testuser1@sakura-motorcars.com',
         password: 'TestPassword123!',
         confirmPassword: 'TestPassword123!',
         firstName: 'Test',
         lastName: 'UserOne',
-      });
-      if (result.status !== 200) throw new Error(`HTTP ${result.status}: ${result.body}`);
-      return result.body;
+      }),
     });
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data));
+    const setCookie = res.headers.get('set-cookie') || '';
+    const match = setCookie.match(/sakura_session=([^;]+)/);
+    if (match) cookies['user1'] = match[1];
+    return data;
+  });
 
-    await test('Register user 2 (server action)', async () => {
-      const result = await callServerAction('/register', registerActionId, {
+  await test('Register user 2 via /api/auth/register', async () => {
+    const res = await fetch(`${BASE}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
         email: 'testuser2@sakura-motorcars.com',
         password: 'TestPassword456!',
         confirmPassword: 'TestPassword456!',
         firstName: 'Test',
         lastName: 'UserTwo',
-      });
-      if (result.status !== 200) throw new Error(`HTTP ${result.status}: ${result.body}`);
-      return result.body;
+      }),
     });
-  } else {
-    console.log('Could not find register action ID - skipping user registration via server actions');
-  }
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data));
+    const setCookie = res.headers.get('set-cookie') || '';
+    const match = setCookie.match(/sakura_session=([^;]+)/);
+    if (match) cookies['user2'] = match[1];
+    return data;
+  });
 
-  // 3. Try to login via server actions to get session cookies
-  console.log('\n--- Attempting login via server actions ---');
+  // 3. Login both users (to get fresh cookies if registration didn't set them)
+  console.log('\n--- Logging in users ---');
 
-  const loginActionId = await getActionId('/login');
-  console.log('Login action ID:', loginActionId);
-
-  let cookieJar = {};
-
-  if (loginActionId) {
-    await test('Login user 1 (server action)', async () => {
-      const res = await fetch(`${BASE}/login`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'Next-Action': loginActionId,
-          'Accept': 'text/x-component',
-        },
-        body: 'email=testuser1%40sakura-motorcars.com&password=TestPassword123%21&next=%2Faccount',
-      });
-      const setCookie = res.headers.get('set-cookie') || '';
-      const match = setCookie.match(/sakura_session=([^;]+)/);
-      if (match) {
-        cookieJar['user1'] = match[1];
-        console.log('User 1 session cookie obtained');
-      }
-      const text = await res.text();
-      return { status: res.status, hasCookie: !!match, body: text.substring(0, 200) };
+  await test('Login user 1 via /api/auth/login', async () => {
+    const res = await fetch(`${BASE}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'testuser1@sakura-motorcars.com',
+        password: 'TestPassword123!',
+      }),
     });
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data));
+    const setCookie = res.headers.get('set-cookie') || '';
+    const match = setCookie.match(/sakura_session=([^;]+)/);
+    if (match) cookies['user1'] = match[1];
+    return data;
+  });
 
-    await test('Login user 2 (server action)', async () => {
-      const res = await fetch(`${BASE}/login`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'Next-Action': loginActionId,
-          'Accept': 'text/x-component',
-        },
-        body: 'email=testuser2%40sakura-motorcars.com&password=TestPassword456%21&next=%2Faccount',
-      });
-      const setCookie = res.headers.get('set-cookie') || '';
-      const match = setCookie.match(/sakura_session=([^;]+)/);
-      if (match) {
-        cookieJar['user2'] = match[1];
-        console.log('User 2 session cookie obtained');
-      }
-      const text = await res.text();
-      return { status: res.status, hasCookie: !!match, body: text.substring(0, 200) };
+  await test('Login user 2 via /api/auth/login', async () => {
+    const res = await fetch(`${BASE}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'testuser2@sakura-motorcars.com',
+        password: 'TestPassword456!',
+      }),
     });
-  }
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data));
+    const setCookie = res.headers.get('set-cookie') || '';
+    const match = setCookie.match(/sakura_session=([^;]+)/);
+    if (match) cookies['user2'] = match[1];
+    return data;
+  });
 
-  // 4. Test auth-required API routes with session cookies
+  // 4. Test auth-required APIs
   console.log('\n--- Testing auth-required APIs ---');
 
-  if (cookieJar['user1']) {
+  if (cookies['user1']) {
     await test('POST /api/reviews (user 1)', async () => {
       const res = await fetch(`${BASE}/api/reviews`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Cookie': `sakura_session=${cookieJar['user1']}`,
+          'Cookie': `sakura_session=${cookies['user1']}`,
         },
         body: JSON.stringify({
           carId: 'phantom-grand-tourer',
@@ -249,7 +206,7 @@ async function main() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Cookie': `sakura_session=${cookieJar['user1']}`,
+          'Cookie': `sakura_session=${cookies['user1']}`,
         },
         body: JSON.stringify({ carId: 'phantom-grand-tourer' }),
       });
@@ -259,13 +216,13 @@ async function main() {
     });
   }
 
-  if (cookieJar['user2']) {
+  if (cookies['user2']) {
     await test('POST /api/reviews (user 2)', async () => {
       const res = await fetch(`${BASE}/api/reviews`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Cookie': `sakura_session=${cookieJar['user2']}`,
+          'Cookie': `sakura_session=${cookies['user2']}`,
         },
         body: JSON.stringify({
           carId: 'kaze-sport-coupe',
@@ -277,15 +234,29 @@ async function main() {
       if (!res.ok) throw new Error(JSON.stringify(data));
       return data;
     });
+
+    await test('POST /api/wishlist/toggle (user 2)', async () => {
+      const res = await fetch(`${BASE}/api/wishlist/toggle`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': `sakura_session=${cookies['user2']}`,
+        },
+        body: JSON.stringify({ carId: 'kaze-sport-coupe' }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(JSON.stringify(data));
+      return data;
+    });
   }
 
   // 5. Test logout
-  if (cookieJar['user1']) {
+  if (cookies['user1']) {
     await test('POST /api/auth/logout (user 1)', async () => {
       const res = await fetch(`${BASE}/api/auth/logout`, {
         method: 'POST',
         headers: {
-          'Cookie': `sakura_session=${cookieJar['user1']}`,
+          'Cookie': `sakura_session=${cookies['user1']}`,
         },
       });
       const data = await res.json();
