@@ -1,11 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
+import { useToast } from '@/components/ui/Toast';
 
 export function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const { showToast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,10 +22,12 @@ export function NewsletterSection() {
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'Subscription failed. Please try again.');
+        showToast(data.error || 'Subscription failed.', 'error');
         return;
       }
       setSubmitted(true);
       setEmail('');
+      showToast('Thank you. Welcome to the Inner Circle.', 'success');
     } catch {
       setError('Subscription failed. Please try again.');
     }

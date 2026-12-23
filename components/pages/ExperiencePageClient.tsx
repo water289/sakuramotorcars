@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { useToast } from '@/components/ui/Toast';
 
 const schema = z.object({
   name: z.string().min(2, 'Name required'),
@@ -42,6 +43,7 @@ const experiences = [
 export function ExperiencePageClient() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { showToast } = useToast();
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
@@ -56,9 +58,11 @@ export function ExperiencePageClient() {
       if (!res.ok) {
         const err = await res.json().catch(() => ({ error: 'Failed to submit' }));
         setError(err.error || 'Failed to submit. Please try again.');
+        showToast(err.error || 'Failed to submit.', 'error');
         return;
       }
       setSubmitted(true);
+      showToast('Experience reserved successfully', 'success');
     } catch {
       setError('Failed to submit. Please try again.');
     }

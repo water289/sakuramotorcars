@@ -160,7 +160,7 @@ export function CartClient() {
               {items.map((item) => (
                 <form
                   key={item.carId}
-                  action={async (formData) => {
+                  action={async (formData: FormData) => {
                     await createOrderAction(formData);
                   }}
                   className="space-y-3"
@@ -175,7 +175,6 @@ export function CartClient() {
                   </button>
                 </form>
               ))}
-
               <p className="text-[#8A8FA0] text-[0.6rem] tracking-[0.15em] uppercase mt-6">
                 Secure payment &bull; Free delivery &bull; 14-day return
               </p>

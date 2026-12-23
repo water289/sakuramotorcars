@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useToast } from '@/components/ui/Toast';
 
 const schema = z.object({
   name: z.string().min(2, 'Name required'),
@@ -20,6 +21,7 @@ interface ModelCTAProps {
 export function ModelCTA({ modelName }: ModelCTAProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { showToast } = useToast();
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
@@ -35,9 +37,11 @@ export function ModelCTA({ modelName }: ModelCTAProps) {
       if (!res.ok) {
         const err = await res.json().catch(() => ({ error: 'Failed to submit' }));
         setError(err.error || 'Failed to submit. Please try again.');
+        showToast(err.error || 'Failed to submit test drive request.', 'error');
         return;
       }
       setSubmitted(true);
+      showToast('Test drive request submitted successfully', 'success');
     } catch {
       setError('Failed to submit. Please try again.');
     }

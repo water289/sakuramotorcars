@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { registerAction } from '@/lib/auth/actions';
 import { useRouter } from 'next/navigation';
 import { Mail, Lock, User, ArrowRight } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
 
 const registerSchema = z.object({
   email: z.string().email('Invalid email address.'),
@@ -24,6 +25,7 @@ type RegisterForm = z.infer<typeof registerSchema>;
 export function RegisterForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
+  const { showToast } = useToast();
 
   const form = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
@@ -43,10 +45,12 @@ export function RegisterForm() {
 
     if (result?.error) {
       setIsSubmitting(false);
+      showToast(result.error, 'error');
       return;
     }
 
     if (result?.success) {
+      showToast('Account created successfully', 'success');
       router.push(result.next);
       router.refresh();
     }

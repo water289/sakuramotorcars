@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Star } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
 
 export function ReviewForm({ carId, orderId }: { carId: string; orderId?: string }) {
   const [rating, setRating] = useState(0);
@@ -9,6 +10,7 @@ export function ReviewForm({ carId, orderId }: { carId: string; orderId?: string
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
+  const { showToast } = useToast();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,11 +30,13 @@ export function ReviewForm({ carId, orderId }: { carId: string; orderId?: string
       if (!res.ok) {
         setMessage(data.error || 'Failed to submit review.');
         setIsError(true);
+        showToast(data.error || 'Failed to submit review.', 'error');
       } else {
         setMessage('Thank you! Your review has been submitted for moderation.');
         setIsError(false);
         setComment('');
         setRating(0);
+        showToast('Thank you! Your review has been submitted.', 'success');
       }
     } catch {
       setMessage('Failed to submit review. Please try again.');

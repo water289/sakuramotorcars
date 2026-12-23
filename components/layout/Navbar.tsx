@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, User, ShoppingCart } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
 
 const navLinks = [
   { label: 'Models', href: '/models' },
@@ -22,6 +23,7 @@ export function Navbar() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [session, setSession] = useState<{ authenticated: boolean; userId?: string; role?: string } | null>(null);
   const [cartCount, setCartCount] = useState(0);
+  const { showToast } = useToast();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -70,7 +72,9 @@ export function Navbar() {
   const handleLogout = async () => {
     setAccountOpen(false);
     await fetch('/api/auth/logout', { method: 'POST' });
+    showToast('Signed out successfully', 'success');
     router.push('/');
+    router.refresh();
   };
 
   return (
@@ -290,18 +294,18 @@ export function Navbar() {
           </nav>
 
           {/* CTA */}
-          <div className="hidden lg:block">
+          <div className="hidden lg:block flex items-center gap-3">
             <Link
               href="/experience"
-              className="px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#E8789A] text-[#E8789A] hover:bg-[#E8789A] hover:text-[#080808] transition-all duration-300"
+              className="px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#E8789A] text-[#E8789A] hover:bg-[#E8789A] hover:text-[#080808] transition-all duration-300 whitespace-nowrap"
             >
               Book a Visit
             </Link>
             <Link
               href="/cart"
-              className="relative px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#C9A96E] text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#080808] transition-all duration-300"
+              className="relative px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#C9A96E] text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#080808] transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
             >
-              <ShoppingCart size={16} className="mr-2" />
+              <ShoppingCart size={14} className="shrink-0" />
               Cart {cartCount > 0 && (
                 <span className="absolute -top-2 -right-2 bg-[#E8789A] text-[#080808] text-[0.5rem] font-bold px-1.5 py-0.5 rounded-full">
                   {cartCount}

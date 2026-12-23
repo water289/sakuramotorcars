@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { loginAction } from '@/lib/auth/actions';
 import { useRouter } from 'next/navigation';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address.'),
@@ -22,6 +23,7 @@ interface LoginFormProps {
 export function LoginForm({ next }: LoginFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
+  const { showToast } = useToast();
 
   const form = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -39,10 +41,12 @@ export function LoginForm({ next }: LoginFormProps) {
 
     if (result?.error) {
       setIsSubmitting(false);
+      showToast(result.error, 'error');
       return;
     }
 
     if (result?.success) {
+      showToast('Signed in successfully', 'success');
       router.push(result.next);
       router.refresh();
     }
