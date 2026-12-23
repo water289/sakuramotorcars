@@ -1,5 +1,7 @@
 'use client';
 
+import { useToast } from '@/components/ui/Toast';
+
 interface AddToCartButtonProps {
   carId: string;
   name: string;
@@ -8,6 +10,8 @@ interface AddToCartButtonProps {
 }
 
 export function AddToCartButton({ carId, name, priceDollars, image }: AddToCartButtonProps) {
+  const { showToast } = useToast();
+
   const handleAdd = () => {
     const item = { carId, name, priceDollars, image, quantity: 1 };
     let cart: typeof item[] = [];
@@ -23,6 +27,7 @@ export function AddToCartButton({ carId, name, priceDollars, image }: AddToCartB
     localStorage.setItem('sakura_cart', JSON.stringify(cart));
     window.dispatchEvent(new CustomEvent('sakura-cart-updated'));
     window.dispatchEvent(new CustomEvent('sakura-add-to-cart', { detail: item }));
+    showToast(`${name} added to cart`, 'success');
   };
 
   return (
@@ -35,3 +40,4 @@ export function AddToCartButton({ carId, name, priceDollars, image }: AddToCartB
     </button>
   );
 }
+

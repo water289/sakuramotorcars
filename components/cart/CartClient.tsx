@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { createOrderAction } from '@/lib/actions/cart';
+import { useToast } from '@/components/ui/Toast';
 
 interface CartItem {
   carId: string;
@@ -17,6 +18,7 @@ export function CartClient() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [subtotal, setSubtotal] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const { showToast } = useToast();
 
   useEffect(() => {
     try {
@@ -42,6 +44,7 @@ export function CartClient() {
     localStorage.setItem('sakura_cart', JSON.stringify(next));
     setSubtotal(next.reduce((sum, item) => sum + item.priceDollars * item.quantity, 0));
     window.dispatchEvent(new CustomEvent('sakura-cart-updated'));
+    showToast('Item removed from cart', 'info');
   };
 
   if (!loaded) {

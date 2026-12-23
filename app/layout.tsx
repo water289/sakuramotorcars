@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ToastProvider } from "@/components/ui/Toast";
 
 export const metadata: Metadata = {
   title: {
@@ -53,12 +54,14 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <ToastProvider>
         <CustomCursor />
         <ScrollProgress />
         <Navbar />
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
+        </ToastProvider>
       </body>
     </html>
   );
