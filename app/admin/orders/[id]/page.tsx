@@ -5,6 +5,7 @@ import { requireRole } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection, cars as getCarsCollection } from '@/lib/db';
 import { updateOrderStatusAction } from '@/lib/actions/orders';
 import { ObjectId } from 'mongodb';
+import { isValidObjectId } from '@/lib/security';
 
 export const metadata: Metadata = { title: 'Order Details' };
 
@@ -43,6 +44,8 @@ type CarDoc = { _id: ObjectId; name?: string; make?: string; model?: string; slu
 
 export default async function AdminOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!(await isValidObjectId(id))) redirect('/admin/orders');
+
   const user = await requireRole(['admin']);
   if (!user) redirect('/login?next=/admin/orders');
 

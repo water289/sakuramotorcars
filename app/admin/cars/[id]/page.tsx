@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth';
 import { cars as getCarsCollection, categories as getCategoriesCollection } from '@/lib/db';
 import { ObjectId } from 'mongodb';
+import { isValidObjectId } from '@/lib/security';
 
 export const metadata: Metadata = { title: 'Edit Car' };
 
@@ -28,6 +29,8 @@ type CarDoc = {
 
 export default async function EditCarPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!(await isValidObjectId(id))) redirect('/admin/cars');
+
   const user = await requireRole(['admin']);
   if (!user) redirect('/login?next=/admin/cars');
 

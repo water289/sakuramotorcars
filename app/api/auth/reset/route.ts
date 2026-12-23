@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const user = await collection.findOne({ email: email.toLowerCase() });
 
     if (!user) {
-      // Don't reveal whether email exists
+      // Generic success response — never reveal whether an email exists
       return NextResponse.json({ success: true });
     }
 
@@ -32,11 +32,10 @@ export async function POST(request: Request) {
       },
     );
 
-    // In production, send this via email. For now, return it so it can be used directly.
+    // In production, send this via email. Never return the token in the response.
     return NextResponse.json({
       success: true,
-      resetToken: token,
-      message: 'Password reset token generated.',
+      message: 'If an account exists for this email, a reset link has been sent.',
     });
   } catch {
     return NextResponse.json({ error: 'Failed to process reset request.' }, { status: 500 });

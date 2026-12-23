@@ -37,17 +37,17 @@ The Sakura Motor Cars platform is a complete, production-ready luxury automotive
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `MONGODB_URI` | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority` |
+| `MONGODB_URI` | MongoDB Atlas connection string | `mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/?retryWrites=true&w=majority` |
 | `MONGODB_DB` | Database name | `sakura_dev` (local), `sakura` (production) |
-| `AUTH_SECRET` | JWT signing secret (32+ chars) | `N8r1ml1fhzBMZOU-Bj8y-LU9UmU8H1J733NfY2YjMa8` |
-| `ADMIN_SEED_EMAIL` | Admin seed email (local only) | `admin@sakura-motorcars.com` |
-| `ADMIN_SEED_PASSWORD` | Admin seed password (local only) | `AdminSecurePass123` |
+| `AUTH_SECRET` | JWT signing secret (32+ chars) | `<32+ random characters — generate with openssl rand -base64 32>` |
+| `ADMIN_SEED_EMAIL` | Admin seed email (local only) | `<admin email — local only>` |
+| `ADMIN_SEED_PASSWORD` | Admin seed password (local only) | `<strong password — local only>` |
 | `NODE_ENV` | Environment mode | `development` / `production` |
 
 **Production env vars required in Vercel:**
-- `MONGODB_URI` — production MongoDB Atlas URI
+- `MONGODB_URI` — production MongoDB Atlas URI (set by Vercel Atlas integration)
 - `MONGODB_DB` — `sakura`
-- `AUTH_SECRET` — production JWT secret
+- `AUTH_SECRET` — production JWT secret (32+ random characters, never committed)
 
 ---
 

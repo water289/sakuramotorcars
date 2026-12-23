@@ -2,7 +2,10 @@ import { MongoClient, ServerApiVersion, ObjectId } from 'mongodb';
 import * as dns from 'node:dns';
 dns.setServers(['1.1.1.1']);
 
-const uri = process.env.MONGODB_URI || 'mongodb+srv://Vercel-Admin-DB:GOoKMRgRSmol0uiV@db.q0nnegs.mongodb.net/?retryWrites=true&w=majority';
+const uri = process.env.MONGODB_URI;
+if (!uri) {
+  throw new Error('MONGODB_URI environment variable is required');
+}
 
 const CATEGORY_ID = new ObjectId('64f000000000000000000a02'); // Grand Sport Coupé
 
@@ -390,7 +393,9 @@ const sportsCars = [
 ];
 
 async function main() {
-  const client = new MongoClient(uri, {
+  const mongoUri = uri;
+  if (!mongoUri) throw new Error('MONGODB_URI is required');
+  const client = new MongoClient(mongoUri, {
     serverApi: ServerApiVersion.v1,
     maxPoolSize: 10,
     serverSelectionTimeoutMS: 10000,

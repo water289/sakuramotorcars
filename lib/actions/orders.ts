@@ -29,6 +29,25 @@ export async function deleteOrderAction(formData: FormData) {
   if (!orderId) return;
 
   const collection = await getOrdersCollection();
-  await collection.deleteOne({ _id: new ObjectId(orderId) });
+  const order = await collection.findOne({ _id: new ObjectId(orderId) });
+  if (!order) return;
+
+  // Cancel instead of hard delete
+  const update: Record<string, unknown> = {
+    $set: {
+      status: 'cancelled',
+      updatedAt: new Date(),
+    },
+    $push: {
+      statusHistory: {
+        status: 'cancelled',
+        by: user.id,
+        at: new Date(),
+        note: 'Order cancelled (archived) by admin',
+      },
+    },
+  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  await collection.updateOne({ _id: new ObjectId(orderId) }, update as any);
   redirect('/admin/orders');
 }

@@ -223,7 +223,21 @@ export async function deleteCarAction(formData: FormData) {
   if (!carId) return;
 
   const collection = await getCarsCollection();
-  await collection.deleteOne({ _id: new ObjectId(carId) });
+  const car = await collection.findOne({ _id: new ObjectId(carId) });
+  if (!car) return;
+
+  // Prevent archiving published cars that have existing orders
+  const ordersCollection = await (await import('@/lib/db')).orders();
+  const existingOrders = await ordersCollection.countDocuments({ carId: new ObjectId(carId) });
+  if (car.status === 'published' && existingOrders > 0) {
+    return { error: 'Cannot archive a published car that has existing orders.' };
+  }
+
+  // Archive instead of hard delete
+  await collection.updateOne(
+    { _id: new ObjectId(carId) },
+    { $set: { status: 'archived', updatedAt: new Date() } },
+  );
   redirect('/admin/cars');
 }
 

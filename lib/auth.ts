@@ -87,8 +87,10 @@ export async function getCurrentUser(): Promise<{ id: string; role: string } | n
 
 export async function requireRole(allowedRoles: string[]): Promise<{ id: string; role: string } | null> {
   const user = await getCurrentUser();
-  if (!user || !allowedRoles.includes(user.role)) return null;
-  return user;
+  if (!user) return null;
+  // Always re-check current database status and role — a blocked or demoted user loses access immediately
+  const { verifyUserActiveAndRole } = await import('./security');
+  return verifyUserActiveAndRole(user.id, allowedRoles);
 }
 
 export async function findUserByEmail(email: string) {

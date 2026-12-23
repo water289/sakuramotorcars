@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { testDrives as getTestDrivesCollection } from '@/lib/db';
 import { z } from 'zod';
+import { sanitizeInput } from '@/lib/security';
 
 const schema = z.object({
   name: z.string().min(2, 'Name required'),
@@ -13,7 +14,8 @@ const schema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const rawBody = await request.json();
+    const body = await sanitizeInput(rawBody) as Record<string, unknown>;
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
@@ -22,7 +24,7 @@ export async function POST(request: Request) {
     const collection = await getTestDrivesCollection();
     await collection.insertOne({
       name: parsed.data.name,
-      email: parsed.data.email,
+      email: parsed.data.email.toLowerCase(),
       phone: parsed.data.phone,
       experience: parsed.data.experience,
       date: parsed.data.date || '',

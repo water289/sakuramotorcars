@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { users as getUsersCollection } from '@/lib/db';
+import { sanitizeInput } from '@/lib/security';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { accessCode } = body as { accessCode?: string };
+    const rawBody = await request.json();
+    const body = await sanitizeInput(rawBody) as { accessCode?: unknown };
+    const { accessCode } = body;
 
     if (!accessCode || typeof accessCode !== 'string') {
       return NextResponse.json({ error: 'Access code is required.' }, { status: 400 });

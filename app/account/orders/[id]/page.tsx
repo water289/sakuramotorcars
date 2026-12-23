@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { orders as getOrdersCollection, users as getUsersCollection } from '@/lib/db';
 import { ObjectId } from 'mongodb';
+import { isValidObjectId } from '@/lib/security';
 
 export const metadata: Metadata = { title: 'Order Details' };
 
@@ -22,6 +23,8 @@ type OrderDoc = {
 
 export default async function AccountOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!(await isValidObjectId(id))) redirect('/account/orders');
+
   const user = await getCurrentUser();
   if (!user) redirect('/login?next=/account/orders');
 

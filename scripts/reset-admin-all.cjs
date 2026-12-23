@@ -1,18 +1,27 @@
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { MongoClient } = require('mongodb');
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const bcrypt = require('bcryptjs');
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const dns = require('node:dns');
 dns.setServers(['1.1.1.1']);
 
-async function main() {
-  const uri = 'mongodb+srv://Vercel-Admin-DB:GOoKMRgRSmol0uiV@db.q0nnegs.mongodb.net/?retryWrites=true&w=majority';
-  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
-  await client.connect();
+const uri = process.env.MONGODB_URI;
+if (!uri) {
+  throw new Error('MONGODB_URI environment variable is required');
+}
+const adminEmail = process.env.ADMIN_SEED_EMAIL || 'admin@sakura-motorcars.com';
+const adminPassword = process.env.ADMIN_SEED_PASSWORD;
+if (!adminPassword) {
+  throw new Error('ADMIN_SEED_PASSWORD environment variable is required');
+}
 
-  const passwordHash = await bcrypt.hash('sakura@admin', 12);
+async function main() {
+  const passwordHash = await bcrypt.hash(adminPassword, 12);
   const now = new Date();
 
   const userDoc = {
-    email: 'admin@sakura-motorcars.com',
+    email: adminEmail.toLowerCase(),
     passwordHash,
     name: { first: 'Admin', last: 'User' },
     phone: '',
@@ -28,6 +37,9 @@ async function main() {
     updatedAt: now,
   };
 
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
+  await client.connect();
+
   const dbs = await client.db().admin().listDatabases();
   for (const dbInfo of dbs.databases) {
     const dbName = dbInfo.name;
@@ -36,17 +48,15 @@ async function main() {
     const db = client.db(dbName);
     const users = db.collection('users');
 
-    // Delete all existing admin users
-    const delResult = await users.deleteMany({ email: 'admin@sakura-motorcars.com' });
+    const delResult = await users.deleteMany({ email: adminEmail.toLowerCase() });
     console.log(`${dbName}: deleted ${delResult.deletedCount} existing admin(s)`);
 
-    // Insert one fresh admin
     await users.insertOne(userDoc);
     console.log(`${dbName}: inserted fresh admin`);
   }
 
   await client.close();
-  console.log('\nDone. Admin password is: sakura@admin');
+  console.log('\nDone. Admin user seeded (password set via ADMIN_SEED_PASSWORD env var).');
 }
 
 main().catch((e) => {

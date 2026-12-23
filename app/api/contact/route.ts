@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { contactMessages as getContactMessagesCollection } from '@/lib/db';
 import { z } from 'zod';
+import { sanitizeInput } from '@/lib/security';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name required'),
@@ -11,7 +12,8 @@ const contactSchema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const rawBody = await request.json();
+    const body = await sanitizeInput(rawBody) as Record<string, unknown>;
     const parsed = contactSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
@@ -20,7 +22,7 @@ export async function POST(request: Request) {
     const collection = await getContactMessagesCollection();
     await collection.insertOne({
       name: parsed.data.name,
-      email: parsed.data.email,
+      email: parsed.data.email.toLowerCase(),
       subject: parsed.data.subject,
       message: parsed.data.message,
       status: 'new',

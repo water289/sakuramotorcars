@@ -1,10 +1,16 @@
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { MongoClient } = require('mongodb');
-const bcrypt = require('bcryptjs');
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const dns = require('node:dns');
 dns.setServers(['1.1.1.1']);
 
+const uri = process.env.MONGODB_URI;
+if (!uri) {
+  throw new Error('MONGODB_URI environment variable is required');
+}
+const adminEmail = process.env.ADMIN_SEED_EMAIL || 'admin@sakura-motorcars.com';
+
 async function main() {
-  const uri = 'mongodb+srv://Vercel-Admin-DB:GOoKMRgRSmol0uiV@db.q0nnegs.mongodb.net/?retryWrites=true&w=majority';
   const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
   await client.connect();
 
@@ -15,13 +21,14 @@ async function main() {
 
     const db = client.db(dbName);
     const users = db.collection('users');
-    const count = await users.countDocuments({ email: 'admin@sakura-motorcars.com' });
-    const all = await users.find({ email: 'admin@sakura-motorcars.com' }, { projection: { email: 1, role: 1, status: 1, passwordHash: 1, createdAt: 1 } }).toArray();
-    
+    const count = await users.countDocuments({ email: adminEmail.toLowerCase() });
+    const all = await users
+      .find({ email: adminEmail.toLowerCase() }, { projection: { email: 1, role: 1, status: 1, createdAt: 1 } })
+      .toArray();
+
     console.log(`\n=== ${dbName}: ${count} admin users ===`);
     for (const u of all) {
-      const match = await bcrypt.compare('sakura@admin', u.passwordHash);
-      console.log(`  _id: ${u._id} | role: ${u.role} | status: ${u.status} | passMatch: ${match} | created: ${u.createdAt}`);
+      console.log(`  _id: ${u._id} | email: ${u.email} | role: ${u.role} | status: ${u.status} | created: ${u.createdAt}`);
     }
   }
 

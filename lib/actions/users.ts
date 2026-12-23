@@ -98,6 +98,13 @@ export async function deleteCustomerAction(formData: FormData) {
   if (!customerId) return;
 
   const collection = await getUsersCollection();
-  await collection.deleteOne({ _id: new ObjectId(customerId) });
+  const customer = await collection.findOne({ _id: new ObjectId(customerId) });
+  if (!customer) return;
+
+  // Block instead of hard delete — never destroy customer records
+  await collection.updateOne(
+    { _id: new ObjectId(customerId) },
+    { $set: { status: 'blocked', updatedAt: new Date() } },
+  );
   redirect('/admin/customers');
 }

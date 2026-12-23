@@ -163,13 +163,13 @@ export async function resetPasswordAction(formData: FormData) {
   }
 
   const passwordHash = await hashPassword(password);
-  await userCollection.updateOne(
-    { _id: user._id },
-    {
-      $set: { password: passwordHash },
-      $unset: { resetPasswordToken: '', resetPasswordExpires: '' },
-    },
-  );
+    await userCollection.updateOne(
+      { _id: user._id },
+      {
+        $set: { passwordHash: passwordHash },
+        $unset: { resetPasswordToken: '', resetPasswordExpires: '' },
+      },
+    );
 
   return { success: true };
 }
