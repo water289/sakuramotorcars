@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, User, ShoppingCart } from 'lucide-react';
+import { Menu, X, User } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 
 const navLinks = [
@@ -13,6 +13,8 @@ const navLinks = [
   { label: 'Bespoke', href: '/bespoke' },
   { label: 'Experience', href: '/experience' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Book a Visit', href: '/experience', isCTA: true },
+  { label: 'Cart', href: '/cart', isCTA: true, showCount: true },
 ];
 
 export function Navbar() {
@@ -108,17 +110,16 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-xs tracking-[0.2em] uppercase transition-colors duration-300 relative group ${
-                  pathname === link.href
-                    ? 'text-[#E8789A]'
-                    : 'text-[#8A8FA0] hover:text-[#F0EEE9]'
-                }`}
+                className={`text-xs tracking-[0.2em] uppercase transition-colors duration-300 relative group ${link.isCTA ? 'text-[#C9A96E] hover:text-[#F0EEE9]' : pathname === link.href ? 'text-[#E8789A]' : 'text-[#8A8FA0] hover:text-[#F0EEE9]'}`}
               >
                 {link.label}
-                {pathname === link.href && (
+                {link.showCount && cartCount > 0 && (
+                  <span className="ml-1 text-[#E8789A] text-[0.6rem]">{cartCount}</span>
+                )}
+                {pathname === link.href && !link.isCTA && (
                   <span className="absolute -bottom-1 left-0 right-0 h-px bg-[#E8789A]" />
                 )}
-                <span className="absolute -bottom-1 left-0 right-0 h-px bg-[#E8789A] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                <span className="absolute -bottom-1 left-0 right-0 h-px bg-[#C9A96E] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               </Link>
             ))}
             {isAdmin && (
@@ -292,27 +293,6 @@ export function Navbar() {
               </Link>
             )}
           </nav>
-
-          {/* CTA */}
-          <div className="hidden lg:block flex items-center gap-3">
-            <Link
-              href="/experience"
-              className="px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#E8789A] text-[#E8789A] hover:bg-[#E8789A] hover:text-[#080808] transition-all duration-300 whitespace-nowrap"
-            >
-              Book a Visit
-            </Link>
-            <Link
-              href="/cart"
-              className="relative px-6 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#C9A96E] text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#080808] transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
-            >
-              <ShoppingCart size={14} className="shrink-0" />
-              Cart {cartCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-[#E8789A] text-[#080808] text-[0.5rem] font-bold px-1.5 py-0.5 rounded-full">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-          </div>
 
           {/* Hamburger */}
           <button
