@@ -77,7 +77,7 @@ export default async function AdminCommissionsPage() {
                     <td className="py-4 px-6 text-[#8A8FA0] text-sm max-w-xs truncate">{doc.vision}</td>
                     <td className="py-4 px-6 text-[#C9A96E] text-sm">{doc.budget || '—'}</td>
                     <td className="py-4 px-6">
-                      <form action={async (formData) => { await updateCommissionStatusAction(formData); }} className="flex items-center gap-2">
+                      <form action={updateCommissionStatusAction} className="flex items-center gap-2">
                         <input name="id" type="hidden" value={doc._id.toString()} />
                         <select name="status" defaultValue={doc.status} className="text-xs bg-[#1C1E26] border border-white/10 text-[#F0EEE9] rounded-[1px] px-2 py-1">
                           {['new', 'contacted', 'in_progress', 'completed', 'cancelled'].map((s) => (

@@ -100,7 +100,7 @@ export default async function AdminReviewsPage() {
                       <td className="py-4 px-6 text-center text-[#C9A96E] text-sm">{'★'.repeat(review.rating)}</td>
                       <td className="py-4 px-6 text-[#8A8FA0] text-sm max-w-xs truncate">{review.comment ?? '—'}</td>
                       <td className="py-4 px-6">
-                        <form action={async (formData) => { await updateReviewStatusAction(formData); }} className="flex items-center gap-2">
+                        <form action={updateReviewStatusAction} className="flex items-center gap-2">
                           <input name="id" type="hidden" value={review._id.toString()} />
                           <select name="status" defaultValue={review.status} className="text-xs bg-[#1C1E26] border border-white/10 text-[#F0EEE9] rounded-[1px] px-2 py-1">
                             {['pending', 'approved', 'hidden'].map((s) => (

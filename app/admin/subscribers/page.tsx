@@ -56,7 +56,7 @@ export default async function AdminSubscribersPage() {
                     <td className="py-4 px-6 text-[#F0EEE9] text-sm">{doc.email}</td>
                     <td className="py-4 px-6 text-[#8A8FA0] text-sm">{new Date(doc.createdAt ?? doc.subscribedAt ?? new Date()).toLocaleDateString('en-GB')}</td>
                     <td className="py-4 px-6 text-right">
-                      <form action={async (formData) => { await unsubscribeSubscriberAction(formData); }} className="inline">
+                      <form action={unsubscribeSubscriberAction} className="inline">
                         <input name="id" type="hidden" value={doc._id.toString()} />
                         <button type="submit" className="text-xs text-[#E8789A] hover:text-[#F2A5BF] transition-colors">
                           Remove

@@ -71,7 +71,7 @@ export default async function AdminContactMessagesPage() {
                     <td className="py-4 px-6 text-[#F0EEE9] text-sm">{doc.subject}</td>
                     <td className="py-4 px-6 text-[#8A8FA0] text-sm max-w-xs truncate">{doc.message}</td>
                     <td className="py-4 px-6">
-                      <form action={async (formData) => { await updateContactStatusAction(formData); }} className="flex items-center gap-2">
+                      <form action={updateContactStatusAction} className="flex items-center gap-2">
                         <input name="id" type="hidden" value={doc._id.toString()} />
                         <select name="status" defaultValue={doc.status} className="text-xs bg-[#1C1E26] border border-white/10 text-[#F0EEE9] rounded-[1px] px-2 py-1">
                           {['new', 'read', 'replied', 'archived'].map((s) => (
