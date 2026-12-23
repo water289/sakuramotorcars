@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -43,10 +43,18 @@ const experiences = [
 export function ExperiencePageClient() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cars, setCars] = useState<{ name: string; slug: string }[]>([]);
   const { showToast } = useToast();
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
+
+  useEffect(() => {
+    fetch('/api/cars/public')
+      .then((r) => r.json())
+      .then((data) => setCars(data.cars || []))
+      .catch(() => setCars([]));
+  }, []);
   const onSubmit = async (data: FormData) => {
     setError(null);
     try {
@@ -196,14 +204,25 @@ export function ExperiencePageClient() {
                 <div>
                   <label className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase block mb-3">Which Model</label>
                   <div className="flex flex-wrap gap-3">
-                    {['Sakura Phantom', 'Sakura Kaze', 'Sakura Yama'].map((m) => (
-                      <label key={m} className="flex items-center gap-2 cursor-pointer group">
-                        <input {...register('model')} type="radio" value={m} className="sr-only peer" />
-                        <div className="px-5 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#8A8FA0]/30 text-[#8A8FA0] peer-checked:border-[#E8789A] peer-checked:text-[#E8789A] transition-all duration-300">
-                          {m}
-                        </div>
-                      </label>
-                    ))}
+                    {cars.length > 0 ? (
+                      cars.map((m) => (
+                        <label key={m.slug} className="flex items-center gap-2 cursor-pointer group">
+                          <input {...register('model')} type="radio" value={m.name} className="sr-only peer" />
+                          <div className="px-5 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#8A8FA0]/30 text-[#8A8FA0] peer-checked:border-[#E8789A] peer-checked:text-[#E8789A] transition-all duration-300">
+                            {m.name}
+                          </div>
+                        </label>
+                      ))
+                    ) : (
+                      ['Sakura Phantom', 'Sakura Kaze', 'Sakura Yama'].map((m) => (
+                        <label key={m} className="flex items-center gap-2 cursor-pointer group">
+                          <input {...register('model')} type="radio" value={m} className="sr-only peer" />
+                          <div className="px-5 py-2.5 text-xs tracking-[0.2em] uppercase border border-[#8A8FA0]/30 text-[#8A8FA0] peer-checked:border-[#E8789A] peer-checked:text-[#E8789A] transition-all duration-300">
+                            {m}
+                          </div>
+                        </label>
+                      ))
+                    )}
                   </div>
                   {errors.model && <p className="text-[#E8789A] text-xs mt-1">{errors.model.message}</p>}
                 </div>

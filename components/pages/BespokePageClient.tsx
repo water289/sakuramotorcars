@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -56,10 +56,18 @@ const gallery = [
 export function BespokePageClient() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cars, setCars] = useState<{ name: string; slug: string }[]>([]);
   const { showToast } = useToast();
   const { register, handleSubmit, watch, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
+
+  useEffect(() => {
+    fetch('/api/cars/public')
+      .then((r) => r.json())
+      .then((data) => setCars(data.cars || []))
+      .catch(() => setCars([]));
+  }, []);
 
   const visionLength = watch('vision', '').length;
   const onSubmit = async (data: FormData) => {
@@ -224,9 +232,19 @@ export function BespokePageClient() {
                     <label className="text-[#8A8FA0] text-xs tracking-[0.2em] uppercase block mb-2">Model of Interest</label>
                     <select {...register('model')} className="sakura-input w-full px-4 py-3 text-sm bg-[#1C1E26]">
                       <option value="">Select a model</option>
-                      <option value="Sakura Phantom">Sakura Phantom — Grand Tourer</option>
-                      <option value="Sakura Kaze">Sakura Kaze — Sport Coupé</option>
-                      <option value="Sakura Yama">Sakura Yama — Electric SUV</option>
+                      {cars.length > 0 ? (
+                        cars.map((m) => (
+                          <option key={m.slug} value={m.name}>
+                            {m.name}
+                          </option>
+                        ))
+                      ) : (
+                        <>
+                          <option value="Sakura Phantom">Sakura Phantom — Grand Tourer</option>
+                          <option value="Sakura Kaze">Sakura Kaze — Sport Coupé</option>
+                          <option value="Sakura Yama">Sakura Yama — Electric SUV</option>
+                        </>
+                      )}
                     </select>
                     {errors.model && <p className="text-[#E8789A] text-xs mt-1">{errors.model.message}</p>}
                   </div>
