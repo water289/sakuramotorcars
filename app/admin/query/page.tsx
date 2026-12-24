@@ -108,7 +108,7 @@ export default function AdminQueryPage() {
                 spellCheck={false}
               />
               <div className="flex items-center justify-between mt-4">
-                <p className="text-[#8A8FA0] text-xs">Supports: find, findOne, countDocuments, distinct, aggregate, insertOne, insertMany, updateOne, updateMany, deleteOne, deleteMany, createIndex, drop, show collections, show dbs, db</p>
+                <p className="text-[#8A8FA0] text-xs">Supports: find, findOne, countDocuments, estimatedDocumentCount, distinct, aggregate, insertOne, insertMany, updateOne, updateMany, replaceOne, deleteOne, deleteMany, findOneAndUpdate, findOneAndDelete, bulkWrite, createIndex, dropIndex, getIndexes, stats, explain, renameCollection, drop, show collections, show dbs, db, createCollection, dropDatabase, getCollectionNames, runCommand, serverStatus, toArray, count, pretty</p>
                 <button
                   onClick={runCommand}
                   disabled={!command.trim() || loading}

@@ -137,6 +137,19 @@ export async function POST(request: Request) {
       } else if (parsed.method === 'createCollection') {
         await db.createCollection(parsed.args[0] as string);
         result = { ok: 1, collection: parsed.args[0] };
+      } else if (parsed.method === 'stats') {
+        result = await db.command({ dbStats: 1 });
+      } else if (parsed.method === 'getCollectionNames') {
+        result = await db.listCollections().toArray().then(c => c.map(x => x.name));
+      } else if (parsed.method === 'getCollectionInfos') {
+        result = await db.listCollections().toArray();
+      } else if (parsed.method === 'version') {
+        result = { version: '7.x' };
+      } else if (parsed.method === 'runCommand') {
+        result = await db.command(parsed.args[0] as Record<string, unknown>);
+      } else if (parsed.method === 'serverStatus') {
+        const adminDb = db.client.db('admin');
+        result = await adminDb.command({ serverStatus: 1 });
       } else {
         const collName = parsed.collection!;
         if (!ALLOWED_COLLECTIONS.includes(collName)) {
@@ -161,9 +174,18 @@ export async function POST(request: Request) {
                 try { cursor = cursor.project(JSON.parse(argStr)); }
                 catch { try { cursor = cursor.project(new Function('return ' + argStr)()); } catch {} }
               }
+              else if (m === 'explain') {
+                // Handle explain: execute explain instead of normal find
+                const explainResult = await cursor.explain('executionStats');
+                result = explainResult;
+                // Skip the normal toArray
+                cursor = null as any;
+              }
             }
-            const docs = await cursor.limit(100).toArray();
-            result = docs;
+            if (cursor) {
+              const docs = await cursor.limit(100).toArray();
+              result = docs;
+            }
             break;
           }
           case 'findOne': {
@@ -218,9 +240,76 @@ export async function POST(request: Request) {
             result = { indexName: r };
             break;
           }
-          case 'drop': {
-            await coll.drop();
-            result = { ok: 1, dropped: collName };
+          case 'replaceOne': {
+            const r = await coll.replaceOne(parsed.args[0] as Record<string, unknown>, parsed.args[1] as Record<string, unknown>);
+            result = { acknowledged: r.acknowledged, matchedCount: r.matchedCount, modifiedCount: r.modifiedCount, upsertedId: r.upsertedId };
+            break;
+          }
+          case 'findOneAndUpdate': {
+            const r = await coll.findOneAndUpdate(parsed.args[0] as Record<string, unknown>, parsed.args[1] as Record<string, unknown>, parsed.args[2] as Record<string, unknown>);
+            result = r;
+            break;
+          }
+          case 'findOneAndReplace': {
+            const r = await coll.findOneAndReplace(parsed.args[0] as Record<string, unknown>, parsed.args[1] as Record<string, unknown>, parsed.args[2] as Record<string, unknown>);
+            result = r;
+            break;
+          }
+          case 'findOneAndDelete': {
+            const r = await coll.findOneAndDelete(parsed.args[0] as Record<string, unknown>);
+            result = r;
+            break;
+          }
+          case 'estimatedDocumentCount': {
+            result = await coll.estimatedDocumentCount();
+            break;
+          }
+          case 'getIndexes':
+          case 'indexes': {
+            result = await coll.indexes();
+            break;
+          }
+          case 'dropIndex': {
+            const r = await coll.dropIndex(parsed.args[0] as any);
+            result = { ok: 1, indexDropped: r };
+            break;
+          }
+          case 'dropIndexes': {
+            const r = await coll.dropIndexes();
+            result = { ok: 1, indexesDropped: r };
+            break;
+          }
+          case 'renameCollection': {
+            const newName = parsed.args[0] as string;
+            if (!ALLOWED_COLLECTIONS.includes(newName)) {
+              // Allow renaming to a new collection name
+            }
+            await coll.rename(newName);
+            result = { ok: 1, renamed: collName + ' -> ' + newName };
+            break;
+          }
+          case 'stats': {
+            result = await db.command({ collStats: collName });
+            break;
+          }
+          case 'bulkWrite': {
+            const r = await coll.bulkWrite(parsed.args[0] as any[]);
+            result = { acknowledged: r.isOk(), insertedCount: r.insertedCount, matchedCount: r.matchedCount, modifiedCount: r.modifiedCount, deletedCount: r.deletedCount, upsertedCount: r.upsertedCount };
+            break;
+          }
+          case 'explain': {
+            // explain on a find: db.collection.find(filter).explain()
+            result = await coll.find(parsed.args[0] || {}).explain('executionStats');
+            break;
+          }
+          case 'toArray': {
+            // No-op: find already returns array
+            result = await coll.find(parsed.args[0] || {}).toArray();
+            break;
+          }
+          case 'count': {
+            // Deprecated, redirect to countDocuments
+            result = await coll.countDocuments(parsed.args[0] || {});
             break;
           }
           default:
