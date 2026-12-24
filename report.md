@@ -281,7 +281,7 @@ Indexes: `at` (desc)
 - **Wishlist Analytics**: View wishlist data by car
 - **Analytics**: Analytics dashboard
 - **Audit Log**: View audit trail of all admin actions
-- **Query Console**: Run 14 predefined queries OR custom MongoDB queries (find/count/aggregate) against any collection
+- **Query Console**: Full MongoDB shell (mongosh) interface — supports `find`, `findOne`, `countDocuments`, `distinct`, `aggregate`, `insertOne`, `insertMany`, `updateOne`, `updateMany`, `deleteOne`, `deleteMany`, `createIndex`, `drop`, `show collections`, `show dbs`, `db`, `createCollection`, `dropDatabase`. Multi-statement scripts supported. Prebuilt example queries included.
 
 ## 9. Security Features
 

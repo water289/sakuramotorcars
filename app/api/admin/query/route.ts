@@ -3,76 +3,87 @@ import { requireRole } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { sanitizeInput } from '@/lib/security';
 
-const EXAMPLE_QUERIES: Record<string, () => Promise<unknown[]>> = {
-  'All cars (published)': async () => {
-    const db = await getDb();
-    return db.collection('cars').find({ status: 'published' }).limit(20).toArray();
-  },
-  'All users': async () => {
-    const db = await getDb();
-    return db.collection('users').find({}).limit(50).toArray();
-  },
-  'All orders': async () => {
-    const db = await getDb();
-    return db.collection('orders').find({}).limit(50).toArray();
-  },
-  'All units by status': async () => {
-    const db = await getDb();
-    return db.collection('units').aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]).toArray();
-  },
-  'Reviews by rating': async () => {
-    const db = await getDb();
-    return db.collection('reviews').aggregate([{ $group: { _id: '$rating', count: { $sum: 1 } } }]).toArray();
-  },
-  'Test drives by status': async () => {
-    const db = await getDb();
-    return db.collection('testDrives').aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]).toArray();
-  },
-  'Commissions by status': async () => {
-    const db = await getDb();
-    return db.collection('commissions').aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]).toArray();
-  },
-  'Contact messages by status': async () => {
-    const db = await getDb();
-    return db.collection('contactMessages').aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]).toArray();
-  },
-  'Subscribers count': async () => {
-    const db = await getDb();
-    return db.collection('subscribers').aggregate([{ $group: { _id: null, count: { $sum: 1 } } }]).toArray();
-  },
-  'Wishlists by car': async () => {
-    const db = await getDb();
-    return db.collection('wishlists').aggregate([{ $group: { _id: '$carId', count: { $sum: 1 } } }, { $sort: { count: -1 } }]).toArray();
-  },
-  'Orders by status': async () => {
-    const db = await getDb();
-    return db.collection('orders').aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]).toArray();
-  },
-  'Collection counts': async () => {
-    const db = await getDb();
-    const collections = await db.listCollections().toArray();
-    const results = [];
-    for (const c of collections) {
-      const count = await db.collection(c.name).countDocuments();
-      results.push({ collection: c.name, count });
-    }
-    return results;
-  },
-};
-
 const ALLOWED_COLLECTIONS = [
-  'cars', 'categories', 'units', 'orders', 'wishlists', 'reviews', 'testDrives',
+  'cars', 'orders', 'wishlists', 'reviews', 'testDrives',
   'commissions', 'contactMessages', 'subscribers', 'users', 'auditLogs',
 ];
 
-function parseCustomQuery(body: { collection?: string; filter?: string; operation?: string; limit?: string }) {
-  if (!body.collection || !ALLOWED_COLLECTIONS.includes(body.collection)) {
-    throw new Error('Invalid or missing collection');
+// Parse a MongoDB shell command string into { collection, method, args, chain }
+function parseCommand(cmd: string): { collection: string | null; method: string; args: unknown[]; chain: string[] } | null {
+  const trimmed = cmd.trim();
+  if (!trimmed) return null;
+
+  // show collections / show dbs / show databases
+  if (/^show\s+collections$/i.test(trimmed)) return { collection: null, method: 'showCollections', args: [], chain: [] };
+  if (/^show\s+(dbs|databases)$/i.test(trimmed)) return { collection: null, method: 'showDbs', args: [], chain: [] };
+  if (/^db$/i.test(trimmed)) return { collection: null, method: 'showDb', args: [], chain: [] };
+
+  // db.dropDatabase()
+  if (/^db\.dropDatabase\(\s*\)$/i.test(trimmed)) return { collection: null, method: 'dropDatabase', args: [], chain: [] };
+
+  // db.createCollection("name")
+  const createCollMatch = trimmed.match(/^db\.createCollection\(\s*"([^"]+)"\s*\)$/i);
+  if (createCollMatch) return { collection: null, method: 'createCollection', args: [createCollMatch[1]], chain: [] };
+
+  // db.<collection>.<method>(...) with optional chain
+  const dbMatch = trimmed.match(/^db\.(\w+)\.(\w+)\(([\s\S]*)\)([\s\S]*)$/);
+  if (!dbMatch) return null;
+
+  const collection = dbMatch[1];
+  const method = dbMatch[2];
+  const argsStr = dbMatch[3].trim();
+  const chainStr = dbMatch[4].trim();
+
+  // Parse chain (e.g. .sort({...}).limit(5))
+  const chain: string[] = [];
+  const chainRegex = /\.(\w+)\(([^)]*)\)/g;
+  let m;
+  while ((m = chainRegex.exec(chainStr)) !== null) {
+    chain.push(m[1] + ':' + m[2]);
   }
-  const filter = body.filter ? JSON.parse(body.filter) : {};
-  const limit = body.limit ? parseInt(body.limit, 10) : 50;
-  const operation = body.operation || 'find';
-  return { collection: body.collection, filter, limit, operation };
+
+  // Parse args - handle JSON objects/arrays
+  const args: unknown[] = [];
+  if (argsStr) {
+    // Split top-level args by comma (respecting brackets)
+    const topLevelArgs = splitTopLevel(argsStr);
+    for (const arg of topLevelArgs) {
+      const trimmedArg = arg.trim();
+      if (trimmedArg === '') continue;
+      try {
+        args.push(JSON.parse(trimmedArg));
+      } catch {
+        // Try as number or string
+        if (/^\d+$/.test(trimmedArg)) args.push(parseInt(trimmedArg));
+        else if (trimmedArg.startsWith('"') && trimmedArg.endsWith('"')) args.push(trimmedArg.slice(1, -1));
+        else args.push(trimmedArg);
+      }
+    }
+  }
+
+  return { collection, method, args, chain };
+}
+
+function splitTopLevel(str: string): string[] {
+  const result: string[] = [];
+  let depth = 0;
+  let current = '';
+  let inString = false;
+  let escape = false;
+
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (escape) { current += ch; escape = false; continue; }
+    if (ch === '\\') { current += ch; escape = true; continue; }
+    if (ch === '"') { inString = !inString; current += ch; continue; }
+    if (inString) { current += ch; continue; }
+    if (ch === '{' || ch === '[' || ch === '(') { depth++; current += ch; continue; }
+    if (ch === '}' || ch === ']' || ch === ')') { depth--; current += ch; continue; }
+    if (ch === ',' && depth === 0) { result.push(current); current = ''; continue; }
+    current += ch;
+  }
+  if (current.trim()) result.push(current);
+  return result;
 }
 
 export async function POST(request: Request) {
@@ -82,47 +93,134 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json();
-
-  // Predefined query by name
-  if (body.queryName) {
-    const queryFn = EXAMPLE_QUERIES[body.queryName];
-    if (!queryFn) {
-      return NextResponse.json({ error: 'Unknown query' }, { status: 400 });
-    }
-
-    try {
-      const results = await queryFn();
-      return NextResponse.json({ results, count: results.length });
-    } catch (error) {
-      return NextResponse.json({ error: String(error) }, { status: 500 });
-    }
+  const command = (body.command || '').trim();
+  if (!command) {
+    return NextResponse.json({ error: 'Missing command' }, { status: 400 });
   }
 
-  // Custom free-text MongoDB query
-  if (body.collection) {
-    try {
-      const { collection, filter, limit, operation } = parseCustomQuery(body);
-      const db = await getDb();
-      const coll = db.collection(collection);
+  const db = await getDb();
 
-      let results: unknown[];
-      if (operation === 'count') {
-        const count = await coll.countDocuments(filter);
-        results = [{ count }];
-      } else if (operation === 'aggregate') {
-        const pipeline = Array.isArray(filter) ? filter : [{ $match: filter }];
-        results = await coll.aggregate(pipeline).limit(limit).toArray();
+  // Handle multi-line scripts: split by semicolons/newlines, execute each
+  const statements = command.split(/[;\n]/).map((s: string) => s.trim()).filter(Boolean);
+  const allResults: unknown[] = [];
+
+  for (const stmt of statements) {
+    const parsed = parseCommand(stmt);
+    if (!parsed) {
+      return NextResponse.json({ error: `Could not parse: ${stmt}` }, { status: 400 });
+    }
+
+    try {
+      let result: unknown;
+
+      if (parsed.method === 'showCollections') {
+        const colls = await db.listCollections().toArray();
+        result = colls.map(c => c.name);
+      } else if (parsed.method === 'showDbs' || parsed.method === 'showDatabases') {
+        const adminDb = db.client.db('admin');
+        const dbs = await adminDb.admin().listDatabases();
+        result = dbs.databases.map(d => ({ name: d.name, sizeOnDisk: d.sizeOnDisk }));
+      } else if (parsed.method === 'showDb') {
+        result = db.databaseName;
+      } else if (parsed.method === 'dropDatabase') {
+        await db.dropDatabase();
+        result = { ok: 1, dropped: db.databaseName };
+      } else if (parsed.method === 'createCollection') {
+        await db.createCollection(parsed.args[0] as string);
+        result = { ok: 1, collection: parsed.args[0] };
       } else {
-        results = await coll.find(filter).limit(limit).toArray();
+        const collName = parsed.collection!;
+        if (!ALLOWED_COLLECTIONS.includes(collName)) {
+          return NextResponse.json({ error: `Collection '${collName}' is not allowed` }, { status: 400 });
+        }
+        const coll = db.collection(collName);
+
+        switch (parsed.method) {
+          case 'find': {
+            let cursor = coll.find(parsed.args[0] || {});
+            // Apply projection if second arg
+            if (parsed.args[1]) cursor = cursor.project(parsed.args[1] as Record<string, unknown>);
+            // Apply chain
+            for (const c of parsed.chain) {
+              const [m, argStr] = c.split(':');
+              const chainArg = argStr ? JSON.parse(argStr) : undefined;
+              if (m === 'sort') cursor = cursor.sort(chainArg);
+              else if (m === 'limit') cursor = cursor.limit(parseInt(argStr));
+              else if (m === 'skip') cursor = cursor.skip(parseInt(argStr));
+            }
+            const docs = await cursor.limit(100).toArray();
+            result = docs;
+            break;
+          }
+          case 'findOne': {
+            result = await coll.findOne(parsed.args[0] || {});
+            break;
+          }
+          case 'countDocuments': {
+            result = await coll.countDocuments(parsed.args[0] || {});
+            break;
+          }
+          case 'distinct': {
+            result = await coll.distinct(parsed.args[0] as string, parsed.args[1] || {});
+            break;
+          }
+          case 'aggregate': {
+            const pipeline = Array.isArray(parsed.args[0]) ? parsed.args[0] : [parsed.args[0]];
+            result = await coll.aggregate(pipeline).toArray();
+            break;
+          }
+          case 'insertOne': {
+            const r = await coll.insertOne(parsed.args[0] as Record<string, unknown>);
+            result = { acknowledged: r.acknowledged, insertedId: r.insertedId };
+            break;
+          }
+          case 'insertMany': {
+            const r = await coll.insertMany(parsed.args[0] as Record<string, unknown>[]);
+            result = { acknowledged: r.acknowledged, insertedCount: r.insertedCount, insertedIds: r.insertedIds };
+            break;
+          }
+          case 'updateOne': {
+            const r = await coll.updateOne(parsed.args[0] as Record<string, unknown>, parsed.args[1] as Record<string, unknown>);
+            result = { acknowledged: r.acknowledged, matchedCount: r.matchedCount, modifiedCount: r.modifiedCount, upsertedId: r.upsertedId };
+            break;
+          }
+          case 'updateMany': {
+            const r = await coll.updateMany(parsed.args[0] as Record<string, unknown>, parsed.args[1] as Record<string, unknown>);
+            result = { acknowledged: r.acknowledged, matchedCount: r.matchedCount, modifiedCount: r.modifiedCount, upsertedId: r.upsertedId };
+            break;
+          }
+          case 'deleteOne': {
+            const r = await coll.deleteOne(parsed.args[0] as Record<string, unknown>);
+            result = { acknowledged: r.acknowledged, deletedCount: r.deletedCount };
+            break;
+          }
+          case 'deleteMany': {
+            const r = await coll.deleteMany(parsed.args[0] as Record<string, unknown>);
+            result = { acknowledged: r.acknowledged, deletedCount: r.deletedCount };
+            break;
+          }
+          case 'createIndex': {
+            const r = await coll.createIndex(parsed.args[0] as any);
+            result = { indexName: r };
+            break;
+          }
+          case 'drop': {
+            await coll.drop();
+            result = { ok: 1, dropped: collName };
+            break;
+          }
+          default:
+            return NextResponse.json({ error: `Unsupported method: ${parsed.method}` }, { status: 400 });
+        }
       }
 
-      return NextResponse.json({ results, count: results.length });
+      allResults.push(result);
     } catch (error) {
-      return NextResponse.json({ error: String(error) }, { status: 500 });
+      return NextResponse.json({ error: String(error), statement: stmt }, { status: 500 });
     }
   }
 
-  return NextResponse.json({ error: 'Missing queryName or collection' }, { status: 400 });
+  return NextResponse.json({ results: allResults, count: allResults.length });
 }
 
 export async function GET() {
@@ -130,5 +228,5 @@ export async function GET() {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  return NextResponse.json({ queries: Object.keys(EXAMPLE_QUERIES), collections: ALLOWED_COLLECTIONS });
+  return NextResponse.json({ collections: ALLOWED_COLLECTIONS });
 }
