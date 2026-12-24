@@ -34,29 +34,38 @@ function parseCommand(cmd: string): { collection: string | null; method: string;
   const argsStr = dbMatch[3].trim();
   const chainStr = dbMatch[4].trim();
 
-  // Parse chain (e.g. .sort({...}).limit(5))
+  // Parse chain (e.g. .sort({...}).limit(5).pretty())
   const chain: string[] = [];
-  const chainRegex = /\.(\w+)\(([^)]*)\)/g;
+  // Handle .pretty() - mongosh display helper, no-op in driver
+  const cleanChain = chainStr.replace(/\.pretty\(\s*\)/g, '');
+  const chainRegex = /\.(\w+)\(([^)]*(?:\{[^}]*\}[^)]*)*)\)/g;
   let m;
-  while ((m = chainRegex.exec(chainStr)) !== null) {
-    chain.push(m[1] + ':' + m[2]);
+  while ((m = chainRegex.exec(cleanChain)) !== null) {
+    chain.push(m[1] + ':' + (m[2] || ''));
   }
 
-  // Parse args - handle JSON objects/arrays
+  // Parse args - use Function constructor to evaluate MongoDB shell expressions
   const args: unknown[] = [];
   if (argsStr) {
-    // Split top-level args by comma (respecting brackets)
     const topLevelArgs = splitTopLevel(argsStr);
     for (const arg of topLevelArgs) {
       const trimmedArg = arg.trim();
       if (trimmedArg === '') continue;
       try {
+        // Try JSON first (handles standard JSON)
         args.push(JSON.parse(trimmedArg));
       } catch {
-        // Try as number or string
-        if (/^\d+$/.test(trimmedArg)) args.push(parseInt(trimmedArg));
-        else if (trimmedArg.startsWith('"') && trimmedArg.endsWith('"')) args.push(trimmedArg.slice(1, -1));
-        else args.push(trimmedArg);
+        try {
+          // Fall back to evaluating as JavaScript expression (MongoDB shell syntax)
+          // eslint-disable-next-line no-new-func
+          const fn = new Function('return ' + trimmedArg);
+          args.push(fn());
+        } catch {
+          // Last resort: try as number or string
+          if (/^\d+$/.test(trimmedArg)) args.push(parseInt(trimmedArg));
+          else if (trimmedArg.startsWith('"') && trimmedArg.endsWith('"')) args.push(trimmedArg.slice(1, -1));
+          else args.push(trimmedArg);
+        }
       }
     }
   }
@@ -140,13 +149,18 @@ export async function POST(request: Request) {
             let cursor = coll.find(parsed.args[0] || {});
             // Apply projection if second arg
             if (parsed.args[1]) cursor = cursor.project(parsed.args[1] as Record<string, unknown>);
-            // Apply chain
             for (const c of parsed.chain) {
               const [m, argStr] = c.split(':');
-              const chainArg = argStr ? JSON.parse(argStr) : undefined;
-              if (m === 'sort') cursor = cursor.sort(chainArg);
+              if (m === 'sort') {
+                try { cursor = cursor.sort(JSON.parse(argStr)); } 
+                catch { try { cursor = cursor.sort(new Function('return ' + argStr)()); } catch {} }
+              }
               else if (m === 'limit') cursor = cursor.limit(parseInt(argStr));
               else if (m === 'skip') cursor = cursor.skip(parseInt(argStr));
+              else if (m === 'project') {
+                try { cursor = cursor.project(JSON.parse(argStr)); }
+                catch { try { cursor = cursor.project(new Function('return ' + argStr)()); } catch {} }
+              }
             }
             const docs = await cursor.limit(100).toArray();
             result = docs;
