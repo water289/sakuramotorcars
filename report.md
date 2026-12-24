@@ -33,7 +33,20 @@ Scripts: `dev`, `build`, `start`, `lint`, `db:setup`, `db:seed`, `db:demo`, `db:
 - Cloudflare DNS (1.1.1.1) for SRV resolution (system DNS blocked in sandbox)
 - Connection pool: max 10, server selection timeout 5s
 
-### Collections & Schemas
+### Collections & Schemas (Production `sakura` DB — 10 collections)
+
+| Collection | Documents | Avg Doc Size | Indexes |
+|---|---|---|---|
+| auditLogs | 20 | 174 B | 2 |
+| cars | 21 | 1.47 KB | 4 |
+| commissions | 4 | 268 B | 1 |
+| contactMessages | 4 | 216 B | 1 |
+| orders | 1 | 270 B | 1 |
+| reviews | 2 | 178 B | 3 |
+| subscribers | 1 | 107 B | 2 |
+| testDrives | 9 | 233 B | 1 |
+| users | 5 | 366 B | 2 |
+| wishlists | 2 | 78 B | 3 |
 
 #### users
 | Field | Type | Notes |
@@ -63,29 +76,12 @@ Indexes: `email` (unique)
 | `make` | string | |
 | `model` | string | |
 | `status` | string | `published` \| `draft` \| etc. |
-| `categoryId` | ObjectId | FK → categories |
 | `pricing.purchaseCents` | number | Purchase price in cents |
 | `pricing.rentPerDayCents` | number | Daily rental rate in cents |
 | `flagship` | boolean | |
 | `stats.views` / `stats.orders` / `stats.wishlists` | number | |
 
 Indexes: `slug` (unique); `status + categoryId + pricing.purchaseCents`; text(`name, make, model`)
-
-#### categories
-| Field | Type | Notes |
-|---|---|---|
-| `_id` | ObjectId | |
-| (name/slug implied) | | |
-
-#### units
-| Field | Type | Notes |
-|---|---|---|
-| `_id` | ObjectId | |
-| `vin` | string | Unique |
-| `carId` | ObjectId | FK → cars |
-| `status` | string | Fleet unit status |
-
-Indexes: `vin` (unique); `carId + status`
 
 #### orders
 | Field | Type | Notes |
@@ -94,7 +90,6 @@ Indexes: `vin` (unique); `carId + status`
 | `orderRef` | string | Unique reference |
 | `userId` | ObjectId | FK → users |
 | `carId` | ObjectId | FK → cars |
-| `unitId` | ObjectId \| null | FK → units |
 | `type` | string | `purchase` \| `rental` |
 | `status` | string | `pending`, `confirmed`, `paid`, `delivered`, `completed`, `cancelled`, `rejected` |
 | `colour` | string | |
@@ -182,26 +177,6 @@ Indexes: `email` (unique)
 
 Indexes: `at` (desc)
 
-#### carViews
-| Field | Type | Notes |
-|---|---|---|
-| `_id` | ObjectId | |
-| `carId` | ObjectId | FK → cars |
-| `sessionId` | string | |
-| `day` | string | Day bucket |
-| `viewedAt` | Date | TTL 60 days (5,184,000s) |
-
-Indexes: `carId + sessionId + day` (unique); `viewedAt` (TTL)
-
-#### carDailyStats
-| Field | Type | Notes |
-|---|---|---|
-| `_id` | ObjectId | |
-| `carId` | ObjectId | FK → cars |
-| `date` | string | |
-
-Indexes: `carId + date` (unique)
-
 ## 4. Customer-Facing Routes
 
 | Route | Description |
@@ -247,7 +222,6 @@ Indexes: `carId + date` (unique)
 | `/admin/reviews` | Review moderation |
 | `/admin/subscribers` | Newsletter subscriber management |
 | `/admin/test-drives` | Test drive request management |
-| `/admin/units` | Fleet unit management |
 | `/admin/wishlists` | Wishlist analytics |
 
 ## 6. API Routes
@@ -308,7 +282,6 @@ Indexes: `carId + date` (unique)
 - **Analytics**: Analytics dashboard
 - **Audit Log**: View audit trail of all admin actions
 - **Query Console**: Run 14 predefined queries OR custom MongoDB queries (find/count/aggregate) against any collection
-- **Fleet Units**: View/manage fleet units by VIN and status
 
 ## 9. Security Features
 
@@ -372,9 +345,9 @@ Indexes: `carId + date` (unique)
 
 ## 14. Notes
 
-- Production database `sakura` is never touched without approval; dev uses `sakura_dev`
-- Empty collections (`carViews`, `carDailyStats`, `settings`, `categories`, `units`) may still exist in production DB — require manual drop in Atlas UI
-- `orders` collection has 0 documents in production (requires authenticated user to complete a purchase)
+- Production database `sakura` contains 10 collections: auditLogs, cars, commissions, contactMessages, orders, reviews, subscribers, testDrives, users, wishlists
+- Empty/removed collections (categories, units, settings, carViews, carDailyStats) no longer exist in production DB
+- `orders` collection has 1 document in production (requires authenticated user to complete a purchase)
 - No `experience` or `clients` collection exists in production DB
 - Review and Experience concepts were considered for unification (not yet implemented)
 - Cart shows separate buy button per cart item; total buy button with summed price is a pending enhancement
